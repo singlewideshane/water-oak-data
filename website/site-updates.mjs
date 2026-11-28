@@ -95,8 +95,7 @@ export function updateHomeCostStrip(html) {
 //    Each one checks its spot first and stops (no deploy) if the page is not as expected.
 const TEL = 'tel:+18086319258';
 export const NEXT_STEPS = [
-  { id: 'case-study', text: 'Your home could be next', href: TEL, after: /<p class="cs-prop">[\s\S]*?<\/p>/, gold: true,
-    note: 'Call or text Shane · <a href="tel:+18086319258">(808) 631-9258</a>' },
+  { id: 'case-study', text: 'Call or text (808) 631-9258', href: TEL, after: /<p class="cs-prop">[\s\S]*?<\/p>/, gold: true },
   { id: 'market', text: 'See this week’s market', href: '/water-oak-market/' },
   { id: 'pricing', text: 'Let’s sell your home', href: TEL },
   { id: 'presentation', text: 'Send me a few photos', href: '#photo-intake' },
@@ -134,8 +133,6 @@ export function addNextStepButtons(html) {
   out = out.replace('</head>', `<style>
 html body .next-step-wrap{text-align:center;margin:34px auto 6px;padding:0 20px}
 html body .cs .next-step-wrap{text-align:center;padding:0;margin:26px 0 14px}
-html body .next-step-wrap p.next-step-note{margin:14px 0 0;font-size:16px;line-height:1.4;color:#F6F1E7}
-html body .next-step-wrap p.next-step-note a{color:#D9BF8E;white-space:nowrap}
 html body a.btn.next-step{display:inline-block;min-height:52px;box-sizing:border-box;padding:16px 24px;font-size:15px;line-height:1.2;max-width:100%;text-decoration:none;text-transform:uppercase}
 html body a.btn.next-step.next-step-gold{padding:19px 30px;font-size:17px;min-height:58px;letter-spacing:.08em!important}
 </style>
@@ -143,9 +140,34 @@ html body a.btn.next-step.next-step-gold{padding:19px 30px;font-size:17px;min-he
   return { html: out, changed: out !== html };
 }
 
+// 6) Case study close (Nov 28, 2026): "Your home could be next" as a gold headline under the
+//    "725 Sutton St. | Water Oak | Sold" line, above the logo (the button below it does the calling).
+export function addCaseStudyHeadline(html) {
+  if (html.includes('class="cs-next"')) return { html, changed: false };
+  const m = /<p class="cs-prop">([\s\S]*?)<\/p>/.exec(html);
+  if (!m) throw new Error('homepage: "725 Sutton St. | Water Oak | Sold" line not found');
+  const head = '<span class="cs-next">Your home could be next</span>';
+  const inner = m[1].includes('<img') ? m[1].replace('<img', head + '<img') : m[1] + head;
+  let out = html.slice(0, m.index) + `<p class="cs-prop">${inner}</p>` + html.slice(m.index + m[0].length);
+  out = out.replace('</head>', `<style>
+html body #main .cs p.cs-prop span.cs-next{display:block;margin:26px 0 0;text-align:center;font-family:"Lexend","Helvetica Neue",Arial,sans-serif;font-weight:600;font-size:clamp(20px,2.4vw,26px);letter-spacing:.14em;text-transform:uppercase;line-height:1.3;color:#D9BF8E!important}
+</style>
+</head>`);
+  return { html: out, changed: true };
+}
+
+// 7) Lot rent strip and the "living in Water Oak" link under it come off the homepage (Nov 28, 2026).
+//    Buyers still find lot rent under Living Here and on the 2027 costs page.
+export function removeLotRentStrip(html) {
+  const strip = /\n?[ \t]*<a class="cost-strip"[^>]*>[\s\S]*?<\/a>/;
+  const link = /\n?[ \t]*<p class="living-link"><a href="\/living-in-water-oak\/">[^<]*<\/a><\/p>/;
+  if (!strip.test(html)) return { html, changed: false };
+  return { html: html.replace(strip, '').replace(link, ''), changed: true };
+}
+
 // 4) Emerald glass buttons on every page (stylesheet loaded last).
 export function addGlassButtons(html) {
-  const V = '/glass-buttons.css?v=8';
+  const V = '/glass-buttons.css?v=9';
   if (html.includes(V) || !html.includes('</head>')) return { html, changed: false };
   if (html.includes('/glass-buttons.css')) return { html: html.replace(/\/glass-buttons\.css(\?v=\d+)?/, V), changed: true };
   const i = html.lastIndexOf('</head>');
@@ -173,7 +195,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const home = path.join(dir, 'index.html');
   const h = updateHomeCostStrip(fs.readFileSync(home, 'utf8'));
   const ns = addNextStepButtons(h.html);
-  if (h.changed || ns.changed) fs.writeFileSync(home, ns.html);
+  const hd = addCaseStudyHeadline(ns.html);
+  const lr = removeLotRentStrip(hd.html);
+  if (h.changed || ns.changed || hd.changed || lr.changed) fs.writeFileSync(home, lr.html);
+  console.log(lr.changed ? 'Lot rent strip removed from the homepage.' : 'Lot rent strip already gone.');
   console.log(ns.changed ? 'Next-step buttons updated on the homepage.' : 'Next-step buttons already current.');
   fs.copyFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'editorial', 'glass-buttons.css'), path.join(dir, 'glass-buttons.css'));
   let n = 0, g = 0;

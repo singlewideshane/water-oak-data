@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import fs from 'node:fs';
-import { updateCostsPage, useDarkHeaderLogo, updateHomeCostStrip, addGlassButtons, addNextStepButtons, NEXT_STEPS, FEE_TOTAL } from '../website/site-updates.mjs';
+import { updateCostsPage, useDarkHeaderLogo, updateHomeCostStrip, addGlassButtons, addNextStepButtons, addCaseStudyHeadline, removeLotRentStrip, NEXT_STEPS, FEE_TOTAL } from '../website/site-updates.mjs';
 import { visibleText } from '../website/editorial.mjs';
 
 const page = fs.readFileSync(new URL('./fixtures/costs-index.html', import.meta.url), 'utf8');
@@ -67,14 +67,14 @@ test('glass button stylesheet goes in last, once', () => {
   const h = '<head><link rel="stylesheet" href="editorial.css" />\n</head><body></body>';
   const { html, changed } = addGlassButtons(h);
   assert.equal(changed, true);
-  assert.match(html, /editorial\.css" \/>\n<link rel="stylesheet" href="\/glass-buttons\.css\?v=8" \/>\n<\/head>/);
+  assert.match(html, /editorial\.css" \/>\n<link rel="stylesheet" href="\/glass-buttons\.css\?v=9" \/>\n<\/head>/);
   assert.equal(addGlassButtons(html).changed, false);
 });
 
 test('glass stylesheet link is bumped so browsers load the new look', () => {
   const { html, changed } = addGlassButtons('<head><link rel="stylesheet" href="/glass-buttons.css" />\n</head>');
   assert.equal(changed, true);
-  assert.match(html, /href="\/glass-buttons\.css\?v=8"/);
+  assert.match(html, /href="\/glass-buttons\.css\?v=9"/);
 });
 
 const home = fs.readFileSync(new URL('./fixtures/site-index.html', import.meta.url), 'utf8');
@@ -89,7 +89,8 @@ test('next-step buttons: one at the end of each of the five sections, right word
     const part = html.slice(start, end);
     assert.ok(part.includes(`next-step${s.gold ? ' next-step-gold' : ''}" href="${s.href}">${s.text}</a>`), s.id);
   }
-  assert.match(html, /<span class="cs-pending">Sold<\/span><\/p>\n\s*<div class="next-step-wrap" data-step="case-study"><a class="btn btn-solid next-step next-step-gold" href="tel:\+18086319258">Your home could be next<\/a><p class="next-step-note">Call or text Shane · <a href="tel:\+18086319258">\(808\) 631-9258<\/a><\/p><\/div>/);
+  assert.match(html, /<span class="cs-pending">Sold<\/span><\/p>\n\s*<div class="next-step-wrap" data-step="case-study"><a class="btn btn-solid next-step next-step-gold" href="tel:\+18086319258">Call or text \(808\) 631-9258<\/a><\/div>/);
+  assert.doesNotMatch(html, /next-step-note/);
   assert.match(html, /<a class="btn btn-solid next-step" href="\/water-oak-market\/">See this week’s market<\/a>/);
   assert.match(html, /<a class="btn btn-solid next-step" href="#photo-intake">Send me a few photos<\/a>/);
   assert.match(html, /<a class="btn btn-solid next-step" href="tel:\+18086319258">Let’s sell your home<\/a>/);
@@ -98,11 +99,11 @@ test('next-step buttons: one at the end of each of the five sections, right word
 
 test('next-step buttons: nothing else on the page changes', () => {
   const { html } = addNextStepButtons(home);
-  const added = [...NEXT_STEPS.map(s => s.text), 'Call or text Shane ·', '(808) 631-9258'];
+  const added = NEXT_STEPS.map(s => s.text);
   const before = visibleText(home);
   const after = visibleText(html);
   // only the button words and the one small line are new
-  assert.equal(after.length, before.length + NEXT_STEPS.length + 2);
+  assert.equal(after.length, before.length + NEXT_STEPS.length);
   for (const t of after.filter(t => !before.includes(t))) assert.ok(added.some(a => t.includes(a) || a.includes(t)), t);
   const strip = html.replace(/\n?\s*<div class="next-step-wrap"[^>]*>.*?<\/div>\n?\s*/g, '').replace(/<style>\nhtml body \.next-step-wrap[\s\S]*?<\/style>\n/, '');
   assert.equal(strip.replace(/\s+/g, ''), home.replace(/\s+/g, ''));
@@ -125,17 +126,43 @@ test('glass look covers the new buttons and both Ask Shane buttons', () => {
 test('next-step buttons: the live page with the first version gets the gold button + note, still five buttons', () => {
   // live: logo sits inside the "725 Sutton St. | Water Oak | Sold" line; first-version green button below it
   const live = home.replace('<span class="cs-pending">Sold</span></p>', '<span class="cs-pending">Sold</span><img src="assets/logo-wordmark.png" alt="" /></p>');
-  const v1 = live.replace(/(<p class="cs-prop">[\s\S]*?<\/p>)/, '$1\n            <div class="next-step-wrap" data-step="case-study"><a class="btn btn-solid next-step" href="tel:+18086319258">Your home could be next</a></div>')
+  const v1 = live.replace(/(<p class="cs-prop">[\s\S]*?<\/p>)/, '$1\n            <div class="next-step-wrap" data-step="case-study"><a class="btn btn-solid next-step next-step-gold" href="tel:+18086319258">Your home could be next</a><p class="next-step-note">Call or text Shane · <a href="tel:+18086319258">(808) 631-9258</a></p></div>')
     .replace('</head>', '<style>\nhtml body .next-step-wrap{text-align:center}\n</style>\n</head>');
   const { html, changed } = addNextStepButtons(v1);
   assert.equal(changed, true);
   assert.equal((html.match(/class="next-step-wrap"/g) || []).length, 5);
   assert.equal((html.match(/<style>\nhtml body \.next-step-wrap/g) || []).length, 1);
-  assert.match(html, /logo-wordmark\.png" alt="" \/><\/p>\n\s*<div class="next-step-wrap" data-step="case-study"><a class="btn btn-solid next-step next-step-gold"/);
+  assert.match(html, /logo-wordmark\.png" alt="" \/><\/p>\n\s*<div class="next-step-wrap" data-step="case-study"><a class="btn btn-solid next-step next-step-gold" href="tel:\+18086319258">Call or text \(808\) 631-9258<\/a><\/div>/);
+  assert.doesNotMatch(html, /Your home could be next<\/a>|next-step-note/);
   assert.equal(html, addNextStepButtons(live).html);
 });
 
 test('gold glass for the case-study button', () => {
   const css = fs.readFileSync(new URL('../website/editorial/glass-buttons.css', import.meta.url), 'utf8');
   assert.match(css, /a\.btn\.next-step\.next-step\.next-step-gold\{\s*background:linear-gradient[^;]*#C9A35E!important/);
+});
+
+test('case study: "Your home could be next" headline sits between the Sold line and the logo', () => {
+  const live = home.replace('<span class="cs-pending">Sold</span></p>', '<span class="cs-pending">Sold</span><img src="assets/logo-wordmark.png" alt="" /></p>');
+  const { html, changed } = addCaseStudyHeadline(live);
+  assert.equal(changed, true);
+  assert.match(html, /<span class="cs-pending">Sold<\/span><span class="cs-next">Your home could be next<\/span><img src="assets\/logo-wordmark\.png"/);
+  assert.match(html, /span\.cs-next\{[^}]*text-transform:uppercase/);
+  assert.equal(addCaseStudyHeadline(html).changed, false);
+  assert.throws(() => addCaseStudyHeadline(home.replace('class="cs-prop"', 'class="x"')), /Sold" line not found/);
+});
+
+test('lot rent strip and its living-in-Water-Oak link come off; nothing else does', () => {
+  const { html, changed } = removeLotRentStrip(home);
+  assert.equal(changed, true);
+  assert.doesNotMatch(html, /cost-strip"|Lot rent starts at|Want to know more about living in Water Oak/);
+  const gone = visibleText(home).filter(t => !visibleText(html).includes(t));
+  for (const t of gone) assert.match(t, /Lot rent starts|\$811|a month for a standard lot|See the 2027 costs|living in Water Oak/, t);
+  assert.match(html, /href="\/living-in-water-oak\/"|href="\/water-oak-2027-costs\/"/); // menu links stay
+  assert.equal(removeLotRentStrip(html).changed, false);
+});
+
+test('gold glass on the market chart bars', () => {
+  const css = fs.readFileSync(new URL('../website/editorial/glass-buttons.css', import.meta.url), 'utf8');
+  assert.match(css, /\.gd-bar i,\s*html body #main \.gx-stage \.gd-chart \.gd-split i,\s*html body #main \.gx-stage \.gd-chart \.gd-rng\{\s*background:\s*linear-gradient\(180deg,rgba\(255,255,255,\.62\)/);
 });
