@@ -91,3 +91,32 @@ html body #main .fee-card.fee-card{
     0 40px 70px -24px rgba(6,30,20,.65)!important;
   transform:translateY(-4px);
 }
+
+/* ---------- Nov 28, 2026: same emerald glass on the homepage next-step buttons
+   (incl. the one in the dark case study) and both "Ask Shane" buttons in the weekly market card ---------- */
+html body #main a.btn.next-step.next-step,
+html body #main .gx-stage .gx-ask a.gx-btn.gx-btn{
+  background:var(--gb-face),var(--gb-emerald)!important;
+  color:var(--gb-ivory)!important;
+  -webkit-text-fill-color:var(--gb-ivory)!important;
+  border:1px solid var(--gb-gold)!important;
+  border-radius:3px!important;
+  box-shadow:var(--gb-shadow)!important;
+  -webkit-backdrop-filter:blur(6px) saturate(140%);backdrop-filter:blur(6px) saturate(140%);
+  text-shadow:0 1px 0 rgba(0,0,0,.28)!important;
+  letter-spacing:.12em;
+  transition:background .25s ease, box-shadow .25s ease, border-color .25s ease, transform .25s ease;
+}
+html body #main a.btn.next-step.next-step:is(:hover, :focus-visible),
+html body #main .gx-stage .gx-ask a.gx-btn.gx-btn:is(:hover, :focus-visible){
+  background:var(--gb-face),var(--gb-emerald-hi)!important;
+  color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;
+  border-color:var(--gb-gold-hi)!important;
+  box-shadow:var(--gb-shadow-hover)!important;
+  transform:translateY(-1px);
+}
+html body #main a.btn.next-step.next-step:active,
+html body #main .gx-stage .gx-ask a.gx-btn.gx-btn:active{transform:translateY(0);box-shadow:var(--gb-shadow)!important}
+@media (prefers-reduced-motion: reduce){
+  html body #main a.btn.next-step, html body #main .gx-stage a.gx-btn{transition:none!important;transform:none!important}
+}

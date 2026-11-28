@@ -1,4 +1,4 @@
-// Site updates (Nov 18, 2026), run on the freshly copied LIVE site after mirror.mjs.
+// Site updates (Nov 18, 2026; next-step buttons Nov 28), run on the freshly copied LIVE site after mirror.mjs.
 // 1) 2027 costs page: fee explanation, column + heading renames, mailbox-inclusive fee
 //    total ($91.46), Back to Home button.
 // 2) Header logo on every page uses the dark-lettered copy of the original logo
@@ -91,9 +91,49 @@ export function updateHomeCostStrip(html) {
   return { html: html.replace('about $901 with fees', 'about $902 with fees'), changed: true };
 }
 
+// 5) Next-step buttons at the end of homepage sections that ended with nothing (Nov 28, 2026).
+//    Each one checks its spot first and stops (no deploy) if the page is not as expected.
+const TEL = 'tel:+18086319258';
+export const NEXT_STEPS = [
+  { id: 'case-study', text: 'Your home could be next', href: TEL, after: /<p class="cs-prop">[\s\S]*?<\/p>/ },
+  { id: 'market', text: 'See this week’s market', href: '/water-oak-market/' },
+  { id: 'pricing', text: 'Let’s sell your home', href: TEL },
+  { id: 'presentation', text: 'Send me a few photos', href: '#photo-intake' },
+  { id: 'why', text: 'Give your neighbor a call', href: TEL },
+];
+const NEXT_MARK = 'class="next-step-wrap"';
+
+export function addNextStepButtons(html) {
+  if (html.includes(NEXT_MARK)) return { html, changed: false };
+  let out = html;
+  for (const s of NEXT_STEPS) {
+    const btn = `<div ${NEXT_MARK} data-step="${s.id}"><a class="btn btn-solid next-step" href="${s.href}">${s.text}</a></div>`;
+    const start = out.search(new RegExp(`<section\\b[^>]*\\bid="${s.id}"`));
+    if (start < 0) throw new Error(`homepage: section "${s.id}" not found`);
+    const end = out.indexOf('</section>', start);
+    if (end < 0) throw new Error(`homepage: end of section "${s.id}" not found`);
+    if (s.after) {
+      const m = s.after.exec(out.slice(start, end));
+      if (!m) throw new Error(`homepage: spot for the "${s.id}" button not found`);
+      const at = start + m.index + m[0].length;
+      out = out.slice(0, at) + '\n            ' + btn + out.slice(at);
+    } else {
+      out = out.slice(0, end) + '  ' + btn + '\n    ' + out.slice(end);
+    }
+  }
+  if (!out.includes('</head>')) throw new Error('homepage: </head> not found');
+  out = out.replace('</head>', `<style>
+html body .next-step-wrap{text-align:center;margin:34px auto 6px;padding:0 20px}
+html body .cs .next-step-wrap{text-align:left;padding:0;margin:26px 0 14px}
+html body a.btn.next-step{display:inline-block;min-height:52px;box-sizing:border-box;padding:16px 24px;font-size:15px;line-height:1.2;max-width:100%;text-decoration:none;text-transform:uppercase}
+</style>
+</head>`);
+  return { html: out, changed: true };
+}
+
 // 4) Emerald glass buttons on every page (stylesheet loaded last).
 export function addGlassButtons(html) {
-  const V = '/glass-buttons.css?v=6';
+  const V = '/glass-buttons.css?v=7';
   if (html.includes(V) || !html.includes('</head>')) return { html, changed: false };
   if (html.includes('/glass-buttons.css')) return { html: html.replace(/\/glass-buttons\.css(\?v=\d+)?/, V), changed: true };
   const i = html.lastIndexOf('</head>');
@@ -120,7 +160,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   console.log(c.changed ? 'Costs page updated.' : 'Costs page already updated.');
   const home = path.join(dir, 'index.html');
   const h = updateHomeCostStrip(fs.readFileSync(home, 'utf8'));
-  if (h.changed) fs.writeFileSync(home, h.html);
+  const ns = addNextStepButtons(h.html);
+  if (h.changed || ns.changed) fs.writeFileSync(home, ns.html);
+  console.log(ns.changed ? 'Next-step buttons added to the homepage.' : 'Next-step buttons already there.');
   fs.copyFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'editorial', 'glass-buttons.css'), path.join(dir, 'glass-buttons.css'));
   let n = 0, g = 0;
   for (const f of htmlFiles(dir)) {
