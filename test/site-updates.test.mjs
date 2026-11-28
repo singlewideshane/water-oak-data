@@ -67,14 +67,14 @@ test('glass button stylesheet goes in last, once', () => {
   const h = '<head><link rel="stylesheet" href="editorial.css" />\n</head><body></body>';
   const { html, changed } = addGlassButtons(h);
   assert.equal(changed, true);
-  assert.match(html, /editorial\.css" \/>\n<link rel="stylesheet" href="\/glass-buttons\.css\?v=7" \/>\n<\/head>/);
+  assert.match(html, /editorial\.css" \/>\n<link rel="stylesheet" href="\/glass-buttons\.css\?v=8" \/>\n<\/head>/);
   assert.equal(addGlassButtons(html).changed, false);
 });
 
 test('glass stylesheet link is bumped so browsers load the new look', () => {
   const { html, changed } = addGlassButtons('<head><link rel="stylesheet" href="/glass-buttons.css" />\n</head>');
   assert.equal(changed, true);
-  assert.match(html, /href="\/glass-buttons\.css\?v=7"/);
+  assert.match(html, /href="\/glass-buttons\.css\?v=8"/);
 });
 
 const home = fs.readFileSync(new URL('./fixtures/site-index.html', import.meta.url), 'utf8');
@@ -87,9 +87,9 @@ test('next-step buttons: one at the end of each of the five sections, right word
     const start = html.search(new RegExp(`<section\\b[^>]*\\bid="${s.id}"`));
     const end = html.indexOf('</section>', start);
     const part = html.slice(start, end);
-    assert.ok(part.includes(`<a class="btn btn-solid next-step" href="${s.href}">${s.text}</a>`), s.id);
+    assert.ok(part.includes(`next-step${s.gold ? ' next-step-gold' : ''}" href="${s.href}">${s.text}</a>`), s.id);
   }
-  assert.match(html, /<span class="cs-pending">Sold<\/span><\/p>\n\s*<div class="next-step-wrap" data-step="case-study"><a class="btn btn-solid next-step" href="tel:\+18086319258">Your home could be next<\/a><\/div>/);
+  assert.match(html, /<span class="cs-pending">Sold<\/span><\/p>\n\s*<div class="next-step-wrap" data-step="case-study"><a class="btn btn-solid next-step next-step-gold" href="tel:\+18086319258">Your home could be next<\/a><p class="next-step-note">Call or text Shane · <a href="tel:\+18086319258">\(808\) 631-9258<\/a><\/p><\/div>/);
   assert.match(html, /<a class="btn btn-solid next-step" href="\/water-oak-market\/">See this week’s market<\/a>/);
   assert.match(html, /<a class="btn btn-solid next-step" href="#photo-intake">Send me a few photos<\/a>/);
   assert.match(html, /<a class="btn btn-solid next-step" href="tel:\+18086319258">Let’s sell your home<\/a>/);
@@ -98,8 +98,12 @@ test('next-step buttons: one at the end of each of the five sections, right word
 
 test('next-step buttons: nothing else on the page changes', () => {
   const { html } = addNextStepButtons(home);
-  const added = NEXT_STEPS.map(s => s.text);
-  assert.deepEqual(visibleText(html).filter(t => !added.includes(t)), visibleText(home));
+  const added = [...NEXT_STEPS.map(s => s.text), 'Call or text Shane ·', '(808) 631-9258'];
+  const before = visibleText(home);
+  const after = visibleText(html);
+  // only the button words and the one small line are new
+  assert.equal(after.length, before.length + NEXT_STEPS.length + 2);
+  for (const t of after.filter(t => !before.includes(t))) assert.ok(added.some(a => t.includes(a) || a.includes(t)), t);
   const strip = html.replace(/\n?\s*<div class="next-step-wrap"[^>]*>.*?<\/div>\n?\s*/g, '').replace(/<style>\nhtml body \.next-step-wrap[\s\S]*?<\/style>\n/, '');
   assert.equal(strip.replace(/\s+/g, ''), home.replace(/\s+/g, ''));
 });
@@ -107,6 +111,7 @@ test('next-step buttons: nothing else on the page changes', () => {
 test('next-step buttons: safe to run twice, stops if a section is missing', () => {
   const once = addNextStepButtons(home).html;
   assert.equal(addNextStepButtons(once).changed, false);
+  assert.equal(addNextStepButtons(once).html, once);
   assert.throws(() => addNextStepButtons(home.replace('id="why"', 'id="story"')), /section "why" not found/);
   assert.throws(() => addNextStepButtons(home.replace('class="cs-prop"', 'class="cs-x"')), /case-study/);
 });
@@ -115,4 +120,22 @@ test('glass look covers the new buttons and both Ask Shane buttons', () => {
   const css = fs.readFileSync(new URL('../website/editorial/glass-buttons.css', import.meta.url), 'utf8');
   assert.match(css, /a\.btn\.next-step\.next-step,\s*html body #main \.gx-stage \.gx-ask a\.gx-btn\.gx-btn\{\s*background:var\(--gb-face\),var\(--gb-emerald\)!important/);
   assert.match(css, /border:1px solid var\(--gb-gold\)!important/);
+});
+
+test('next-step buttons: the live page with the first version gets the gold button + note, still five buttons', () => {
+  // live: logo sits inside the "725 Sutton St. | Water Oak | Sold" line; first-version green button below it
+  const live = home.replace('<span class="cs-pending">Sold</span></p>', '<span class="cs-pending">Sold</span><img src="assets/logo-wordmark.png" alt="" /></p>');
+  const v1 = live.replace(/(<p class="cs-prop">[\s\S]*?<\/p>)/, '$1\n            <div class="next-step-wrap" data-step="case-study"><a class="btn btn-solid next-step" href="tel:+18086319258">Your home could be next</a></div>')
+    .replace('</head>', '<style>\nhtml body .next-step-wrap{text-align:center}\n</style>\n</head>');
+  const { html, changed } = addNextStepButtons(v1);
+  assert.equal(changed, true);
+  assert.equal((html.match(/class="next-step-wrap"/g) || []).length, 5);
+  assert.equal((html.match(/<style>\nhtml body \.next-step-wrap/g) || []).length, 1);
+  assert.match(html, /logo-wordmark\.png" alt="" \/><\/p>\n\s*<div class="next-step-wrap" data-step="case-study"><a class="btn btn-solid next-step next-step-gold"/);
+  assert.equal(html, addNextStepButtons(live).html);
+});
+
+test('gold glass for the case-study button', () => {
+  const css = fs.readFileSync(new URL('../website/editorial/glass-buttons.css', import.meta.url), 'utf8');
+  assert.match(css, /a\.btn\.next-step\.next-step\.next-step-gold\{\s*background:linear-gradient[^;]*#C9A35E!important/);
 });
