@@ -95,7 +95,8 @@ export function updateHomeCostStrip(html) {
 //    Each one checks its spot first and stops (no deploy) if the page is not as expected.
 const TEL = 'tel:+18086319258';
 export const NEXT_STEPS = [
-  { id: 'case-study', text: 'Your home could be next', href: TEL, after: /<p class="cs-prop">[\s\S]*?<\/p>/ },
+  { id: 'case-study', text: 'Your home could be next', href: TEL, after: /<p class="cs-prop">[\s\S]*?<\/p>/, gold: true,
+    note: 'Call or text Shane · <a href="tel:+18086319258">(808) 631-9258</a>' },
   { id: 'market', text: 'See this week’s market', href: '/water-oak-market/' },
   { id: 'pricing', text: 'Let’s sell your home', href: TEL },
   { id: 'presentation', text: 'Send me a few photos', href: '#photo-intake' },
@@ -103,11 +104,19 @@ export const NEXT_STEPS = [
 ];
 const NEXT_MARK = 'class="next-step-wrap"';
 
+const NEXT_STYLE = /<style>\nhtml body \.next-step-wrap[\s\S]*?<\/style>\n/;
+// exact inverse of the two ways a button is put in below
+const NEXT_BLOCK_AFTER = /\n {12}<div class="next-step-wrap"[^>]*>(?:(?!<\/div>)[\s\S])*<\/div>(?!\n {4}<\/section>)/g;
+const NEXT_BLOCK_END = /  <div class="next-step-wrap"[^>]*>(?:(?!<\/div>)[\s\S])*<\/div>\n {4}(?=<\/section>)/g;
+
+// Takes out earlier next-step buttons (the live site already has them) and puts the current set in,
+// so a change to a button reaches the live page. Same result every run.
 export function addNextStepButtons(html) {
-  if (html.includes(NEXT_MARK)) return { html, changed: false };
-  let out = html;
+  let out = html.replace(NEXT_BLOCK_END, '').replace(NEXT_BLOCK_AFTER, '').replace(NEXT_STYLE, '');
   for (const s of NEXT_STEPS) {
-    const btn = `<div ${NEXT_MARK} data-step="${s.id}"><a class="btn btn-solid next-step" href="${s.href}">${s.text}</a></div>`;
+    const cls = s.gold ? 'btn btn-solid next-step next-step-gold' : 'btn btn-solid next-step';
+    const note = s.note ? `<p class="next-step-note">${s.note}</p>` : '';
+    const btn = `<div ${NEXT_MARK} data-step="${s.id}"><a class="${cls}" href="${s.href}">${s.text}</a>${note}</div>`;
     const start = out.search(new RegExp(`<section\\b[^>]*\\bid="${s.id}"`));
     if (start < 0) throw new Error(`homepage: section "${s.id}" not found`);
     const end = out.indexOf('</section>', start);
@@ -124,16 +133,19 @@ export function addNextStepButtons(html) {
   if (!out.includes('</head>')) throw new Error('homepage: </head> not found');
   out = out.replace('</head>', `<style>
 html body .next-step-wrap{text-align:center;margin:34px auto 6px;padding:0 20px}
-html body .cs .next-step-wrap{text-align:left;padding:0;margin:26px 0 14px}
+html body .cs .next-step-wrap{text-align:center;padding:0;margin:26px 0 14px}
+html body .next-step-wrap p.next-step-note{margin:14px 0 0;font-size:16px;line-height:1.4;color:#F6F1E7}
+html body .next-step-wrap p.next-step-note a{color:#D9BF8E;white-space:nowrap}
 html body a.btn.next-step{display:inline-block;min-height:52px;box-sizing:border-box;padding:16px 24px;font-size:15px;line-height:1.2;max-width:100%;text-decoration:none;text-transform:uppercase}
+html body a.btn.next-step.next-step-gold{padding:19px 30px;font-size:17px;min-height:58px;letter-spacing:.08em!important}
 </style>
 </head>`);
-  return { html: out, changed: true };
+  return { html: out, changed: out !== html };
 }
 
 // 4) Emerald glass buttons on every page (stylesheet loaded last).
 export function addGlassButtons(html) {
-  const V = '/glass-buttons.css?v=7';
+  const V = '/glass-buttons.css?v=8';
   if (html.includes(V) || !html.includes('</head>')) return { html, changed: false };
   if (html.includes('/glass-buttons.css')) return { html: html.replace(/\/glass-buttons\.css(\?v=\d+)?/, V), changed: true };
   const i = html.lastIndexOf('</head>');
@@ -162,7 +174,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const h = updateHomeCostStrip(fs.readFileSync(home, 'utf8'));
   const ns = addNextStepButtons(h.html);
   if (h.changed || ns.changed) fs.writeFileSync(home, ns.html);
-  console.log(ns.changed ? 'Next-step buttons added to the homepage.' : 'Next-step buttons already there.');
+  console.log(ns.changed ? 'Next-step buttons updated on the homepage.' : 'Next-step buttons already current.');
   fs.copyFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'editorial', 'glass-buttons.css'), path.join(dir, 'glass-buttons.css'));
   let n = 0, g = 0;
   for (const f of htmlFiles(dir)) {
