@@ -52,6 +52,8 @@ export function dropPortrait(html) {
 }
 
 export function applyEditorial(html) {
+  // The Nov 29 homepage (website/new-home) replaces this redesign: leave it alone.
+  if (html.includes('<meta name="sws-home"')) return { html, changed: false };
   if (html.includes(MARK)) {
     const out = dropPortrait(html);
     return { html: out, changed: out !== html };

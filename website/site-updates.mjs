@@ -216,6 +216,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   if (c.changed) fs.writeFileSync(costs, c.html);
   console.log(c.changed ? 'Costs page updated.' : 'Costs page already updated.');
   const home = path.join(dir, 'index.html');
+  const newHome = fs.readFileSync(home, 'utf8').includes('<meta name="sws-home"');
+  if (newHome) console.log('New homepage is live: homepage edits skipped.');
+  else {
   const h = updateHomeCostStrip(fs.readFileSync(home, 'utf8'));
   const ns = addNextStepButtons(h.html);
   const hd = addCaseStudyHeadline(ns.html);
@@ -226,10 +229,12 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   console.log(or.changed ? '"Selling? Start here" section removed.' : '"Selling? Start here" section already gone.');
   console.log(lr.changed ? 'Lot rent strip removed from the homepage.' : 'Lot rent strip already gone.');
   console.log(ns.changed ? 'Next-step buttons updated on the homepage.' : 'Next-step buttons already current.');
+  }
   fs.copyFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'editorial', 'glass-buttons.css'), path.join(dir, 'glass-buttons.css'));
   let n = 0, g = 0;
   for (const f of htmlFiles(dir)) {
     const before = fs.readFileSync(f, 'utf8');
+    if (before.includes('<meta name="sws-home"')) continue;
     const a = useDarkHeaderLogo(before), b = addGlassButtons(a.html);
     if (a.changed) n++;
     if (b.changed) g++;
