@@ -1,72 +1,118 @@
 /* =========================================================
-   SingleWideShane design polish (preview, Nov 28 2026)
-   Design only: no words change. Loaded last.
-   One type system, one spacing rhythm, one card style, bigger warm photos,
-   one signature detail (a short gold rule above each section heading).
-   Glass buttons, the $900 card and the gold chart bars keep their look.
+   SingleWideShane design rework (preview, Nov 28 2026) — design only, every word unchanged.
+   Bold color bands · big serif headlines · full-width photos · one card style ·
+   one logo (header + footer) · one signature gold rule. Glass buttons kept.
    ========================================================= */
 :root{
-  --p-ivory:#F8F5EE; --p-sand:#EFE9DC; --p-ink:#1F2421; --p-ink2:#4C524D;
-  --p-green:#183F32; --p-gold:#B8955A; --p-gold-hi:#D9BF8E;
-  --p-rule:rgba(31,36,33,.14); --p-rule-dk:rgba(248,245,238,.2);
-  --p-serif:"Cormorant Garamond","Libre Caslon Display",Georgia,serif;
-  --p-sans:"Lexend","Helvetica Neue",Arial,sans-serif;
-  --p-pad:clamp(64px,8vw,112px);
+  --v-ivory:#F8F5EE; --v-sand:#EEE7D8; --v-green:#183F32; --v-green-2:#123227;
+  --v-ink:#1F2421; --v-ink-2:#4C524D; --v-gold:#C9A869; --v-gold-hi:#E0C894;
+  --v-rule:rgba(31,36,33,.16); --v-rule-dk:rgba(248,245,238,.22);
+  --v-serif:"Cormorant Garamond",Georgia,serif; --v-sans:"Lexend","Helvetica Neue",Arial,sans-serif;
+  --v-pad:clamp(72px,9vw,136px);
 }
+html body{background:var(--v-ivory)!important;color:var(--v-ink)!important;font-size:18px}
 
-/* ---------- type ---------- */
-html body{background:var(--p-ivory)!important;color:var(--p-ink)}
-html body #main :is(h2,h3){font-family:var(--p-serif)!important;font-weight:400!important;letter-spacing:-.005em}
-html body #main section > .wrap h2, html body #main .cs h2, html body #main :is(#homes-title,#data-title,#worth-title,#pricing-title,#pres-title,#shorts-title,#story-title,#intake-title,#res-title,#faq-title,#closing-title,#cs-title,#roles-title){
-  font-size:clamp(2.25rem,4.2vw,3.5rem)!important;line-height:1.06!important;text-wrap:balance}
-html body #main :is(h3){font-size:clamp(1.35rem,1.8vw,1.6rem)!important;line-height:1.2!important}
-html body #main :is(p,li,dd,label){line-height:1.65}
+/* ---------- type: one big serif scale ---------- */
+html body #main h1, html body #main h2, html body #main h3{font-family:var(--v-serif)!important;font-weight:400!important;letter-spacing:-.01em!important;text-transform:none!important}
+html body #main section h2, html body #main .fx-think h2{font-size:clamp(2.6rem,5.6vw,4.75rem)!important;line-height:1.02!important;text-wrap:balance;margin-bottom:.45em!important}
+html body #main section h3{font-size:clamp(1.45rem,2vw,1.85rem)!important;line-height:1.15!important}
+html body #main :is(p,li,dd,label,summary){font-size:clamp(1.02rem,1.1vw,1.125rem)}
+html body #main :is(p,li,dd){line-height:1.7!important}
+/* signature gold rule above section headings */
+html body #main section h2[id]::before{content:""!important;display:block!important;width:56px!important;height:1px!important;background:var(--v-gold)!important;margin:0 0 26px!important;position:static!important;transform:none!important;opacity:1!important;border:0!important}
+html body #main :is(#homes-title,#data-title,#faq-title,#res-title,#shorts-title,#pres-title)::before{margin:0 auto 26px!important}
+html body #main :is(.section-head,.mk-head,.pz-head,.bx-head,.faq .wrap>h2){text-align:center!important}
 
-/* signature: short gold rule above each section heading */
-html body #main :is(#homes-title,#data-title,#worth-title,#pricing-title,#pres-title,#shorts-title,#story-title,#intake-title,#res-title,#faq-title,#cs-title)::before{
-  content:""!important;display:block!important;width:44px;height:1px;background:var(--p-gold)!important;margin:0 0 22px!important;position:static!important;transform:none!important;opacity:1!important}
-html body #main :is(#homes-title,#data-title,#faq-title)::before{margin:0 auto 22px!important}
+/* ---------- spacing: one rhythm, wider content ---------- */
+html body #main > section.section, html body #main > section.roles, html body #main > section.ed-intro, html body #main > section.cs{padding:var(--v-pad) 0!important;margin:0!important}
+html body #main .wrap{max-width:1240px!important}
 
-/* ---------- one spacing rhythm ---------- */
-html body #main > section.section, html body #main > section.roles{padding-top:var(--p-pad)!important;padding-bottom:var(--p-pad)!important}
-html body #main .section-head, html body #main :is(.mk-head,.pz-head,.bx-head){margin-bottom:clamp(32px,4vw,56px)!important}
+/* ---------- color bands ---------- */
+html body #main > :is(#case-study,#about,#home-worth){background:var(--v-green)!important;background-image:none!important;color:var(--v-ivory)!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+html body #main > :is(#case-study,#about,#home-worth) :is(h2,h3,p,li,span,b,strong,em,dt,dd,label,figcaption,blockquote){color:var(--v-ivory)!important;-webkit-text-fill-color:currentColor!important;background:none!important}
+html body #main > :is(#case-study,#about,#home-worth) :is(.cs-kicker,.cs-tag,.cs-sub,.cs-intro,.cs-result,.cs-big,.cs-huge,.cs-num,.roles-intro,.role span,.why-accent,.lead){color:var(--v-gold-hi)!important}
+html body #main > :is(.ed-band,#pricing,#homes-for-sale,#shorts,#checklist){background:var(--v-sand)!important;background-image:none!important}
+html body #main > :is(.ed-intro,#presentation,#market,#why,#photo-intake,#faq){background:var(--v-ivory)!important;background-image:none!important}
 
-/* ---------- one card style: no boxes, no shadows, thin rules ---------- */
-html body #main :is(.mk-card,.bx-card,.why-card,.ik-card,.faq-item,.realtors,.cs-list li,.pz-col,.home-card,.intake .tip){
-  background:transparent!important;background-image:none!important;box-shadow:none!important;border-radius:0!important;border:0!important}
+/* ---------- hero: taller, bigger headline ---------- */
+html body #main .ed-hero{min-height:min(88vh,860px)!important}
+html body #main .ed-hero h1{font-size:clamp(2.8rem,6vw,5.4rem)!important;line-height:1.0!important;text-wrap:balance}
+html body #main .ed-hero .fx-eyebrow{font-family:var(--v-serif)!important;font-size:clamp(1.6rem,2.6vw,2.4rem)!important;line-height:1.1!important;letter-spacing:0!important;text-transform:none!important;margin-bottom:.4em!important}
+
+/* ---------- $900 band: big and simple ---------- */
+html body #main .ed-band{padding:clamp(28px,3.5vw,44px) 0!important;border:0!important}
+html body #main .ed-band .fx-offer{font-size:clamp(1.05rem,1.3vw,1.25rem)!important}
+html body #main .ed-band .fx-offer strong{font-family:var(--v-serif)!important;font-weight:400!important;font-size:clamp(3rem,5vw,4.5rem)!important;line-height:1!important;vertical-align:middle;margin-right:.25em;color:var(--v-green)!important}
+
+/* ---------- Dad's sale: full-bleed emerald, big photo ---------- */
+html body #main #case-study{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:0!important;padding:0!important;max-width:none!important;width:100%!important;align-items:stretch!important;margin:0!important}
+html body #main #case-study .cs-photo{margin:0!important;width:auto!important;max-width:none!important;align-self:start!important;position:sticky!important;top:84px;height:calc(100vh - 84px)!important;min-height:520px;overflow:hidden;grid-column:1;grid-row:1}
+html body #main #case-study .cs-photo img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover!important;border-radius:0!important;box-shadow:none!important}
+html body #main #case-study .cs-body{padding:var(--v-pad) clamp(28px,6vw,96px)!important;max-width:720px;grid-column:2;grid-row:1}
+html body #main #case-study .cs-list{border-top:1px solid var(--v-rule-dk)}
+html body #main #case-study .cs-list li{background:none!important;border:0!important;border-bottom:1px solid var(--v-rule-dk)!important;padding:16px 0!important;box-shadow:none!important;border-radius:0!important}
+html body #main #case-study :is(.cs-huge,.cs-big,.cs-num){font-family:var(--v-serif)!important;font-weight:400!important}
+html body #main #case-study .cs-num{font-size:clamp(3rem,5vw,4.5rem)!important}
+
+/* ---------- intro (bio): large editorial text ---------- */
+html body #main .ed-intro .fx-flow{font-family:var(--v-serif)!important;font-size:clamp(1.6rem,2.6vw,2.35rem)!important;line-height:1.3!important;max-width:900px}
+html body #main .ed-intro .fx-lead{font-family:var(--v-serif)!important;font-size:inherit!important;color:var(--v-green)!important;font-style:italic}
+html body #main .ed-intro .fx-think{border:0!important;border-top:1px solid var(--v-rule)!important;padding-top:32px!important;margin-top:40px!important;max-width:900px;background:none!important;box-shadow:none!important}
+html body #main .ed-intro .fx-think h2{font-size:clamp(2rem,3.4vw,3rem)!important}
+
+/* ---------- roles: huge type on emerald ---------- */
+html body #main #about .role{font-family:var(--v-serif)!important;font-size:clamp(3rem,7vw,6rem)!important;line-height:1!important}
+html body #main #about :is(.roles-split,.roles-foot){border-color:var(--v-rule-dk)!important}
+
+/* ---------- one card style: no boxes, thin rules ---------- */
+html body #main :is(.mk-card,.bx-card,.why-card,.ik-card,.faq-item,.realtors,.pz-col,.home-card,.intake .tip,.ik-form,.worth .form,.bx-packet,.gd-chart){box-shadow:none!important;border-radius:0!important}
+html body #main :is(.mk-card,.bx-card,.why-card,.ik-card,.faq-item,.realtors,.pz-col,.home-card,.intake .tip){background:transparent!important;background-image:none!important;border:0!important}
 html body #main :is(.why-card,.ik-card){padding:0!important}
-html body #main .mk-card, html body #main .pz-col, html body #main .bx-card{border-top:1px solid var(--p-rule)!important;padding:22px 0 0!important}
-html body #main .faq-item{border-bottom:1px solid var(--p-rule)!important;padding:6px 0!important}
-html body #main .faq-list{border-top:1px solid var(--p-rule)}
-html body #main .faq-item summary{font-family:var(--p-serif);font-size:1.45rem;padding:14px 0!important}
-html body #main .cs-list li{border-top:1px solid var(--p-rule-dk)!important;padding:14px 0!important}
-html body #main .mk-icon, html body #main .pz-icon, html body #main .ik-icon, html body #main .gl{display:none!important}
-html body #main .mk-grid{gap:0 40px!important}
-html body #main .realtors{border-top:1px solid var(--p-rule)!important;border-bottom:1px solid var(--p-rule)!important;padding:40px 0!important}
+html body #main :is(.mk-card,.pz-col,.bx-card){border-top:1px solid var(--v-rule)!important;padding:24px 0 0!important}
+html body #main .faq-list{border-top:1px solid var(--v-rule);max-width:860px;margin:0 auto}
+html body #main .faq-item{border-bottom:1px solid var(--v-rule)!important;padding:4px 0!important}
+html body #main .faq-item summary{font-family:var(--v-serif)!important;font-size:clamp(1.4rem,2vw,1.75rem)!important;padding:18px 0!important}
+html body #main :is(.mk-icon,.pz-icon,.ik-icon,.gl,.bx-ic){display:none!important}
+html body #main .realtors{border-top:1px solid var(--v-rule)!important;border-bottom:1px solid var(--v-rule)!important;padding:48px 0!important}
+html body #main .realtors-quote blockquote{font-family:var(--v-serif)!important;font-size:clamp(1.6rem,2.6vw,2.2rem)!important;line-height:1.25!important}
 
-/* ---------- photos: square, warm, larger ---------- */
-html body #main :is(.pz-photos img,.mosaic img,.bx-photo img,.data-photo img,.cs-photo img,.home-photo img){
-  border-radius:0!important;box-shadow:none!important;filter:saturate(.94) contrast(1.03) sepia(.05)}
-html body #main :is(.pz-photos figure,.mosaic,.bx-photo,.data-photo,.cs-photo,.home-photo){border-radius:0!important;box-shadow:none!important;border:0!important;overflow:hidden}
-html body #main .data-photo{margin-top:clamp(40px,5vw,64px)!important}
-html body #main .data-photo img{width:100%;aspect-ratio:21/9;object-fit:cover}
+/* ---------- forms ---------- */
+html body #main #home-worth > .wrap.worth-grid{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;margin:0 auto!important;padding:0 clamp(20px,4vw,40px)!important}
+html body #main #home-worth .worth-copy :is(h2,p){color:var(--v-ivory)!important}
+html body #main #home-worth .worth-copy :is(.lead,.promise){color:var(--v-gold-hi)!important}
+html body #main #about > .wrap{background:transparent!important;border:0!important;box-shadow:none!important;margin:0 auto!important}
+html body #main #pricing .fee-card .fee-amount{font-family:var(--v-serif)!important;font-size:clamp(4.5rem,7vw,6.5rem)!important;line-height:1!important}
+html body #main #home-worth .form{background:var(--v-ivory)!important;padding:clamp(24px,3vw,40px)!important;border:0!important}
+html body #main #home-worth .form label{color:var(--v-ink)!important}
+html body #main .field :is(input,textarea){border-radius:0!important;box-shadow:none!important;background:#fff!important;border:1px solid rgba(31,36,33,.28)!important;font-size:1.0625rem!important;min-height:52px}
+html body #main .ik-form{background:#fff!important;border:1px solid var(--v-rule)!important;padding:clamp(22px,3vw,36px)!important}
+
+/* ---------- photos: full width, square, warm ---------- */
+html body #main :is(.pz-photos img,.mosaic img,.bx-photo img,.data-photo img,.home-photo img){border-radius:0!important;box-shadow:none!important;filter:saturate(.94) contrast(1.03) sepia(.05)}
+html body #main :is(.pz-photos figure,.mosaic,.bx-photo,.data-photo,.home-photo){border-radius:0!important;box-shadow:none!important;border:0!important;overflow:hidden}
+html body #main .data-photo{margin:clamp(48px,6vw,80px) calc(50% - 50vw) 0!important;max-width:none!important;width:100vw!important}
+html body #main .data-photo img{width:100%!important;height:auto!important;aspect-ratio:21/8;object-fit:cover}
+html body #main .pz-photos{gap:12px!important}
+html body #main .pz-photos img{width:100%;aspect-ratio:16/10;object-fit:cover}
+html body #main .pz-photos figcaption{font-size:.75rem!important;letter-spacing:.16em;text-transform:uppercase;margin-top:12px;background:none!important;color:var(--v-ink-2)!important}
+html body #main .mosaic{gap:12px!important}
 html body #main .bx-photo img{aspect-ratio:4/3;object-fit:cover;width:100%;height:auto!important}
-html body #main .pz-photos{gap:16px!important}
-html body #main .pz-photos figcaption{font-size:.75rem!important;letter-spacing:.14em;text-transform:uppercase;margin-top:10px}
 
-/* ---------- one logo: header + footer only (the rest repeated it on every section) ---------- */
+/* ---------- one logo: header + footer only ---------- */
 html body #main img[src*="logo-wordmark"]:is(.sold-a-logo,.flatfee-a-logo,.contact-a-logo,.undercontract-wordmark,.weekly-heading-a-logo,.weekly-corner-a-logo){display:none!important}
 
-/* ---------- labels ---------- */
-html body #main :is(.mk-eyebrow,.cs-kicker,.fee-label,.gx-date,.gx-sec){letter-spacing:.16em}
-
-/* ---------- forms: one field style ---------- */
-html body #main .field :is(input,textarea){border-radius:0!important;box-shadow:none!important;background:#fff!important;border:1px solid rgba(31,36,33,.28)!important}
-html body #main .field label{font-weight:500}
+/* ---------- small labels ---------- */
+html body #main :is(.mk-eyebrow,.fee-label,.gx-date,.gx-sec){letter-spacing:.18em!important}
 
 /* ---------- phone ---------- */
 @media (max-width:760px){
-  :root{--p-pad:56px}
-  html body #main .mk-grid{gap:0!important}
+  :root{--v-pad:64px}
+  html body{font-size:17px}
+  html body #main .ed-hero{min-height:0!important}
+  html body #main #case-study{display:block!important}
+  html body #main #case-study .cs-photo{min-height:0;height:auto!important;position:static!important}
+  html body #main #case-study .cs-photo img{position:static;aspect-ratio:4/3;height:auto!important}
+  html body #main #case-study .cs-body{padding:48px 20px 64px!important}
   html body #main .data-photo img{aspect-ratio:16/10}
+  html body #main #about .role{font-size:3rem!important}
 }
