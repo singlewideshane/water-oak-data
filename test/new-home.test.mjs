@@ -27,10 +27,10 @@ test('every word on the live homepage is still on the new one', () => {
   assert.deepEqual(missing, []);
 });
 
-test('no new wording: only the intro button, plus the menu repeating existing labels', () => {
+test('no new wording on the homepage', () => {
   const was = count(approve(words(body(live))));
   const added = [...count(words(body(home))).keys()].filter(t => !was.has(t));
-  assert.deepEqual(added, ['Skip intro']);
+  assert.deepEqual(added, []);
 });
 
 test('keeps Google Analytics, search verification and the business info', () => {
