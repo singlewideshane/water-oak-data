@@ -49,9 +49,9 @@ p{margin:0 0 1em}
 .pm a:last-child{border-bottom:0}
 
 /* porch */
-.porch{position:relative;background:#14130F;height:540px;overflow:hidden}
+.porch{position:relative;background:#14130F;height:clamp(540px,56.28vw,86vh);overflow:hidden}
 .porch-img,.porch-img img{position:absolute;inset:0;width:100%;height:100%}
-.porch-img img{object-fit:cover;object-position:left 55%}
+.porch-img img{object-fit:cover;object-position:left 80%}
 .porch-words{position:relative;height:100%}
 .porch-in{height:100%;display:flex;align-items:center;justify-content:flex-end}
 .porch-text{width:min(600px,48%);color:var(--ivory)}

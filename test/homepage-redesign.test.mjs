@@ -61,3 +61,9 @@ test('market report page gets the for sale vs. under contract and price range ch
   assert.match(html, /Median asking price '\+m\(d\.median_ask\)/);
   assert.equal(addMarketCharts(html).changed, false);
 });
+
+test('porch photo grows with wide screens so the chair is not cut off', () => {
+  const css = fs.readFileSync(new URL('../website/redesign/redesign.css', import.meta.url), 'utf8');
+  assert.match(css, /\.porch\{[^}]*height:clamp\(540px,56\.28vw,86vh\)/);
+  assert.match(css, /\.porch-img img\{object-fit:cover;object-position:left 80%\}/);
+});
