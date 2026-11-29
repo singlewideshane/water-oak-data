@@ -52,6 +52,8 @@ export function dropPortrait(html) {
 }
 
 export function applyEditorial(html) {
+  // The new homepage (Nov 28, 2026) replaces the editorial one; leave it alone.
+  if (html.includes('href="redesign.css"')) return { html, changed: false };
   if (html.includes(MARK)) {
     const out = dropPortrait(html);
     return { html: out, changed: out !== html };
