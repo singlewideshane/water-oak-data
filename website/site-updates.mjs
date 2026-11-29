@@ -190,7 +190,7 @@ html body .gx-stats .gd-tr, html body .gx-stats img, html body .gx-stats svg, ht
 
 // 4) Emerald glass buttons on every page (stylesheet loaded last).
 export function addGlassButtons(html) {
-  const V = '/glass-buttons.css?v=9';
+  const V = '/glass-buttons.css?v=10';
   if (html.includes(V) || !html.includes('</head>')) return { html, changed: false };
   if (html.includes('/glass-buttons.css')) return { html: html.replace(/\/glass-buttons\.css(\?v=\d+)?/, V), changed: true };
   const i = html.lastIndexOf('</head>');

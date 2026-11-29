@@ -67,14 +67,14 @@ test('glass button stylesheet goes in last, once', () => {
   const h = '<head><link rel="stylesheet" href="editorial.css" />\n</head><body></body>';
   const { html, changed } = addGlassButtons(h);
   assert.equal(changed, true);
-  assert.match(html, /editorial\.css" \/>\n<link rel="stylesheet" href="\/glass-buttons\.css\?v=9" \/>\n<\/head>/);
+  assert.match(html, /editorial\.css" \/>\n<link rel="stylesheet" href="\/glass-buttons\.css\?v=10" \/>\n<\/head>/);
   assert.equal(addGlassButtons(html).changed, false);
 });
 
 test('glass stylesheet link is bumped so browsers load the new look', () => {
   const { html, changed } = addGlassButtons('<head><link rel="stylesheet" href="/glass-buttons.css" />\n</head>');
   assert.equal(changed, true);
-  assert.match(html, /href="\/glass-buttons\.css\?v=9"/);
+  assert.match(html, /href="\/glass-buttons\.css\?v=10"/);
 });
 
 const home = fs.readFileSync(new URL('./fixtures/site-index.html', import.meta.url), 'utf8');
@@ -184,4 +184,11 @@ test('weekly card number boxes: no "Updates weekly." and no logo', () => {
   assert.match(html, /\.gx-stats \.gd-tr, html body \.gx-stats img[^{]*\{display:none!important\}/);
   assert.match(html, /<span>Homes for sale<\/span>/);
   assert.equal(cleanWeeklyStats(html).changed, false);
+});
+
+test('for sale vs. under contract bar: rounded outside, straight split inside', () => {
+  const css = fs.readFileSync(new URL('../website/editorial/glass-buttons.css', import.meta.url), 'utf8');
+  const last = css.slice(css.lastIndexOf('Nov 28 d'));
+  assert.match(last, /\.gd-split\{border-radius:999px!important;overflow:hidden!important/);
+  assert.match(last, /\.gd-split i,\s*html body #main \.gx-stage \.gd-chart \.gd-split em\{border-radius:0!important\}/);
 });
