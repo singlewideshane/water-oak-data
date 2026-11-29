@@ -1,0 +1,156 @@
+/* =========================================================
+   SingleWideShane — emerald glass buttons (Nov 18, 2026)
+   Loaded last on every page. Only green buttons change;
+   gold buttons and the homepage's outlined header button stay as they are.
+   ========================================================= */
+:root{
+  --gb-emerald:#1B4A3A; --gb-emerald-hi:#24604A; --gb-ivory:#F6F1E7;
+  --gb-gold:#C9A869; --gb-gold-hi:#D9BF8E;
+  /* bold glass: glossy upper half, glowing lower edge, gold rim, deep drop shadow */
+  --gb-face:linear-gradient(180deg,rgba(255,255,255,.50) 0%,rgba(255,255,255,.22) 45%,rgba(255,255,255,.04) 50%,rgba(0,0,0,.06) 70%,rgba(0,0,0,.30) 100%),
+            radial-gradient(120% 70% at 50% 115%,rgba(120,220,170,.35) 0%,rgba(120,220,170,0) 60%);
+  --gb-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 0 0 1px rgba(255,255,255,.14),inset 0 -3px 6px rgba(0,0,0,.35),0 2px 3px rgba(10,30,22,.30),0 14px 30px -8px rgba(10,30,22,.65);
+  --gb-shadow-hover:inset 0 1px 0 rgba(255,255,255,.85),inset 0 0 0 1px rgba(255,255,255,.20),inset 0 -3px 6px rgba(0,0,0,.35),0 3px 6px rgba(10,30,22,.30),0 20px 38px -10px rgba(10,30,22,.70);
+}
+
+/* every green button (high specificity so older theme rules don't win) */
+html body :is(#main, .site-header, .site-footer, main, header, footer) :is(a, button).btn-solid:not(.fee-cta):not(.header-call):not(:is(.cs, .closing, .gx-stage) *),
+html body:not(:has(.ed-hero)) .site-header a.btn-solid.header-call,
+html body .wc a.back-home{
+  background:var(--gb-face),var(--gb-emerald)!important;
+  color:var(--gb-ivory)!important;
+  border:1px solid var(--gb-gold)!important;
+  border-radius:3px!important;
+  box-shadow:var(--gb-shadow)!important;
+  -webkit-backdrop-filter:blur(6px) saturate(140%);backdrop-filter:blur(6px) saturate(140%);
+  text-shadow:0 1px 0 rgba(0,0,0,.28)!important;
+  letter-spacing:.12em;
+  transition:background .25s ease, box-shadow .25s ease, border-color .25s ease, transform .25s ease;
+}
+html body :is(#main, .site-header, .site-footer, main, header, footer) :is(a, button).btn-solid:not(.fee-cta):not(.header-call):not(:is(.cs, .closing, .gx-stage) *):is(:hover, :focus-visible),
+html body:not(:has(.ed-hero)) .site-header a.btn-solid.header-call:is(:hover, :focus-visible),
+html body .wc a.back-home:is(:hover, :focus-visible){
+  background:var(--gb-face),var(--gb-emerald-hi)!important;
+  color:#FFFFFF!important;
+  border-color:var(--gb-gold-hi)!important;
+  box-shadow:var(--gb-shadow-hover)!important;
+  transform:translateY(-1px);
+}
+html body :is(#main, .site-header, .site-footer, main, header, footer) :is(a, button).btn-solid:not(.fee-cta):not(.header-call):not(:is(.cs, .closing, .gx-stage) *):active,
+html body .wc a.back-home:active{transform:translateY(0);box-shadow:var(--gb-shadow)!important}
+@media (prefers-reduced-motion: reduce){
+  html body :is(a, button).btn-solid, html body .wc a.back-home{transition:none!important;transform:none!important}
+}
+
+/* ---------- $900 price card: same emerald glass ---------- */
+html body #main .fee-card.fee-card{
+  position:relative;overflow:hidden;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.20) 0%,rgba(255,255,255,.07) 22%,rgba(255,255,255,0) 34%),
+    radial-gradient(120% 45% at 50% 108%,rgba(120,220,170,.22) 0%,rgba(120,220,170,0) 70%),
+    linear-gradient(180deg,rgba(0,0,0,0) 60%,rgba(0,0,0,.22) 100%),
+    var(--gb-emerald)!important;
+  border:1px solid var(--gb-gold)!important;
+  border-radius:4px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 0 0 1px rgba(255,255,255,.10),inset 0 -4px 10px rgba(0,0,0,.30),
+    0 3px 6px rgba(10,30,22,.25),0 28px 50px -18px rgba(10,30,22,.60)!important;
+}
+/* gold call button inside the card: matching gold glass */
+html body #main .fee-card.fee-card a.fee-cta.fee-cta{
+  background:linear-gradient(180deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.22) 45%,rgba(255,255,255,.04) 50%,rgba(0,0,0,0) 70%,rgba(90,60,10,.25) 100%),#C9A35E!important;
+  color:#1C1B18!important;border:1px solid #E8D3A6!important;border-radius:3px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -3px 6px rgba(90,60,10,.30),0 2px 3px rgba(10,30,22,.30),0 12px 24px -8px rgba(10,30,22,.6)!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.35)!important;letter-spacing:.12em;
+  transition:background .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+html body #main .fee-card.fee-card a.fee-cta.fee-cta:is(:hover,:focus-visible){
+  background:linear-gradient(180deg,rgba(255,255,255,.65) 0%,rgba(255,255,255,.28) 45%,rgba(255,255,255,.06) 50%,rgba(0,0,0,0) 70%,rgba(90,60,10,.22) 100%),#D6B26C!important;
+  transform:translateY(-1px);
+}
+
+/* ---------- $900 price card v2: deep, thick, glossy slab ---------- */
+html body #main .fee-card.fee-card{
+  border:3px solid transparent!important;
+  border-radius:6px!important;
+  background:
+    /* glossy curved highlight across the top */
+    radial-gradient(140% 55% at 50% -8%,rgba(255,255,255,.38) 0%,rgba(255,255,255,.14) 38%,rgba(255,255,255,0) 62%) padding-box,
+    /* emerald glow reflecting up from the bottom */
+    radial-gradient(110% 40% at 50% 112%,rgba(90,210,150,.30) 0%,rgba(90,210,150,0) 70%) padding-box,
+    /* deep saturated emerald body */
+    linear-gradient(180deg,#155B44 0%,#0E4433 55%,#0A3326 100%) padding-box,
+    /* metallic gold bevel edge */
+    linear-gradient(160deg,#F6E3B4 0%,#C9A35E 30%,#8C6A2E 55%,#E3C886 78%,#7A5B22 100%) border-box!important;
+  box-shadow:
+    inset 0 2px 1px rgba(255,255,255,.55),
+    inset 0 0 0 1px rgba(255,255,255,.14),
+    inset 0 -10px 22px rgba(0,0,0,.40),
+    0 6px 0 #6E5222,
+    0 8px 0 #4A3714,
+    0 16px 24px -4px rgba(0,0,0,.40),
+    0 40px 70px -24px rgba(6,30,20,.65)!important;
+  transform:translateY(-4px);
+}
+
+/* ---------- Nov 28, 2026: same emerald glass on the homepage next-step buttons
+   (incl. the one in the dark case study) and both "Ask Shane" buttons in the weekly market card ---------- */
+html body #main a.btn.next-step.next-step,
+html body #main .gx-stage .gx-ask a.gx-btn.gx-btn{
+  background:var(--gb-face),var(--gb-emerald)!important;
+  color:var(--gb-ivory)!important;
+  -webkit-text-fill-color:var(--gb-ivory)!important;
+  border:1px solid var(--gb-gold)!important;
+  border-radius:3px!important;
+  box-shadow:var(--gb-shadow)!important;
+  -webkit-backdrop-filter:blur(6px) saturate(140%);backdrop-filter:blur(6px) saturate(140%);
+  text-shadow:0 1px 0 rgba(0,0,0,.28)!important;
+  letter-spacing:.12em;
+  transition:background .25s ease, box-shadow .25s ease, border-color .25s ease, transform .25s ease;
+}
+html body #main a.btn.next-step.next-step:is(:hover, :focus-visible),
+html body #main .gx-stage .gx-ask a.gx-btn.gx-btn:is(:hover, :focus-visible){
+  background:var(--gb-face),var(--gb-emerald-hi)!important;
+  color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;
+  border-color:var(--gb-gold-hi)!important;
+  box-shadow:var(--gb-shadow-hover)!important;
+  transform:translateY(-1px);
+}
+html body #main a.btn.next-step.next-step:active,
+html body #main .gx-stage .gx-ask a.gx-btn.gx-btn:active{transform:translateY(0);box-shadow:var(--gb-shadow)!important}
+@media (prefers-reduced-motion: reduce){
+  html body #main a.btn.next-step, html body #main .gx-stage a.gx-btn{transition:none!important;transform:none!important}
+}
+
+/* ---------- Nov 28 b: case-study button in gold glass (matches the $900 card's gold button) ---------- */
+html body #main a.btn.next-step.next-step.next-step-gold{
+  background:linear-gradient(180deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.22) 45%,rgba(255,255,255,.04) 50%,rgba(0,0,0,0) 70%,rgba(90,60,10,.25) 100%),#C9A35E!important;
+  color:#1C1B18!important;-webkit-text-fill-color:#1C1B18!important;
+  border:1px solid #E8D3A6!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -3px 6px rgba(90,60,10,.30),0 2px 3px rgba(0,0,0,.30),0 12px 24px -8px rgba(0,0,0,.6)!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.35)!important;
+}
+html body #main a.btn.next-step.next-step.next-step-gold:is(:hover, :focus-visible){
+  background:linear-gradient(180deg,rgba(255,255,255,.65) 0%,rgba(255,255,255,.28) 45%,rgba(255,255,255,.06) 50%,rgba(0,0,0,0) 70%,rgba(90,60,10,.22) 100%),#D6B26C!important;
+  color:#1C1B18!important;-webkit-text-fill-color:#1C1B18!important;border-color:#F0DFB8!important;
+}
+
+/* ---------- Nov 28 c: weekly market charts in gold glass ---------- */
+html body #main .gx-stage .gd-chart .gd-bar{background:rgba(0,0,0,.22)!important;box-shadow:inset 0 1px 3px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.06)!important;border-radius:999px!important}
+html body #main .gx-stage .gd-chart .gd-bar i,
+html body #main .gx-stage .gd-chart .gd-split i,
+html body #main .gx-stage .gd-chart .gd-rng{
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.22) 42%,rgba(255,255,255,.04) 50%,rgba(0,0,0,0) 72%,rgba(90,60,10,.30) 100%),
+    linear-gradient(90deg,#B08A45 0%,#C9A35E 45%,#E3C886 85%,#F1DDAE 100%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -2px 3px rgba(90,60,10,.35),0 2px 6px rgba(0,0,0,.35),0 0 14px rgba(217,191,142,.25)!important;
+  border-radius:999px!important;
+}
+html body #main .gx-stage .gd-chart .gd-split em{
+  background:linear-gradient(180deg,rgba(255,255,255,.75) 0%,rgba(255,255,255,.35) 45%,rgba(255,255,255,.12) 50%,rgba(0,0,0,.10) 100%),#ECE6DA!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 3px rgba(0,0,0,.18)!important;
+}
+
+/* ---------- Nov 28 d: for sale vs. under contract = one rounded pill with a clean straight split ---------- */
+html body #main .gx-stage .gd-chart .gd-split{border-radius:999px!important;overflow:hidden!important;gap:3px!important}
+html body #main .gx-stage .gd-chart .gd-split i,
+html body #main .gx-stage .gd-chart .gd-split em{border-radius:0!important}
