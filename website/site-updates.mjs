@@ -97,7 +97,7 @@ const TEL = 'tel:+18086319258';
 export const NEXT_STEPS = [
   { id: 'case-study', text: 'Call or text (808) 631-9258', href: TEL, after: /<p class="cs-prop">[\s\S]*?<\/p>/, gold: true },
   { id: 'market', text: 'See this week’s market', href: '/water-oak-market/' },
-  { id: 'pricing', text: 'Let’s sell your home', href: TEL },
+  { id: 'pricing', text: 'Call or text (808) 631-9258', href: TEL, head: 'Let’s sell your home.' },
   { id: 'presentation', text: 'Send me a few photos', href: '#photo-intake' },
   { id: 'why', text: 'Give your neighbor a call', href: TEL },
 ];
@@ -115,7 +115,8 @@ export function addNextStepButtons(html) {
   for (const s of NEXT_STEPS) {
     const cls = s.gold ? 'btn btn-solid next-step next-step-gold' : 'btn btn-solid next-step';
     const note = s.note ? `<p class="next-step-note">${s.note}</p>` : '';
-    const btn = `<div ${NEXT_MARK} data-step="${s.id}"><a class="${cls}" href="${s.href}">${s.text}</a>${note}</div>`;
+    const head = s.head ? `<p class="next-step-head">${s.head}</p>` : '';
+    const btn = `<div ${NEXT_MARK} data-step="${s.id}">${head}<a class="${cls}" href="${s.href}">${s.text}</a>${note}</div>`;
     const start = out.search(new RegExp(`<section\\b[^>]*\\bid="${s.id}"`));
     if (start < 0) throw new Error(`homepage: section "${s.id}" not found`);
     const end = out.indexOf('</section>', start);
@@ -132,6 +133,7 @@ export function addNextStepButtons(html) {
   if (!out.includes('</head>')) throw new Error('homepage: </head> not found');
   out = out.replace('</head>', `<style>
 html body .next-step-wrap{text-align:center;margin:34px auto 6px;padding:0 20px}
+html body #main .next-step-wrap p.next-step-head{margin:0 0 18px;font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:clamp(30px,3.6vw,42px);line-height:1.15;color:#1C1B18!important}
 html body .cs .next-step-wrap{text-align:center;padding:0;margin:26px 0 14px}
 html body a.btn.next-step{display:inline-block;min-height:52px;box-sizing:border-box;padding:16px 24px;font-size:15px;line-height:1.2;max-width:100%;text-decoration:none;text-transform:uppercase}
 html body a.btn.next-step.next-step-gold{padding:19px 30px;font-size:17px;min-height:58px;letter-spacing:.08em!important}

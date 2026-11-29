@@ -93,17 +93,17 @@ test('next-step buttons: one at the end of each of the five sections, right word
   assert.doesNotMatch(html, /next-step-note/);
   assert.match(html, /<a class="btn btn-solid next-step" href="\/water-oak-market\/">See this week’s market<\/a>/);
   assert.match(html, /<a class="btn btn-solid next-step" href="#photo-intake">Send me a few photos<\/a>/);
-  assert.match(html, /<a class="btn btn-solid next-step" href="tel:\+18086319258">Let’s sell your home<\/a>/);
+  assert.match(html, /<div class="next-step-wrap" data-step="pricing"><p class="next-step-head">Let’s sell your home\.<\/p><a class="btn btn-solid next-step" href="tel:\+18086319258">Call or text \(808\) 631-9258<\/a><\/div>/);
   assert.match(html, /<a class="btn btn-solid next-step" href="tel:\+18086319258">Give your neighbor a call<\/a>/);
 });
 
 test('next-step buttons: nothing else on the page changes', () => {
   const { html } = addNextStepButtons(home);
-  const added = NEXT_STEPS.map(s => s.text);
+  const added = [...NEXT_STEPS.map(s => s.text), ...NEXT_STEPS.filter(s => s.head).map(s => s.head)];
   const before = visibleText(home);
   const after = visibleText(html);
   // only the button words and the one small line are new
-  assert.equal(after.length, before.length + NEXT_STEPS.length);
+  assert.equal(after.length, before.length + added.length);
   for (const t of after.filter(t => !before.includes(t))) assert.ok(added.some(a => t.includes(a) || a.includes(t)), t);
   const strip = html.replace(/\n?\s*<div class="next-step-wrap"[^>]*>.*?<\/div>\n?\s*/g, '').replace(/<style>\nhtml body \.next-step-wrap[\s\S]*?<\/style>\n/, '');
   assert.equal(strip.replace(/\s+/g, ''), home.replace(/\s+/g, ''));
