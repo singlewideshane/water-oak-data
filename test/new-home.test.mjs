@@ -13,7 +13,7 @@ const count = arr => arr.reduce((m, t) => m.set(t, (m.get(t) || 0) + 1), new Map
 const body = html => html.slice(html.indexOf('<body'));
 // Wording Shane asked to change after the snapshot was taken.
 const APPROVED = [['flat fee · No commission · You stay the seller', 'flat fee · No commission']];
-const REMOVED = ['SEE HOW WE DID IT'];
+const REMOVED = ['SEE HOW WE DID IT', 'No contracts']; // No contracts: Shane removed it from the price card, Nov 29
 const approve = arr => arr.filter(t => !REMOVED.includes(t)).map(t => APPROVED.reduce((x, [from, to]) => (x === from ? to : x), t));
 
 test('new homepage has its marker; the old one does not', () => {
