@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [website/editorial.mjs, website/editorial/**, website/site-updates.mjs, website/dark_logo.py, website/homepage-redesign.mjs, website/redesign/**, .github/workflows/website-editorial.yml]
+    paths: [website/editorial.mjs, website/editorial/**, website/site-updates.mjs, website/dark_logo.py, website/restore-previous.mjs, website/previous/**, .github/workflows/website-editorial.yml]
 permissions:
   contents: read
 concurrency:
@@ -24,29 +24,28 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --test test/editorial.test.mjs test/site-updates.test.mjs test/homepage-redesign.test.mjs
+      - run: node --test test/editorial.test.mjs test/site-updates.test.mjs test/restore-previous.test.mjs
       - run: node website/mirror.mjs
+      - run: node website/restore-previous.mjs site
       - run: node website/editorial.mjs site
       - run: pip install --quiet pillow
       - run: python website/dark_logo.py site/assets/logo-wordmark.png site/assets/logo-wordmark-dark.png
       - run: node website/site-updates.mjs site
-      - run: node website/homepage-redesign.mjs site
       - run: npm install --prefix website --no-audit --no-fund
-      - run: npx -y netlify-cli@latest deploy --prod --dir site --functions website/functions --site "$NETLIFY_SITE_ID" --message "Homepage redesign (water-oak-data robot)"
+      - run: npx -y netlify-cli@latest deploy --prod --dir site --functions website/functions --site "$NETLIFY_SITE_ID" --message "Editorial redesign - porch hero and ivory theme (water-oak-data robot)"
       - name: Check the live site
         run: |
           sleep 20
-          curl -fsS https://singlewideshane.com/ | grep -q 'href="redesign.css"'
-          curl -fsS https://singlewideshane.com/ | grep -q 'cost you thousands?'
-          curl -fsS https://singlewideshane.com/ | grep -q "name='home-worth'"
-          curl -fsS -o /dev/null https://singlewideshane.com/redesign.css
+          curl -fsS https://singlewideshane.com/ | grep -q 'href="editorial.css"'
+          curl -fsS -o /dev/null https://singlewideshane.com/editorial.css
           curl -fsS -o /dev/null https://singlewideshane.com/assets/hero-porch.webp
-          curl -fsS -o /dev/null https://singlewideshane.com/assets/725-sutton-case.jpg
           curl -fsS "https://singlewideshane.com/api/video-views?ids=test-check" | grep -q '"test-check"'
-          curl -fsS https://singlewideshane.com/water-oak-market/ | grep -q "raw.githubusercontent.com/SinglewideSHANE/water-oak-data"
-          curl -fsS https://singlewideshane.com/water-oak-market/ | grep -q 'id="split"'
+          curl -fsS https://singlewideshane.com/ | grep -q "raw.githubusercontent.com/SinglewideSHANE/water-oak-data"
           curl -fsS -o /dev/null https://singlewideshane.com/assets/logo-wordmark-dark.png
           curl -fsS https://singlewideshane.com/water-oak-2027-costs/ | grep -q 'class="back-home" href="/"'
           curl -fsS https://singlewideshane.com/water-oak-2027-costs/ | grep -q '\$91.46'
+          curl -fsS https://singlewideshane.com/water-oak-2027-costs/ | grep -q 'logo-wordmark-dark.png'
           curl -fsS -o /dev/null https://singlewideshane.com/glass-buttons.css
-          echo "New homepage, market report charts, costs page, video counter and market link are live."
+          curl -fsS -o /dev/null https://singlewideshane.com/assets/water-oak-billiards.jpg
+          curl -fsS https://singlewideshane.com/ | grep -q 'glass-buttons.css'
+          echo "Redesign, costs page, dark header logo, video counter and market link are live."

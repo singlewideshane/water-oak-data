@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [website/mirror.mjs, website/functions/**, .github/workflows/website.yml]
+    paths: [website/mirror.mjs, website/restore-previous.mjs, website/functions/**, .github/workflows/website.yml]
 permissions:
   contents: read
 concurrency:
@@ -24,11 +24,12 @@ jobs:
         with:
           node-version: 22
       - run: node website/mirror.mjs
+      - run: node website/restore-previous.mjs site
       - run: npm install --prefix website --no-audit --no-fund
       - run: npx -y netlify-cli@latest deploy --prod --dir site --functions website/functions --site "$NETLIFY_SITE_ID" --message "Restore video counters + market data from GitHub (water-oak-data robot)"
       - name: Check the live site
         run: |
           sleep 20
           curl -fsS "https://singlewideshane.com/api/video-views?ids=test-check" | tee /dev/stderr | grep -q '"test-check"'
-          curl -fsS https://singlewideshane.com/water-oak-market/ | grep -q "raw.githubusercontent.com/SinglewideSHANE/water-oak-data"
+          curl -fsS https://singlewideshane.com/ | grep -q "raw.githubusercontent.com/SinglewideSHANE/water-oak-data"
           echo "Video counter and market link are live."
