@@ -30,5 +30,5 @@ jobs:
         run: |
           sleep 20
           curl -fsS "https://singlewideshane.com/api/video-views?ids=test-check" | tee /dev/stderr | grep -q '"test-check"'
-          curl -fsS https://singlewideshane.com/ | grep -q "raw.githubusercontent.com/SinglewideSHANE/water-oak-data"
+          curl -fsS https://singlewideshane.com/water-oak-market/ | grep -q "raw.githubusercontent.com/SinglewideSHANE/water-oak-data"
           echo "Video counter and market link are live."

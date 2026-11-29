@@ -216,12 +216,15 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   if (c.changed) fs.writeFileSync(costs, c.html);
   console.log(c.changed ? 'Costs page updated.' : 'Costs page already updated.');
   const home = path.join(dir, 'index.html');
-  const h = updateHomeCostStrip(fs.readFileSync(home, 'utf8'));
-  const ns = addNextStepButtons(h.html);
-  const hd = addCaseStudyHeadline(ns.html);
-  const lr = removeLotRentStrip(hd.html);
-  const or = removeOrientSection(lr.html);
-  const ws = cleanWeeklyStats(or.html);
+  // The new homepage (Nov 28, 2026) is built by homepage-redesign.mjs after this step; skip the old homepage edits.
+  const isNew = fs.readFileSync(home, 'utf8').includes('href="redesign.css"');
+  const h = isNew ? { html: fs.readFileSync(home, 'utf8'), changed: false } : updateHomeCostStrip(fs.readFileSync(home, 'utf8'));
+  const skip = html => ({ html, changed: false });
+  const ns = isNew ? skip(h.html) : addNextStepButtons(h.html);
+  const hd = isNew ? skip(ns.html) : addCaseStudyHeadline(ns.html);
+  const lr = isNew ? skip(hd.html) : removeLotRentStrip(hd.html);
+  const or = isNew ? skip(lr.html) : removeOrientSection(lr.html);
+  const ws = isNew ? skip(or.html) : cleanWeeklyStats(or.html);
   if (h.changed || ns.changed || hd.changed || lr.changed || or.changed || ws.changed) fs.writeFileSync(home, ws.html);
   console.log(or.changed ? '"Selling? Start here" section removed.' : '"Selling? Start here" section already gone.');
   console.log(lr.changed ? 'Lot rent strip removed from the homepage.' : 'Lot rent strip already gone.');
@@ -230,7 +233,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   let n = 0, g = 0;
   for (const f of htmlFiles(dir)) {
     const before = fs.readFileSync(f, 'utf8');
-    const a = useDarkHeaderLogo(before), b = addGlassButtons(a.html);
+    const a = useDarkHeaderLogo(before), b = before.includes('href="redesign.css"') ? { html: a.html, changed: false } : addGlassButtons(a.html);
     if (a.changed) n++;
     if (b.changed) g++;
     if (b.html !== before) fs.writeFileSync(f, b.html);
