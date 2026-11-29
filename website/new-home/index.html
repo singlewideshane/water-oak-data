@@ -183,7 +183,7 @@
 <title>SingleWideShane | Water Oak Country Club Estates Homes for Sale, Lady Lake FL</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/hero-porch-mobile.jpg" media="(max-width:760px)">
 <link rel="preload" as="image" href="assets/hero-porch.jpg" media="(min-width:761px)">
 <style>
@@ -196,14 +196,14 @@
   --ivory:#F8F5EE;--cream:#EFE8DA;--ink:#1F201C;--muted:#4A4A42;
   --em:#183F32;--em2:#24594A;--em3:#0F2A21;--gold:#C2A15B;--gold2:#E3CB8F;
   --bronze:#2E2820;--dusk:#0E1612;
-  --serif:"Cormorant Garamond",Georgia,serif;--sans:Lexend,system-ui,-apple-system,sans-serif;
+  --serif:"Cormorant Garamond",Georgia,serif;--body:"Libre Caslon Text",Georgia,serif;--sans:Lexend,system-ui,-apple-system,sans-serif;
   --dh:min(80svh,calc(78vw*2.05));--dw:calc(var(--dh)/2.05);
   --dl:calc(50vw - var(--dw)/2);--dt:calc(96svh - var(--dh));
   color-scheme:light;
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--ivory);color:var(--ink);font:18px/1.6 var(--sans);overflow-x:clip}
+body{margin:0;background:var(--ivory);color:var(--ink);font:19px/1.7 var(--body);overflow-x:clip}
 body.locked{overflow:hidden}
 img{max-width:100%;display:block}
 a{color:var(--em)}
@@ -570,6 +570,96 @@ small{font-size:15px;color:var(--muted)}
 .wou-note{font-style:italic}
 .back-home{display:inline-flex}
 @media(max-width:600px){.wou-boxes{grid-template-columns:1fr}.pg table{font-size:15px}}
+/* ===== Nov 29 refresh (Shane's list) ===== */
+:root{--glassbtn:linear-gradient(180deg,rgba(255,255,255,.42) 0,rgba(255,255,255,.12) 46%,rgba(255,255,255,0) 52%),linear-gradient(180deg,#348a6b 0%,#1d5444 50%,#123a2e 100%)}
+/* every button: the same raised emerald glass */
+.btn,.bx-btn,.gx-btn,.header-call,.closing-phone,.back-top,.wx-skip,.drive-skip,.ent-skip,.nav-sheet a,.home-link,.back-home,.mbar .btn{
+  background:var(--glassbtn)!important;border:1px solid rgba(255,255,255,.28)!important;border-bottom-color:rgba(0,0,0,.35)!important;color:#fff!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -5px 10px rgba(0,0,0,.32),0 3px 0 #0b261d,0 16px 28px -10px rgba(10,35,27,.7)!important;
+  text-shadow:0 1px 1px rgba(0,0,0,.35);transition:transform .12s,box-shadow .12s,filter .12s!important;font-family:var(--sans)!important}
+.btn:hover,.bx-btn:hover,.gx-btn:hover,.header-call:hover,.closing-phone:hover,.back-top:hover,.home-link:hover,.back-home:hover{transform:translateY(-1px);filter:brightness(1.07)}
+.btn:active,.bx-btn:active,.gx-btn:active,.header-call:active,.closing-phone:active,.back-top:active,.home-link:active,.back-home:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -3px 8px rgba(0,0,0,.3),0 1px 0 #0b261d,0 8px 16px -8px rgba(10,35,27,.6)!important}
+.next-step{font-size:21px;padding:18px 38px;min-height:64px}
+/* header logo a little bigger */
+.header-inner{min-height:84px}.brand img{height:56px}
+@media(max-width:1180px){.header-inner{min-height:66px}.brand img{height:44px}}
+/* logos that were too big */
+.cs-prop .sold-a-logo{flex-basis:auto;width:170px;max-width:45%;margin:10px auto 0}
+.cs-next{font-size:clamp(46px,6.4vw,80px)!important;line-height:1.02;text-align:center;letter-spacing:.03em;margin-top:24px}
+.cs-prop{justify-content:center}
+.footer-brand{display:flex;flex-direction:column;gap:12px}.footer-a-logo{width:170px;height:auto}
+/* Why I built this photos: shown whole, not cropped */
+.mosaic{grid-template-columns:1fr 1fr;align-items:start}
+.mosaic>*{aspect-ratio:auto!important;height:auto!important;object-fit:contain}
+.mosaic>:first-child{grid-column:1/-1}
+@media(max-width:600px){.mosaic{grid-template-columns:1fr}}
+/* Shane's Shorts thumbnails */
+button.short-media{width:100%;border:0;padding:0;cursor:pointer;font:inherit}
+.short-media>img{display:block}
+.short h3{font-size:27px}.short p{font-size:19px}.duration{font-size:15px}
+/* Think of it like this: big green band, two sides */
+.think-band{max-width:none!important;margin-top:44px;padding:clamp(40px,6vw,72px) clamp(20px,4vw,48px)!important;text-align:center;border-radius:6px!important;
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0) 40%),var(--em)!important;box-shadow:0 30px 60px -30px rgba(15,42,33,.6)}
+.think-band h2{font-size:clamp(44px,5.6vw,68px)!important;color:var(--gold2)}
+.think-split{margin:30px auto!important}
+.think-split .role b{color:#fff;font-weight:400}
+.think-foot{font-size:clamp(21px,2.2vw,26px)!important;max-width:760px;margin:0 auto!important}
+/* Shane's Water Oak Weekly: polished emerald glass */
+.gx-card{position:relative;overflow:hidden;border-radius:14px!important;border:1px solid rgba(227,203,143,.55);
+  background:radial-gradient(120% 80% at 15% 0%,rgba(80,170,135,.35),rgba(0,0,0,0) 55%),linear-gradient(155deg,#245c4a 0%,#173f32 45%,#0d2a21 100%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.05),0 40px 70px -30px rgba(6,24,18,.75),0 0 0 6px rgba(227,203,143,.08)}
+.gx-card::before{content:"";position:absolute;left:-10%;right:-10%;top:-60%;height:95%;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0));transform:rotate(-4deg);pointer-events:none}
+.gx-card>*{position:relative}
+.gx-stats>div{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.03))!important;border:1px solid rgba(227,203,143,.4)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 20px -12px rgba(0,0,0,.5)}
+.gx-stats span{font-size:19px}
+.gd-row{font-size:18px}
+.gd-bar{height:20px!important;border-radius:12px!important;background:rgba(0,0,0,.25)!important;box-shadow:inset 0 2px 4px rgba(0,0,0,.4)}
+.gd-bar i,.gd-split i{background:linear-gradient(180deg,#fff3cc 0%,#f2d58a 30%,#cfa64e 62%,#9b7428 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -2px 3px rgba(90,60,10,.45),0 0 14px rgba(240,200,110,.45);border-radius:12px}
+.gd-split{height:24px!important;border-radius:14px!important;box-shadow:inset 0 2px 4px rgba(0,0,0,.4)}
+.gd-split em{background:linear-gradient(180deg,#fff,#e8e3d6)!important}
+.gd-dot{width:26px!important;height:26px!important;background:radial-gradient(circle at 35% 30%,#fff7dc,#e3c27a 45%,#a07a2d)!important;box-shadow:0 0 0 5px rgba(227,203,143,.25),0 0 18px rgba(240,200,110,.6)!important}
+.gd-bar i,.gd-split i,.gd-split em{transform:scaleX(0);transform-origin:left;transition:transform 1.3s cubic-bezier(.2,.8,.2,1)}
+.gx-card.in .gd-bar i,.gx-card.in .gd-split i,.gx-card.in .gd-split em{transform:none}
+.gx-card.in .gd-row:nth-child(3) i{transition-delay:.08s}.gx-card.in .gd-row:nth-child(4) i{transition-delay:.16s}.gx-card.in .gd-row:nth-child(5) i{transition-delay:.24s}.gx-card.in .gd-row:nth-child(6) i{transition-delay:.32s}
+.gx-sub{font-size:20px}
+/* $900 price card: glossy glass */
+.fee-card{position:relative;overflow:hidden;border-radius:14px!important;border:1px solid rgba(227,203,143,.55);
+  background:radial-gradient(120% 70% at 20% 0%,rgba(90,180,145,.35),rgba(0,0,0,0) 60%),linear-gradient(160deg,#256050,#163d31 50%,#0d2a21)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 40px 70px -30px rgba(6,24,18,.8),0 0 0 6px rgba(227,203,143,.08)!important}
+.fee-card::before{content:"";position:absolute;left:-20%;right:-20%;top:-55%;height:90%;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0));transform:rotate(-6deg);pointer-events:none}
+.fee-card>*{position:relative}
+.fee-cta{font-size:20px;min-height:62px}
+/* Let's sell your home */
+.next-step-head{font-size:clamp(52px,6.6vw,84px)!important;margin-bottom:22px!important}
+/* Realtors welcome */
+.realtors h3{font-size:clamp(54px,6.4vw,84px)!important}.realtors h3 em{font-style:italic;color:#a8873d}
+.realtors-copy p{font-size:21px;line-height:1.75}
+.realtors-copy p:first-of-type{font:italic 400 clamp(26px,2.6vw,32px)/1.4 var(--serif);color:var(--em)}
+.realtors-quote{background:linear-gradient(180deg,#fff,var(--cream))!important;border:1px solid #e3d6b4;box-shadow:0 30px 60px -35px rgba(60,40,10,.35)}
+.realtors-quote blockquote{font-size:clamp(32px,3.4vw,42px)!important;line-height:1.2}
+.realtors-quote blockquote::first-letter{color:#b8963f}
+.realtors-quote figcaption{font-size:16px}
+/* What's Selling in Water Oak Right Now */
+.mk-sub{font-size:clamp(22px,2.2vw,26px)}
+.mk-eyebrow,.kick-t,.section-head .kick-t{font-size:16px}
+.mk-card h3{font-size:30px}.mk-card p{font-size:20px}.mk-icon svg{width:36px;height:36px}
+@media(max-width:1100px){.mk-grid{grid-template-columns:1fr 1fr}}@media(max-width:640px){.mk-grid{grid-template-columns:1fr}}
+/* What's my Water Oak home worth? */
+#worth-title{font-size:clamp(50px,6.4vw,84px)}
+.worth .lead{font-size:clamp(30px,3vw,36px)}.worth-copy p{font-size:21px}
+.form label{font-size:19px}.form input,.form textarea{font-size:20px;min-height:58px}
+/* general reading size */
+.services-lead{font-size:32px}.service-list dt{font-size:28px}.service-list dd{font-size:19px}
+.pz-sub{font-size:22px}.pz-col p{font-size:19px}.ik-steps p,.bx-body p,.faq-item p{font-size:19px}
+.tagline,.small,.gx-date{font-size:15px}
+small{font-size:17px}
+.site-footer{font-size:17px}
+.think-band .think-split .role{font:400 clamp(32px,4vw,50px)/1.15 var(--serif)!important;color:#fff;margin:0;padding:22px 14px}
+.think-band .think-split{background:rgba(227,203,143,.4)}
+.think-band .think-split .role{background:var(--em)}
+.shorts .short-media{aspect-ratio:16/9}
+.next-step{white-space:nowrap}
+@media(max-width:600px){.next-step{font-size:clamp(16px,4.6vw,20px);padding:16px 22px}}
 
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
@@ -679,7 +769,7 @@ small{font-size:15px;color:var(--muted)}
 <div class="wrap ed-intro-grid">
 <div class="ed-intro-copy">
 <p class="fx-flow"><span class="fx-lead">I live right here in Water Oak.</span> I bring real estate experience from my years as a Texas Realtor, along with a background in construction, landscaping, and photography. I help you get your home ready and looking its best, so you can <span class="fx-lead">sell it like a pro.</span></p>
-<div class="fx-think"><h2>Think of it like this…</h2><p><b>You’re the seller.</b> I’m your personal consultant. <b>You make the decisions.</b> I help with the strategy, coordination, and details from start to finish.</p></div>
+<div class="fx-think think-band"><h2>Think of it like this…</h2><div class="roles-split think-split"><p class="role"><b>You’re the seller.</b></p><p class="role">I’m your personal consultant.</p></div><p class="think-foot"><b>You make the decisions.</b> I help with the strategy, coordination, and details from start to finish.</p></div>
 </div>
 </div>
 </section>
@@ -1132,6 +1222,7 @@ function renderMarket(d){
   '<div class="gd-chart"><p class="gd-ct">Prices run from $'+lo.toLocaleString('en-US')+' to $'+hi.toLocaleString('en-US')+'</p><div class="gd-rng"><span class="gd-dot" style="left:'+pos+'%"></span></div><div class="gd-rl"><span>'+k(lo)+'</span><span>'+k(hi)+'</span></div><p class="gd-med">Median asking price <b>$'+d.median_ask.toLocaleString('en-US')+'</b></p></div>'+
   '<div class="gx-ask"><a class="gx-btn" href="tel:+18086319258">Ask Shane &middot; Call</a><a class="gx-btn gx-btn2" href="sms:+18086319258">Ask Shane &middot; Text</a></div><p class="gx-phone">Got a question? Call or text Shane.<br><a href="tel:+18086319258">(808) 631-9258</a></p><a class="gx-more" href="#market-report">See the full market report &rarr;</a></div>';
   const m=n=>'$'+n.toLocaleString('en-US');
+  if(g){const c=g.querySelector('.gx-card');if(rm||!('IntersectionObserver' in window))c.classList.add('in');else{const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){c.classList.add('in');o.disconnect()}},{threshold:.25});o.observe(c)}}
   if(!$('cards'))return;
   $('upd').textContent='Updated '+new Date(d.updated+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
   $('cards').innerHTML=[[d.total_for_sale,'Homes for sale'],[d.pending_or_under_contract,'Pending or under contract'],[m(d.median_ask),'Median asking price'],[m(lo)+' – '+m(hi),'Price range']].map(x=>'<div class="glass wom-card"><span class="n">'+x[0]+'</span><span class="l">'+x[1]+'</span></div>').join('');
