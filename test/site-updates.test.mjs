@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import fs from 'node:fs';
-import { updateCostsPage, useDarkHeaderLogo, updateHomeCostStrip, addGlassButtons, addNextStepButtons, addCaseStudyHeadline, removeLotRentStrip, NEXT_STEPS, FEE_TOTAL } from '../website/site-updates.mjs';
+import { updateCostsPage, useDarkHeaderLogo, updateHomeCostStrip, addGlassButtons, addNextStepButtons, addCaseStudyHeadline, removeLotRentStrip, removeOrientSection, cleanWeeklyStats, NEXT_STEPS, FEE_TOTAL } from '../website/site-updates.mjs';
 import { visibleText } from '../website/editorial.mjs';
 
 const page = fs.readFileSync(new URL('./fixtures/costs-index.html', import.meta.url), 'utf8');
@@ -165,4 +165,23 @@ test('lot rent strip and its living-in-Water-Oak link come off; nothing else doe
 test('gold glass on the market chart bars', () => {
   const css = fs.readFileSync(new URL('../website/editorial/glass-buttons.css', import.meta.url), 'utf8');
   assert.match(css, /\.gd-bar i,\s*html body #main \.gx-stage \.gd-chart \.gd-split i,\s*html body #main \.gx-stage \.gd-chart \.gd-rng\{\s*background:\s*linear-gradient\(180deg,rgba\(255,255,255,\.62\)/);
+});
+
+test('"Selling? Start here" section comes off, nothing else does', () => {
+  const { html, changed } = removeOrientSection(home);
+  assert.equal(changed, true);
+  assert.doesNotMatch(html, /class="orient"|Selling\? Start here|I’m selling/);
+  const gone = visibleText(home).filter(t => !visibleText(html).includes(t));
+  for (const t of gone) assert.match(t, /Selling\? Start here|I’m selling|Living in Water Oak/, t);
+  assert.match(html, /id="pricing"/);
+  assert.equal(removeOrientSection(html).changed, false);
+});
+
+test('weekly card number boxes: no "Updates weekly." and no logo', () => {
+  const { html, changed } = cleanWeeklyStats(home);
+  assert.equal(changed, true);
+  assert.doesNotMatch(html, /Updates weekly\./);
+  assert.match(html, /\.gx-stats \.gd-tr, html body \.gx-stats img[^{]*\{display:none!important\}/);
+  assert.match(html, /<span>Homes for sale<\/span>/);
+  assert.equal(cleanWeeklyStats(html).changed, false);
 });
