@@ -11,6 +11,9 @@ const decode = t => t.replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoin
 const words = html => visibleText(html).map(decode);
 const count = arr => arr.reduce((m, t) => m.set(t, (m.get(t) || 0) + 1), new Map());
 const body = html => html.slice(html.indexOf('<body'));
+// Wording Shane asked to change after the snapshot was taken.
+const APPROVED = [['flat fee · No commission · You stay the seller', 'flat fee · No commission']];
+const approve = arr => arr.map(t => APPROVED.reduce((x, [from, to]) => (x === from ? to : x), t));
 
 test('new homepage has its marker; the old one does not', () => {
   assert.ok(isNewHome(home));
@@ -20,12 +23,12 @@ test('new homepage has its marker; the old one does not', () => {
 test('every word on the live homepage is still on the new one', () => {
   const have = count(words(body(home)));
   const missing = [];
-  for (const [t, n] of count(words(body(live)))) if ((have.get(t) || 0) < n) missing.push(t);
+  for (const [t, n] of count(approve(words(body(live))))) if ((have.get(t) || 0) < n) missing.push(t);
   assert.deepEqual(missing, []);
 });
 
 test('no new wording: only the intro button, plus the menu repeating existing labels', () => {
-  const was = count(words(body(live)));
+  const was = count(approve(words(body(live))));
   const added = [...count(words(body(home))).keys()].filter(t => !was.has(t));
   assert.deepEqual(added, ['Skip intro']);
 });
