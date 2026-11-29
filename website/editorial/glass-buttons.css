@@ -149,3 +149,8 @@ html body #main .gx-stage .gd-chart .gd-split em{
   background:linear-gradient(180deg,rgba(255,255,255,.75) 0%,rgba(255,255,255,.35) 45%,rgba(255,255,255,.12) 50%,rgba(0,0,0,.10) 100%),#ECE6DA!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 3px rgba(0,0,0,.18)!important;
 }
+
+/* ---------- Nov 28 d: for sale vs. under contract = one rounded pill with a clean straight split ---------- */
+html body #main .gx-stage .gd-chart .gd-split{border-radius:999px!important;overflow:hidden!important;gap:3px!important}
+html body #main .gx-stage .gd-chart .gd-split i,
+html body #main .gx-stage .gd-chart .gd-split em{border-radius:0!important}
