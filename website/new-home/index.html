@@ -663,7 +663,7 @@ small{font-size:17px}
 /* hero: the question leads; hand-drawn underline instead of double lines */
 .hero .fx-eyebrow{font:400 clamp(44px,5vw,74px)/1.04 var(--serif)!important;letter-spacing:0!important;text-transform:none!important;color:#fff!important;margin:0 0 22px!important;text-wrap:balance;text-shadow:0 2px 30px rgba(0,0,0,.35)}
 .hero h1{font-size:clamp(30px,2.9vw,44px)!important;line-height:1.15!important;color:#f3ead6;margin-bottom:30px!important}
-.hero .uline{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 26' preserveAspectRatio='none'%3E%3Cpath d='M5 19 C70 12 170 7 294 5 C298 5 299 9 295 10 C190 13 95 18 12 24 C4 25 1 20 5 19Z' fill='%23E3CB8F'/%3E%3C/svg%3E") 0 100%/100% .3em no-repeat!important;padding-bottom:.16em!important;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hero .uline,.closing .uline{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 26' preserveAspectRatio='none'%3E%3Cpath d='M5 19 C70 12 170 7 294 5 C298 5 299 9 295 10 C190 13 95 18 12 24 C4 25 1 20 5 19Z' fill='%23E3CB8F'/%3E%3C/svg%3E") 0 100%/100% .3em no-repeat!important;padding-bottom:.16em!important;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .hero-offer{border-top:0!important;padding-top:4px!important}
 @media(max-width:760px){.hero .fx-eyebrow{font-size:clamp(34px,9.4vw,44px)!important;margin-bottom:14px!important}.hero h1{font-size:clamp(24px,6.6vw,30px)!important;margin-bottom:18px!important}}
 /* ===== Nov 29 round 3 ===== */
@@ -725,6 +725,7 @@ small{font-size:17px}
 .hero .hero-actions{display:none}
 /* only call button: header (computers) + bottom bar (phones). Hide every other call button. */
 main a.btn[href^="tel:"],.gx-ask{display:none!important}
+.next-step-wrap[data-step="pricing"] a.btn[href^="tel:"]{display:inline-flex!important}
 .mbar .btn{white-space:nowrap;font-size:clamp(16px,4.6vw,19px)!important;padding-left:14px;padding-right:14px}
 
 @media(prefers-reduced-motion:reduce){
@@ -925,7 +926,6 @@ main a.btn[href^="tel:"],.gx-ask{display:none!important}
 <p class="fee-amount">$900</p>
 <ul class="fee-list">
 <li><span aria-hidden="true" class="gl"><svg viewbox="0 0 24 24"><path d="M19 5 5 19"></path><circle cx="6.5" cy="6.5" r="2.5"></circle><circle cx="17.5" cy="17.5" r="2.5"></circle></svg></span><span>No commission</span></li>
-<li><span aria-hidden="true" class="gl"><svg viewbox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg></span><span>No contracts</span></li>
 <li><span aria-hidden="true" class="gl"><svg viewbox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3"></path><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"></path><path d="m21 3 1 11h-2"></path><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"></path><path d="M3 4h8"></path></svg></span><span>Flat fee</span></li>
 </ul>
 <a class="btn btn-solid btn-block fee-cta" href="tel:+18086319258">Call or text Shane</a>
