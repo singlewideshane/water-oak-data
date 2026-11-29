@@ -11,7 +11,7 @@
         <a href="#resources">Seller resources</a>
         <a class="hd-tel" href="tel:+18086319258">(808) 631-9258</a>
       </nav>
-      <button class="hd-menu" type="button" aria-expanded="false" aria-controls="phone-menu">Menu</button>
+      <button class="hd-menu" type="button" aria-expanded="false" aria-controls="phone-menu"><span class="hd-menu-txt">Menu</span><span class="hd-menu-ic" aria-hidden="true">☰</span></button>
     </div>
     <nav class="pm" id="phone-menu" aria-label="Menu" hidden>
       <div class="wrap">
@@ -57,7 +57,7 @@
         </div>
         <div class="fee-act">
           <a class="b b-solid" href="sms:+18086319258">Text Shane</a>
-          <a class="b b-line" href="tel:+18086319258">Call Shane</a>
+          <a class="tl" href="tel:+18086319258">Call Shane</a>
         </div>
       </div>
     </section>
@@ -84,16 +84,16 @@
 
     <!-- SERVICES -->
     <section class="svc" id="pricing" aria-labelledby="svc-title">
-      <div class="wrap">
-        <div class="svc-panel">
+      <div class="wrap svc-in">
+        <div class="svc-head">
           <p class="lbl">Selling with Shane</p>
           <h2 id="svc-title">What I do for the $900.</h2>
+        </div>
           <ol class="rows">
             <li><h3>Before we pick a price</h3><p>I look at the Water Oak homes a buyer will compare yours with. We talk through lot rent, condition, and what you’ve updated.</p></li>
             <li><h3>When your home goes online</h3><p>I take the photos and write the listing. You know the house. I’ll ask what a buyer might miss in the pictures.</p></li>
             <li><h3>Once the listing is up</h3><p>I track views, saves, and inquiries. I’ll tell you when another Water Oak seller changes their price.</p></li>
           </ol>
-        </div>
       </div>
     </section>
 
@@ -120,10 +120,10 @@
         </div>
         <form class='form' method='POST' name='home-worth'>
           <input type="hidden" name="form-name" value="home-worth" />
-          <div class="field"><label for="hw-name">Name</label><input id="hw-name" name="name" type="text" autocomplete="name" required /></div>
-          <div class="field"><label for="hw-phone">Phone</label><input id="hw-phone" name="phone" type="tel" autocomplete="tel" required /></div>
+          <div class="pair"><div class="field"><label for="hw-name">Name</label><input id="hw-name" name="name" type="text" autocomplete="name" required /></div>
+          <div class="field"><label for="hw-phone">Phone</label><input id="hw-phone" name="phone" type="tel" autocomplete="tel" required /></div></div>
           <div class="field"><label for="hw-address">Water Oak home address</label><input id="hw-address" name="address" type="text" autocomplete="street-address" required /></div>
-          <button class="b b-solid b-block" type="submit">Ask Shane for a price range</button>
+          <p class="form-act"><button class="b b-solid" type="submit">Ask Shane for a price range</button></p>
         </form>
       </div>
     </section>
@@ -260,13 +260,15 @@
 
     <!-- CONTACT -->
     <section class="contact" id="contact" aria-labelledby="contact-title">
-      <div class="wrap">
-        <h2 id="contact-title">Tell me which street you’re on.</h2>
-        <p>I’m Shane Fuller. I live here, and I’d like to hear about your place.</p>
+      <div class="wrap contact-in">
+        <div class="contact-copy">
+          <h2 id="contact-title">Tell me which street you’re on.</h2>
+          <p>I’m Shane Fuller. I live here, and I’d like to hear about your place.</p>
+        </div>
         <p class="contact-links">
-          <a class="b b-solid" href="tel:+18086319258">Call (808) 631-9258</a>
-          <a class="b b-line" href="sms:+18086319258">Text Shane</a>
-          <a class="mail" href="mailto:shane@singlewideshane.com">shane@singlewideshane.com</a>
+          <a href="tel:+18086319258">Call (808) 631-9258</a>
+          <a href="sms:+18086319258">Text Shane</a>
+          <a href="mailto:shane@singlewideshane.com">shane@singlewideshane.com</a>
         </p>
       </div>
     </section>
@@ -275,13 +277,15 @@
 
   <footer class="ft">
     <div class="wrap">
-      <img class="ft-logo" src="/assets/logo-wordmark-dark.png" alt="SingleWideShane" width="1229" height="368" />
-      <p>Water Oak Country Club Estates · Lady Lake, Florida</p>
-      <details class="ft-broker" id="broker-information">
-        <summary>Broker information</summary>
+      <div class="ft-row">
+        <img class="ft-logo" src="/assets/logo-wordmark-dark.png" alt="SingleWideShane" width="1229" height="368" />
+        <p class="ft-place">Water Oak Country Club Estates · Lady Lake, Florida</p>
+        <button class="ft-toggle" type="button" aria-expanded="false" aria-controls="broker-information">Broker information</button>
+      </div>
+      <div class="ft-broker" id="broker-information" hidden>
         <p>SingleWideShane is independent and is not affiliated with, endorsed by, or acting on behalf of Sun Communities, Water Oak Country Club Estates, or its sales office.</p>
         <p>Information on this site is general guidance only. Please confirm rules, fees, and lease terms directly with the community.</p>
         <p class="pending-note">[Preview only: Shane’s approved broker disclosure and BH number go here.]</p>
-      </details>
+      </div>
     </div>
   </footer>

@@ -25,11 +25,19 @@
 /* phone menu */
 (function(){
   var b=document.querySelector('.hd-menu'),m=document.getElementById('phone-menu');if(!b||!m)return;
-  function set(o){m.hidden=!o;b.setAttribute('aria-expanded',String(o));b.textContent=o?'Close':'Menu';}
+  function set(o){m.hidden=!o;b.setAttribute('aria-expanded',String(o));b.querySelector('.hd-menu-txt').textContent=o?'Close':'Menu';}
   b.addEventListener('click',function(){set(m.hidden);if(!m.hidden){var a=m.querySelector('a');if(a)a.focus();}});
   m.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus();}});
   window.addEventListener('resize',function(){if(window.innerWidth>760&&!m.hidden)set(false);});
+})();
+
+/* footer broker information */
+(function(){var b=document.querySelector('.ft-toggle'),p=document.getElementById('broker-information');if(!b||!p)return;
+  function open(o){p.hidden=!o;b.setAttribute('aria-expanded',String(o));}
+  b.addEventListener('click',function(){open(p.hidden);});
+  if(location.hash==='#broker-information')open(true);
+  window.addEventListener('hashchange',function(){if(location.hash==='#broker-information')open(true);});
 })();
 
 /* mailed packet form opens under its button */
