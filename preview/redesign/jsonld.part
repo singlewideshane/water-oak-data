@@ -1,0 +1,157 @@
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://singlewideshane.com/#business",
+      "name": "SingleWideShane",
+      "url": "https://singlewideshane.com/",
+      "telephone": "+1-808-631-9258",
+      "image": "https://singlewideshane.com/assets/shane-portrait.png",
+      "logo": "https://singlewideshane.com/assets/singlewideshane-logo.png",
+      "description": "Flat-fee seller consulting for manufactured homes in Water Oak Country Club Estates, a 55+ community in Lady Lake, Florida.",
+      "founder": {
+        "@type": "Person",
+        "name": "Shane Fuller"
+      },
+      "areaServed": [
+        {
+          "@type": "Place",
+          "name": "Water Oak Country Club Estates",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Lady Lake",
+            "addressRegion": "FL",
+            "addressCountry": "US"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Lady Lake, Florida"
+        }
+      ]
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://singlewideshane.com/#video-fsbo-back-to-life",
+      "name": "Bringing FSBO Back to Life",
+      "description": "Always testing better data and better ways to get Water Oak for-sale-by-owner homes seen and sold. Water Oak Country Club Estates, Lady Lake, Florida.",
+      "thumbnailUrl": "https://singlewideshane.com/assets/videos/fsbo-back-to-life.jpg",
+      "contentUrl": "https://singlewideshane.com/assets/videos/fsbo-back-to-life.mp4",
+      "uploadDate": "2026-09-28T00:00:00-04:00",
+      "duration": "PT29S",
+      "inLanguage": "en-US",
+      "contentLocation": {
+        "@type": "Place",
+        "name": "Water Oak Country Club Estates",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Lady Lake",
+          "addressRegion": "FL",
+          "addressCountry": "US"
+        }
+      },
+      "publisher": {
+        "@id": "https://singlewideshane.com/#business"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://singlewideshane.com/#video-selling-your-water-oak-home",
+      "name": "Before You Pay Thousands",
+      "description": "Spend 30 seconds here first. Selling a manufactured home in Water Oak, Lady Lake, Florida.",
+      "thumbnailUrl": "https://singlewideshane.com/assets/videos/dont-pay-6-percent.jpg",
+      "contentUrl": "https://singlewideshane.com/assets/selling-your-water-oak-home.mp4",
+      "uploadDate": "2026-07-31T00:00:00-04:00",
+      "duration": "PT46S",
+      "inLanguage": "en-US",
+      "contentLocation": {
+        "@type": "Place",
+        "name": "Water Oak Country Club Estates",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Lady Lake",
+          "addressRegion": "FL",
+          "addressCountry": "US"
+        }
+      },
+      "publisher": {
+        "@id": "https://singlewideshane.com/#business"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://singlewideshane.com/#video-hawaii-to-water-oak",
+      "name": "From Hawaii to Water Oak",
+      "description": "Construction, photography, real estate — how Shane Fuller of SingleWideShane moved from Hawaii to Water Oak Country Club Estates in Lady Lake, Florida to help his neighbors sell.",
+      "thumbnailUrl": "https://singlewideshane.com/assets/videos/hawaii-to-water-oak.jpg",
+      "contentUrl": "https://singlewideshane.com/assets/videos/hawaii-to-water-oak.mp4",
+      "uploadDate": "2026-09-28T00:00:00-04:00",
+      "duration": "PT35S",
+      "inLanguage": "en-US",
+      "contentLocation": {
+        "@type": "Place",
+        "name": "Water Oak Country Club Estates",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Lady Lake",
+          "addressRegion": "FL",
+          "addressCountry": "US"
+        }
+      },
+      "publisher": {
+        "@id": "https://singlewideshane.com/#business"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://singlewideshane.com/#video-calmer-way-to-sell",
+      "name": "You Inherited It. Now What?",
+      "description": "Inherited a manufactured home on leased land in Water Oak, Lady Lake, Florida? There's a way through it.",
+      "thumbnailUrl": "https://singlewideshane.com/assets/videos/calmer-way-to-sell.jpg",
+      "contentUrl": "https://singlewideshane.com/assets/videos/calmer-way-to-sell.mp4",
+      "uploadDate": "2026-07-31T00:00:00-04:00",
+      "duration": "PT26S",
+      "inLanguage": "en-US",
+      "contentLocation": {
+        "@type": "Place",
+        "name": "Water Oak Country Club Estates",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Lady Lake",
+          "addressRegion": "FL",
+          "addressCountry": "US"
+        }
+      },
+      "publisher": {
+        "@id": "https://singlewideshane.com/#business"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://singlewideshane.com/#video-listed-not-sold",
+      "name": "Why Some Listings Get Ignored",
+      "description": "Getting on the market isn't the same as getting sold. Photos, price, and description for Water Oak, Lady Lake, Florida homes.",
+      "thumbnailUrl": "https://singlewideshane.com/assets/videos/listed-not-sold.jpg",
+      "contentUrl": "https://singlewideshane.com/assets/videos/listed-not-sold.mp4",
+      "uploadDate": "2026-07-31T00:00:00-04:00",
+      "duration": "PT26S",
+      "inLanguage": "en-US",
+      "contentLocation": {
+        "@type": "Place",
+        "name": "Water Oak Country Club Estates",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Lady Lake",
+          "addressRegion": "FL",
+          "addressCountry": "US"
+        }
+      },
+      "publisher": {
+        "@id": "https://singlewideshane.com/#business"
+      }
+    }
+  ]
+}
+  </script>
