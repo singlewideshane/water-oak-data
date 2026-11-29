@@ -20,7 +20,7 @@ test('new homepage keeps the Google tag, verification, canonical, title, descrip
 
 test('new homepage: approved wording', () => {
   for (const t of ['Shane Fuller · Mobile home broker', 'What if selling your home in Water Oak didn’t cost you thousands?', 'This is the only neighborhood I work in.',
-    '$900 flat fee', 'My fee covers photos, the listing, and keeping you posted once it’s up.', 'My dad’s place on Sutton Street.',
+    '$900 flat fee', 'My dad’s place on Sutton Street.',
     '<dt>63 days</dt><dd>Listed to pending</dd>', '<dt>$0</dt><dd>Spent on ads</dd>', 'What I do for the $900.', 'What else is for sale in Water Oak?',
     'What could your Water Oak home sell for?', 'Ask Shane for a price range', 'Seller resources', 'Send photos to Shane', 'Request my packet',
     'My fee is $900.', 'I only work here.', 'Tell me which street you’re on.', 'Water Oak Country Club Estates · Lady Lake, Florida', 'Broker information',
@@ -66,4 +66,12 @@ test('porch photo grows with wide screens so the chair is not cut off', () => {
   const css = fs.readFileSync(new URL('../website/redesign/redesign.css', import.meta.url), 'utf8');
   assert.match(css, /\.porch\{[^}]*height:clamp\(540px,56\.28vw,86vh\)/);
   assert.match(css, /\.porch-img img\{object-fit:cover;object-position:left 80%\}/);
+});
+
+test('fee strip: just the $900 and two glass buttons; every button on the page has the emerald glass look', () => {
+  assert.ok(!page.includes('My fee covers photos'));
+  assert.match(page, /<div class="fee-act">\s*<a class="b b-solid" href="sms:\+18086319258">Text Shane<\/a>\s*<a class="b b-solid" href="tel:\+18086319258">Call Shane<\/a>/);
+  assert.ok(!page.includes('b-line') && !page.includes('class="tl"'));
+  const css = fs.readFileSync(new URL('../website/redesign/redesign.css', import.meta.url), 'utf8');
+  assert.match(css, /\.b\{[^}]*border:1px solid #C9A869[^}]*#1B4A3A;[^}]*box-shadow:inset 0 1px 0 rgba\(255,255,255,\.75\)/);
 });
