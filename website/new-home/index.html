@@ -723,6 +723,8 @@ small{font-size:17px}
 .gx-card.in .gd-split{clip-path:inset(0 0 0 0 round 14px)}
 /* the header (computers) and bottom bar (phones) already have Call or text Shane */
 .hero .hero-actions{display:none}
+/* only call button: header (computers) + bottom bar (phones). Hide every other call button. */
+main a.btn[href^="tel:"],.gx-ask{display:none!important}
 .mbar .btn{white-space:nowrap;font-size:clamp(16px,4.6vw,19px)!important;padding-left:14px;padding-right:14px}
 
 @media(prefers-reduced-motion:reduce){
