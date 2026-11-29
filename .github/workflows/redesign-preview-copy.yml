@@ -1,0 +1,32 @@
+name: Redesign preview - copy live site (no deploy)
+# Preview branch only. Copies the LIVE site files into preview/live-site on this branch so the
+# homepage redesign can be built and checked. Never deploys and never touches singlewideshane.com.
+on:
+  push:
+    branches: [redesign-preview]
+    paths: [.github/workflows/redesign-preview-copy.yml]
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: redesign-preview
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node website/mirror.mjs
+      - name: Commit the copy to the preview branch
+        run: |
+          rm -rf preview/live-site && mkdir -p preview && mv site preview/live-site
+          [ -f netlify.toml ] && mv netlify.toml preview/live-site/netlify.toml.copy || true
+          git config user.name "water-oak-data robot"
+          git config user.email "actions@users.noreply.github.com"
+          git add preview/live-site
+          git commit -m "Redesign preview: copy of the live site [skip ci]" || echo "nothing new"
+          git push origin HEAD:redesign-preview
