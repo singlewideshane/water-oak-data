@@ -1,0 +1,72 @@
+/* =========================================================
+   SingleWideShane design polish (preview, Nov 28 2026)
+   Design only: no words change. Loaded last.
+   One type system, one spacing rhythm, one card style, bigger warm photos,
+   one signature detail (a short gold rule above each section heading).
+   Glass buttons, the $900 card and the gold chart bars keep their look.
+   ========================================================= */
+:root{
+  --p-ivory:#F8F5EE; --p-sand:#EFE9DC; --p-ink:#1F2421; --p-ink2:#4C524D;
+  --p-green:#183F32; --p-gold:#B8955A; --p-gold-hi:#D9BF8E;
+  --p-rule:rgba(31,36,33,.14); --p-rule-dk:rgba(248,245,238,.2);
+  --p-serif:"Cormorant Garamond","Libre Caslon Display",Georgia,serif;
+  --p-sans:"Lexend","Helvetica Neue",Arial,sans-serif;
+  --p-pad:clamp(64px,8vw,112px);
+}
+
+/* ---------- type ---------- */
+html body{background:var(--p-ivory)!important;color:var(--p-ink)}
+html body #main :is(h2,h3){font-family:var(--p-serif)!important;font-weight:400!important;letter-spacing:-.005em}
+html body #main section > .wrap h2, html body #main .cs h2, html body #main :is(#homes-title,#data-title,#worth-title,#pricing-title,#pres-title,#shorts-title,#story-title,#intake-title,#res-title,#faq-title,#closing-title,#cs-title,#roles-title){
+  font-size:clamp(2.25rem,4.2vw,3.5rem)!important;line-height:1.06!important;text-wrap:balance}
+html body #main :is(h3){font-size:clamp(1.35rem,1.8vw,1.6rem)!important;line-height:1.2!important}
+html body #main :is(p,li,dd,label){line-height:1.65}
+
+/* signature: short gold rule above each section heading */
+html body #main :is(#homes-title,#data-title,#worth-title,#pricing-title,#pres-title,#shorts-title,#story-title,#intake-title,#res-title,#faq-title,#cs-title)::before{
+  content:""!important;display:block!important;width:44px;height:1px;background:var(--p-gold)!important;margin:0 0 22px!important;position:static!important;transform:none!important;opacity:1!important}
+html body #main :is(#homes-title,#data-title,#faq-title)::before{margin:0 auto 22px!important}
+
+/* ---------- one spacing rhythm ---------- */
+html body #main > section.section, html body #main > section.roles{padding-top:var(--p-pad)!important;padding-bottom:var(--p-pad)!important}
+html body #main .section-head, html body #main :is(.mk-head,.pz-head,.bx-head){margin-bottom:clamp(32px,4vw,56px)!important}
+
+/* ---------- one card style: no boxes, no shadows, thin rules ---------- */
+html body #main :is(.mk-card,.bx-card,.why-card,.ik-card,.faq-item,.realtors,.cs-list li,.pz-col,.home-card,.intake .tip){
+  background:transparent!important;background-image:none!important;box-shadow:none!important;border-radius:0!important;border:0!important}
+html body #main :is(.why-card,.ik-card){padding:0!important}
+html body #main .mk-card, html body #main .pz-col, html body #main .bx-card{border-top:1px solid var(--p-rule)!important;padding:22px 0 0!important}
+html body #main .faq-item{border-bottom:1px solid var(--p-rule)!important;padding:6px 0!important}
+html body #main .faq-list{border-top:1px solid var(--p-rule)}
+html body #main .faq-item summary{font-family:var(--p-serif);font-size:1.45rem;padding:14px 0!important}
+html body #main .cs-list li{border-top:1px solid var(--p-rule-dk)!important;padding:14px 0!important}
+html body #main .mk-icon, html body #main .pz-icon, html body #main .ik-icon, html body #main .gl{display:none!important}
+html body #main .mk-grid{gap:0 40px!important}
+html body #main .realtors{border-top:1px solid var(--p-rule)!important;border-bottom:1px solid var(--p-rule)!important;padding:40px 0!important}
+
+/* ---------- photos: square, warm, larger ---------- */
+html body #main :is(.pz-photos img,.mosaic img,.bx-photo img,.data-photo img,.cs-photo img,.home-photo img){
+  border-radius:0!important;box-shadow:none!important;filter:saturate(.94) contrast(1.03) sepia(.05)}
+html body #main :is(.pz-photos figure,.mosaic,.bx-photo,.data-photo,.cs-photo,.home-photo){border-radius:0!important;box-shadow:none!important;border:0!important;overflow:hidden}
+html body #main .data-photo{margin-top:clamp(40px,5vw,64px)!important}
+html body #main .data-photo img{width:100%;aspect-ratio:21/9;object-fit:cover}
+html body #main .bx-photo img{aspect-ratio:4/3;object-fit:cover;width:100%;height:auto!important}
+html body #main .pz-photos{gap:16px!important}
+html body #main .pz-photos figcaption{font-size:.75rem!important;letter-spacing:.14em;text-transform:uppercase;margin-top:10px}
+
+/* ---------- one logo: header + footer only (the rest repeated it on every section) ---------- */
+html body #main img[src*="logo-wordmark"]:is(.sold-a-logo,.flatfee-a-logo,.contact-a-logo,.undercontract-wordmark,.weekly-heading-a-logo,.weekly-corner-a-logo){display:none!important}
+
+/* ---------- labels ---------- */
+html body #main :is(.mk-eyebrow,.cs-kicker,.fee-label,.gx-date,.gx-sec){letter-spacing:.16em}
+
+/* ---------- forms: one field style ---------- */
+html body #main .field :is(input,textarea){border-radius:0!important;box-shadow:none!important;background:#fff!important;border:1px solid rgba(31,36,33,.28)!important}
+html body #main .field label{font-weight:500}
+
+/* ---------- phone ---------- */
+@media (max-width:760px){
+  :root{--p-pad:56px}
+  html body #main .mk-grid{gap:0!important}
+  html body #main .data-photo img{aspect-ratio:16/10}
+}
