@@ -19,13 +19,13 @@ test('new homepage keeps the Google tag, verification, canonical, title, descrip
 });
 
 test('new homepage: approved wording', () => {
-  for (const t of ['Shane Fuller · Mobile home broker', '<span>I live in Water Oak.</span> <span>I sell homes here.</span>', 'This is the only neighborhood I work in.',
+  for (const t of ['Shane Fuller · Mobile home broker', 'What if selling your home in Water Oak didn’t cost you thousands?', 'This is the only neighborhood I work in.',
     '$900 flat fee', 'My fee covers photos, the listing, and keeping you posted once it’s up.', 'My dad’s place on Sutton Street.',
     '<dt>63 days</dt><dd>Listed to pending</dd>', '<dt>$0</dt><dd>Spent on ads</dd>', 'What I do for the $900.', 'What else is for sale in Water Oak?',
     'What could your Water Oak home sell for?', 'Ask Shane for a price range', 'Seller resources', 'Send photos to Shane', 'Request my packet',
     'My fee is $900.', 'I only work here.', 'Tell me which street you’re on.', 'Water Oak Country Club Estates · Lady Lake, Florida', 'Broker information',
     'is independent and is not affiliated with, endorsed by, or acting on behalf of Sun Communities']) assert.ok(page.includes(t), t);
-  for (const gone of ['didn’t cost you thousands', 'sell it like a pro', 'Your home could be next', 'considerably longer', 'I usually avoid FSBOs']) assert.ok(!page.includes(gone), gone);
+  for (const gone of ['I sell homes here.', 'Thinking about selling your home in Water Oak?', 'sell it like a pro', 'Your home could be next', 'considerably longer', 'I usually avoid FSBOs']) assert.ok(!page.includes(gone), gone);
 });
 
 test('forms keep their real names, hidden fields and field names', () => {

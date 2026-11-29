@@ -37,7 +37,7 @@ jobs:
         run: |
           sleep 20
           curl -fsS https://singlewideshane.com/ | grep -q 'href="redesign.css"'
-          curl -fsS https://singlewideshane.com/ | grep -q 'I sell homes here.'
+          curl -fsS https://singlewideshane.com/ | grep -q 'cost you thousands?'
           curl -fsS https://singlewideshane.com/ | grep -q "name='home-worth'"
           curl -fsS -o /dev/null https://singlewideshane.com/redesign.css
           curl -fsS -o /dev/null https://singlewideshane.com/assets/hero-porch.webp
