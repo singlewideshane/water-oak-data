@@ -165,6 +165,27 @@ export function removeLotRentStrip(html) {
   return { html: html.replace(strip, '').replace(link, ''), changed: true };
 }
 
+// 8) Homepage cleanup (Nov 28, 2026): the "Selling? Start here. Just curious?..." section comes off
+//    (its "Living in Water Oak" button went to the costs page; Living Here stays in the menu), and the
+//    weekly market card's two number boxes lose "Updates weekly." and the stray logo in the second box
+//    (the card title already says Weekly, with the date).
+export function removeOrientSection(html) {
+  const re = /\n?[ \t]*<section class="orient"[^>]*>[\s\S]*?<\/section>/;
+  if (!re.test(html)) return { html, changed: false };
+  const out = html.replace(re, '');
+  if (out.includes('Selling? Start here.')) throw new Error('homepage: "Selling? Start here." still on the page');
+  return { html: out, changed: true };
+}
+
+export function cleanWeeklyStats(html) {
+  let out = html.split('<p class="gd-tr">Updates weekly.</p>').join('');
+  if (!out.includes('id="gx-stats-clean"') && out.includes('</head>')) out = out.replace('</head>', `<style id="gx-stats-clean">
+html body .gx-stats .gd-tr, html body .gx-stats img, html body .gx-stats svg, html body .gx-stats picture{display:none!important}
+</style>
+</head>`);
+  return { html: out, changed: out !== html };
+}
+
 // 4) Emerald glass buttons on every page (stylesheet loaded last).
 export function addGlassButtons(html) {
   const V = '/glass-buttons.css?v=9';
@@ -197,7 +218,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const ns = addNextStepButtons(h.html);
   const hd = addCaseStudyHeadline(ns.html);
   const lr = removeLotRentStrip(hd.html);
-  if (h.changed || ns.changed || hd.changed || lr.changed) fs.writeFileSync(home, lr.html);
+  const or = removeOrientSection(lr.html);
+  const ws = cleanWeeklyStats(or.html);
+  if (h.changed || ns.changed || hd.changed || lr.changed || or.changed || ws.changed) fs.writeFileSync(home, ws.html);
+  console.log(or.changed ? '"Selling? Start here" section removed.' : '"Selling? Start here" section already gone.');
   console.log(lr.changed ? 'Lot rent strip removed from the homepage.' : 'Lot rent strip already gone.');
   console.log(ns.changed ? 'Next-step buttons updated on the homepage.' : 'Next-step buttons already current.');
   fs.copyFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'editorial', 'glass-buttons.css'), path.join(dir, 'glass-buttons.css'));
