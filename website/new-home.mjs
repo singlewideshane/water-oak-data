@@ -1,0 +1,25 @@
+// New homepage with the window-sign intro (approved by Shane Nov 29, 2026).
+// Runs on the freshly copied LIVE site (after mirror.mjs): puts website/new-home/index.html in as the
+// homepage and adds assets/window-sign.jpg. Every word from the live homepage is kept (see the test).
+// Other pages are left exactly as they are live. Safe to re-run.
+// Undo: Netlify > Deploys > pick the previous deploy > "Publish deploy".
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+export const NEW_HOME_MARK = '<meta name="sws-home" content="window-sign-2026-11">';
+export const isNewHome = html => html.includes(NEW_HOME_MARK);
+export const NEW_HOME = path.join(HERE, 'new-home', 'index.html');
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const dir = process.argv[2] || 'site';
+  const html = fs.readFileSync(NEW_HOME, 'utf8');
+  if (!isNewHome(html)) throw new Error('new homepage is missing its marker');
+  fs.writeFileSync(path.join(dir, 'index.html'), html);
+  fs.mkdirSync(path.join(dir, 'assets'), { recursive: true });
+  fs.copyFileSync(path.join(HERE, 'new-home', 'window-sign.jpg'), path.join(dir, 'assets', 'window-sign.jpg'));
+  for (const f of ['hero-porch.jpg', 'hero-porch-mobile.jpg', 'logo-wordmark.png', 'logo-wordmark-dark.png'])
+    if (!fs.existsSync(path.join(dir, 'assets', f))) throw new Error(`live site is missing assets/${f}`);
+  console.log('New homepage (window-sign intro) in place.');
+}

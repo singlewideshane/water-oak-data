@@ -1,0 +1,42 @@
+name: Website — new homepage (window-sign intro)
+# Copies the LIVE site, puts in the new homepage from website/new-home (every word kept, see
+# test/new-home.test.mjs), and deploys. Other pages stay exactly as they are live.
+# Undo: Netlify > Deploys > pick the previous deploy > "Publish deploy".
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [website/new-home/**, website/new-home.mjs, .github/workflows/website-new-home.yml]
+permissions:
+  contents: read
+concurrency:
+  group: website-deploy
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+      NETLIFY_SITE_ID: 827b9554-a0a8-4394-ab89-fe6b27aa8108
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test test/new-home.test.mjs test/editorial.test.mjs test/site-updates.test.mjs test/restore-previous.test.mjs
+      - run: node website/mirror.mjs
+      - run: node website/restore-previous.mjs site
+      - run: node website/new-home.mjs site
+      - run: npm install --prefix website --no-audit --no-fund
+      - run: npx -y netlify-cli@latest deploy --prod --dir site --functions website/functions --site "$NETLIFY_SITE_ID" --message "New homepage - window-sign intro (water-oak-data robot)"
+      - name: Check the live site
+        run: |
+          sleep 20
+          curl -fsS https://singlewideshane.com/ | grep -q 'name="sws-home"'
+          curl -fsS https://singlewideshane.com/ | grep -q 'G-D3LJPYPN20'
+          curl -fsS -o /dev/null https://singlewideshane.com/assets/window-sign.jpg
+          curl -fsS -o /dev/null https://singlewideshane.com/assets/hero-porch.jpg
+          curl -fsS -o /dev/null https://singlewideshane.com/living-in-water-oak/
+          curl -fsS -o /dev/null https://singlewideshane.com/water-oak-market/
+          curl -fsS "https://singlewideshane.com/api/video-views?ids=test-check" | grep -q '"test-check"'
+          echo "New homepage, analytics, sign, pages and video counter are live."
