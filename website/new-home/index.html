@@ -742,7 +742,6 @@ small{font-size:17px}
     </div>
     <div class="wshrubs"></div><div class="wshade"></div>
   </div>
-  <button class="wx-skip" id="skip" type="button">Skip intro</button>
 </div>
 
 <header class="site-header"><div class="wrap header-inner"><a aria-label="SingleWideShane home" class="brand" href="#top"><img alt="SingleWideShane" class="logo-w" src="assets/logo-wordmark.png" width="1229" height="368"><img alt="SingleWideShane" class="logo-d" src="assets/logo-wordmark-dark.png" width="1229" height="368"></a><nav aria-label="Main navigation" class="nav"><a href="#home-worth">Home Worth</a><a href="#pricing">Pricing</a><a href="#shorts">Videos</a><a href="/living-in-water-oak/">Living Here</a><a href="#about">About</a><a href="/water-oak-market/">Market</a><a href="/water-oak-updates">Updates</a></nav><a class="btn btn-solid header-call" href="tel:+18086319258">Call or text Shane</a></div></header>
@@ -1210,7 +1209,7 @@ function finish(){
   [home,hdr,$('mbar')].forEach(e=>e&&e.removeAttribute('inert'));
   $('main').focus({preventScroll:true});scrollTo(0,0);onScroll();
 }
-$('skip').addEventListener('click',e=>{e.stopPropagation();finish()});
+
 function goInside(){ /* push in through the window, then the porch photo and headline */
   if(phase>=2||done)return;phase=2;
   const w=$('wwin').getBoundingClientRect();const ox=(w.left+w.width/2)/innerWidth*100,oy=(w.top+w.height*.45)/innerHeight*100;
