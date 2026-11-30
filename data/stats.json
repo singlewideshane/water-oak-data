@@ -11,6 +11,7 @@
    "contractPrice": 85000,
    "soldDate": "2026-11-04",
    "soldPrice": 85000,
+   "offDate": "",
    "views": [
     {
      "date": "2026-09-13",
@@ -98,7 +99,7 @@
   },
   {
    "address": "219 Littler Ln",
-   "status": "active",
+   "status": "off",
    "listDate": "2026-08-12",
    "listPrice": 159000,
    "priceHistory": [
@@ -115,6 +116,7 @@
    "contractPrice": "",
    "soldDate": "",
    "soldPrice": "",
+   "offDate": "2026-11-29",
    "views": [
     {
      "date": "2026-09-13",
@@ -426,6 +428,7 @@
    "contractPrice": "",
    "soldDate": "",
    "soldPrice": "",
+   "offDate": "",
    "views": [
     {
      "date": "2026-09-16",
