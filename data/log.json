@@ -499,6 +499,12 @@
       "date": "2026-11-21",
       "listing": "219 Littler",
       "calls": 1
+    },
+    {
+      "id": "2026-11-29-littler-off-market",
+      "date": "2026-11-29",
+      "listing": "219 Littler",
+      "status": "off"
     }
   ]
 }
