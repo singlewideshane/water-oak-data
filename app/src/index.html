@@ -50,6 +50,7 @@
   .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--pine)}
   .card.pending::before{background:var(--marigold)}
   .card.sold::before{background:#98A79D}
+  .card.off::before{background:#98A79D}
   .addr{font-family:Georgia,serif;font-size:20px;line-height:1.25;margin:0 0 2px;color:var(--pine-deep)}
   .who{color:var(--muted);font-size:15.5px;margin:0 0 11px}
   .row{display:flex;flex-wrap:wrap;gap:7px 20px;align-items:baseline}
@@ -217,6 +218,7 @@ function daysBetween(a, b){
   return Math.max(0, Math.round((d2 - d1) / 86400000));
 }
 function dom(l){
+  if(l.status === 'off') return daysBetween(l.listDate, l.offDate || null);
   if(l.status === 'pending' || l.status === 'sold') return daysBetween(l.listDate, l.contractDate || (l.status === 'sold' ? l.soldDate : null));
   return daysBetween(l.listDate, null);
 }
@@ -377,9 +379,11 @@ function render(){
 function renderListings(){
   $('addBtn').textContent = 'Add a listing';
   $('addBtn').onclick = () => openForm(null);
-  const act = state.listings.filter(l => l.status !== 'sold');
+  const act = state.listings.filter(l => l.status !== 'sold' && l.status !== 'off');
   const sold = state.listings.filter(l => l.status === 'sold');
+  const off = state.listings.filter(l => l.status === 'off');
   act.sort((a,b) => (b.listDate||'').localeCompare(a.listDate||''));
+  off.sort((a,b) => (b.offDate||'').localeCompare(a.offDate||''));
   sold.sort((a,b) => (b.soldDate||'').localeCompare(a.soldDate||''));
 
   const shows = act.reduce((n,l) => n + last7(l.showings), 0);
@@ -400,6 +404,10 @@ function renderListings(){
       : null;
     html += `<h2 class="sec">Sold — ${sold.length} home${sold.length===1?'':'s'}, ${avg} days on market on average${pct ? `, ${pct}% of asking` : ''}</h2>`;
     html += sold.map(cardHTML).join('');
+  }
+  if(off.length){
+    html += `<h2 class="sec">Off market — ${off.length} home${off.length===1?'':'s'}</h2>`;
+    html += off.map(cardHTML).join('');
   }
   html += `<div style="margin-top:34px;border-top:1px solid var(--rule);padding-top:18px">
       <button class="btn ghost" id="bk">Back up my data</button>
@@ -424,13 +432,14 @@ function cardHTML(l){
     <p class="who">${esc(l.client || 'No client name')}${l.beds ? ' · ' + esc(l.beds) + ' bed' : ''}${l.sqft ? ' · ' + Number(l.sqft).toLocaleString() + ' sq ft' : ''}</p>
     <div class="row">
       <span class="price">${l.status==='sold' ? money(l.soldPrice) : money(l.listPrice)}</span>
-      <span class="dom">${d==null ? 'No list date' : d + ' days' + (l.status==='active' ? ' on market' : ' to contract')}</span>
+      <span class="dom">${d==null ? 'No list date' : d + ' days' + (l.status==='active' || l.status==='off' ? ' on market' : ' to contract')}</span>
     </div>
     <div class="tally"><b>${(l.calls||[]).length}</b> calls · <b>${(l.showings||[]).length}</b> showings${
-      l.status!=='sold' && (last7(l.calls)+last7(l.showings)) ? ` · ${last7(l.calls)+last7(l.showings)} this week` : ''}</div>
+      l.status!=='sold' && l.status!=='off' && (last7(l.calls)+last7(l.showings)) ? ` · ${last7(l.calls)+last7(l.showings)} this week` : ''}</div>
     ${cuts ? `<div class="cut">${cuts} price reduction${cuts===1?'':'s'} — started at ${money(l.priceHistory[0].price)}</div>` : ''}
     ${l.status==='pending' ? `<div class="cut" style="color:var(--marigold)">Under contract${l.contractPrice ? ' at ' + money(l.contractPrice) : ''}</div>` : ''}
     ${l.status==='sold' && l.contractPrice ? `<div class="tally">Under contract at ${money(l.contractPrice)}</div>` : ''}
+    ${l.status==='off' && l.offDate ? `<div class="tally">Taken off market ${new Date(l.offDate+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}</div>` : ''}
   </div>`;
 }
 
@@ -467,7 +476,8 @@ function openDetail(id){
     ['Client', esc(l.client) || '—'],
     ['Phone', l.phone ? `<a href="tel:${esc(l.phone.replace(/[^0-9+]/g,''))}" style="color:var(--pine)">${esc(l.phone)}</a>` : '—'],
     ['Listed', l.listDate ? new Date(l.listDate+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) : '—'],
-    [l.status==='active' ? 'Days on market' : 'Days to contract', d==null ? '—' : d],
+    [l.status==='active' || l.status==='off' ? 'Days on market' : 'Days to contract', d==null ? '—' : d],
+    ...(l.status==='off' && l.offDate ? [['Off market', new Date(l.offDate+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})]] : []),
     ...(l.contractPrice ? [['Contract price', money(l.contractPrice)]] : []),
     ...(l.contractDate ? [['Under contract', new Date(l.contractDate+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})]] : []),
     ['Asking now', money(l.listPrice)],
@@ -487,7 +497,7 @@ function openDetail(id){
     </div>
     <div class="wrap">
       <h1 class="brand" style="font-size:24px">${esc(l.address || 'Untitled listing')}</h1>
-      <p class="pulse" style="margin-bottom:18px">${l.status==='sold' ? 'Sold' : l.status==='pending' ? 'Under contract' : 'Active'}${d!=null ? ` · ${d} days` : ''}</p>
+      <p class="pulse" style="margin-bottom:18px">${l.status==='sold' ? 'Sold' : l.status==='pending' ? 'Under contract' : l.status==='off' ? 'Off market' : 'Active'}${d!=null ? ` · ${d} days` : ''}</p>
 
       ${l.status==='sold' ? soldSummaryHTML(l, d) : ''}
 
@@ -528,7 +538,9 @@ function openDetail(id){
         ${l.status==='active' ? `<button class="btn ghost" id="pend">Mark under contract</button>` : ''}
         ${l.status==='pending' ? `<button class="btn ghost" id="setcp">${l.contractPrice ? 'Change contract price' : 'Enter contract price'}</button>` : ''}
         ${l.status==='pending' ? `<button class="btn ghost" id="unpend">Contract fell through</button>` : ''}
-        ${l.status!=='sold' ? `<button class="btn" id="sold">Mark sold</button>` : `<button class="btn ghost" id="reopen">Put back on market</button>`}
+        ${l.status==='active' || l.status==='pending' ? `<button class="btn ghost" id="offmkt">Take off market</button>` : ''}
+        ${l.status!=='sold' ? `<button class="btn" id="sold">Mark sold</button>` : ''}
+        ${l.status==='sold' || l.status==='off' ? `<button class="btn ghost" id="reopen">Put back on market</button>` : ''}
         <button class="btn warn" id="del">Delete this listing</button>
       </div>
       <button class="btn ghost" id="back2" style="margin-top:6px">Back to all listings</button>
@@ -574,7 +586,12 @@ function openDetail(id){
     if(!dt) return;
     l.soldPrice = p; l.soldDate = dt; l.status = 'sold'; save(); openDetail(id);
   };
-  const re = $('reopen'); if(re) re.onclick = () => { l.status='active'; l.soldPrice=''; l.soldDate=''; l.contractDate=''; l.contractPrice=''; save(); openDetail(id); };
+  const om = $('offmkt'); if(om) om.onclick = () => {
+    const dt = askDate('Date it came off the market (YYYY-MM-DD)', today());
+    if(!dt) return;
+    l.status='off'; l.offDate = dt; l.contractDate=''; l.contractPrice=''; save(); openDetail(id);
+  };
+  const re = $('reopen'); if(re) re.onclick = () => { l.status='active'; l.soldPrice=''; l.soldDate=''; l.contractDate=''; l.contractPrice=''; l.offDate=''; save(); openDetail(id); };
   $('del').onclick = () => {
     if(!confirm('Delete this listing and everything logged on it?')) return;
     state.listings = state.listings.filter(x => x.id !== id);
@@ -1249,7 +1266,7 @@ function viewStats(l){
 
 /* ---------- views & saves: home screen ---------- */
 function renderViews(){
-  const active = state.listings.filter(l => l.status !== 'sold');
+  const active = state.listings.filter(l => l.status !== 'sold' && l.status !== 'off');
   $('addBtn').textContent = 'Log yesterday\u2019s numbers';
   $('addBtn').onclick = openViewsCheck;
 
@@ -1289,7 +1306,7 @@ function viewsRowHTML(l){
 
 /* ---------- views & saves: daily batch entry ---------- */
 function openViewsCheck(){
-  const active = state.listings.filter(l => l.status !== 'sold');
+  const active = state.listings.filter(l => l.status !== 'sold' && l.status !== 'off');
   if(!active.length){ alert('Add a listing first.'); return; }
   let entryDate = yesterday();
   const draft = {};
@@ -1562,7 +1579,7 @@ function valText(l, k, f, long){
     case 'year':   return (f.approx ? 'About ' : '') + String(f.v).trim();
     case 'date':   return long ? fmtLong(f.v) : fmtShort(f.v);
     case 'when':   return whenText(f.v, d.kind, long);
-    case 'status': return f.v === 'sold' ? 'Sold' : f.v === 'pending' ? 'Pending' : 'Active';
+    case 'status': return f.v === 'sold' ? 'Sold' : f.v === 'pending' ? 'Pending' : f.v === 'off' ? 'Off market' : 'Active';
     default:       return String(f.v).trim();
   }
 }
@@ -2325,6 +2342,9 @@ function applyLogEntry(e, l){
     if(!types.length) types = ['Other'];
     (l.changes = l.changes || []).push({ id: 'log-' + e.id, date: d, types, note: e.change.note || '' });
   }
+  if(e.status === 'off' && l.status !== 'sold'){
+    l.status = 'off'; l.offDate = d; l.contractDate = ''; l.contractPrice = '';
+  }
   if(e.price != null && Number(e.price) && Number(e.price) !== Number(l.listPrice)){
     (l.priceHistory = l.priceHistory || []).push({ date: d, price: l.listPrice });
     l.listPrice = Number(e.price);
@@ -2362,6 +2382,7 @@ async function pullClaudeLog(){
       if(e.calls != null) bits.push(e.calls + ' call' + (e.calls == 1 ? '' : 's'));
       if(e.change) bits.push('change: ' + ((e.change.types||[]).join(' + ') || 'Other') + (e.change.note ? ' (' + esc(e.change.note) + ')' : ''));
       if(e.price != null) bits.push('price ' + money(e.price));
+      if(e.status === 'off') bits.push('taken off market');
       msgs.push(esc(l.address) + ', ' + fDate(e.date) + ': ' + bits.join(', '));
     });
     if(msgs.length){ save(); render(); }
@@ -2404,6 +2425,7 @@ function statsSnapshot(){
       priceHistory: (l.priceHistory||[]).map(p => ({ date: p.date, price: p.price })),
       contractDate: l.contractDate || '', contractPrice: l.contractPrice || '',
       soldDate: l.soldDate || '', soldPrice: l.soldPrice || '',
+      offDate: l.offDate || '',
       views: metricsSorted(l).map(m => ({ date: m.date, views: Number(m.views)||0, saves: Number(m.saves)||0 })),
       calls: perDay(l.calls), showings: perDay(l.showings),
       changes: (l.changes||[]).map(c => ({ date: c.date, types: c.types||[], note: c.note||'' }))
