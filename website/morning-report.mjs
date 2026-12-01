@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import { collect, csvRows } from './build-market.mjs';
 import { reportLines } from './pending-log.mjs';
+import { priceCutLine } from './price-cuts.mjs';
 
 const read = (f, d) => fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : d;
 const market = read('data/market.json', { homes: {}, runs: [] });
@@ -20,7 +21,9 @@ const $ = p => p ? '$' + Number(p).toLocaleString('en-US') : 'no price';
 const out = ['Good morning. Here\'s your Water Oak report.', '', `${forSale.length} homes for sale`];
 for (const g of order) out.push(`${g}: ${forSale.filter(h => group(h) === g).length}`);
 out.push(`Under contract: ${pending.length}`);
-out.push(...reportLines(read('data/pending_log.json', null), market, new Date().toISOString().slice(0, 10)));
+const today = new Date().toISOString().slice(0, 10);
+out.push(...reportLines(read('data/pending_log.json', null), market, today));
+out.push(priceCutLine(market, today));
 const lastM = (market.runs || []).at(-1), lastO = (others.runs || []).at(-1);
 const notes = [];
 const days = d => d ? Math.floor((Date.now() - Date.parse(d)) / 86400000) : 99;
