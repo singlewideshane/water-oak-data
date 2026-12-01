@@ -120,6 +120,12 @@
    "status": "ok",
    "feed": 56,
    "others": 4
+  },
+  {
+   "date": "2026-12-01",
+   "status": "ok",
+   "feed": 56,
+   "others": 4
   }
  ],
  "homes": {
