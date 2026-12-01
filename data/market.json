@@ -173,6 +173,13 @@
    "foxfire": 22,
    "sunWebsite": 35,
    "sunCheck": "match"
+  },
+  {
+   "date": "2026-12-01",
+   "sun": 35,
+   "foxfire": 22,
+   "sunWebsite": 35,
+   "sunCheck": "match"
   }
  ],
  "homes": {
@@ -789,10 +796,9 @@
      "price": 208900
     }
    ],
-   "gone": false,
-   "goneDate": null,
-   "site": "WAT-0311",
-   "firstAbsent": "2026-12-01"
+   "gone": true,
+   "goneDate": "2026-12-01",
+   "site": "WAT-0311"
   },
   "217 hogan dr": {
    "key": "3574943",
@@ -923,10 +929,9 @@
      "price": 164995
     }
    ],
-   "gone": false,
-   "goneDate": null,
-   "site": "WAT-3109",
-   "firstAbsent": "2026-12-01"
+   "gone": true,
+   "goneDate": "2026-12-01",
+   "site": "WAT-3109"
   },
   "494 sheehan way": {
    "key": "3565355",
@@ -1057,10 +1062,9 @@
      "price": 94995
     }
    ],
-   "gone": false,
-   "goneDate": null,
-   "site": "WAT-2782",
-   "firstAbsent": "2026-12-01"
+   "gone": true,
+   "goneDate": "2026-12-01",
+   "site": "WAT-2782"
   },
   "813 e norman st": {
    "key": "3493177",
@@ -1828,7 +1832,7 @@
    "key": "3593693",
    "address": "138 Evergreen Ln",
    "source": "Sun",
-   "price": 134900,
+   "price": 129900,
    "beds": 2,
    "baths": 2,
    "sqft": 1248,
@@ -1844,6 +1848,10 @@
     {
      "date": "2026-11-13",
      "price": 134900
+    },
+    {
+     "date": "2026-12-01",
+     "price": 129900
     }
    ],
    "gone": false,
