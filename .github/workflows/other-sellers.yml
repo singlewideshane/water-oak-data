@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: node --test test/others.test.mjs test/pending-log.test.mjs
+      - run: node --test test/others.test.mjs test/pending-log.test.mjs test/price-cuts.test.mjs
       - run: node other-sellers.mjs
       - run: node website/pending-log.mjs
       - run: |
