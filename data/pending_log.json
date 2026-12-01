@@ -1,0 +1,88 @@
+{
+ "note": "One row per home, dated the first day the robot saw it pending. baseline = already pending when tracking began (Nov 15-16, 2026), so not counted as a new pending. Rows before Dec 1, 2026 were filled in from the repo history.",
+ "started": "2026-11-15",
+ "pendings": {
+  "541 spruce": {
+   "address": "541 Spruce Dr",
+   "price": 57500,
+   "source": "Foxfire",
+   "date": "2026-11-15",
+   "baseline": true
+  },
+  "832 bishop": {
+   "address": "832 Bishop Dr",
+   "price": 199900,
+   "source": "Sun",
+   "date": "2026-11-15",
+   "baseline": true
+  },
+  "898 byrnes": {
+   "address": "898 Byrnes Lp",
+   "price": 167995,
+   "source": "Sun",
+   "date": "2026-11-15",
+   "baseline": true
+  },
+  "880 byrnes": {
+   "address": "880 Byrnes Lp",
+   "price": 164995,
+   "source": "Sun",
+   "date": "2026-11-15",
+   "baseline": true
+  },
+  "892 byrnes": {
+   "address": "892 Byrnes Lp",
+   "price": 164995,
+   "source": "Sun",
+   "date": "2026-11-15",
+   "baseline": true
+  },
+  "805 sutton": {
+   "address": "805 Sutton St",
+   "price": 94995,
+   "source": "Sun",
+   "date": "2026-11-15",
+   "baseline": true
+  },
+  "214 birch": {
+   "address": "214 Birch St",
+   "price": 63500,
+   "source": "Sun",
+   "date": "2026-11-15",
+   "baseline": true
+  },
+  "413 bemen": {
+   "address": "413 Bemen Dr",
+   "price": 59000,
+   "source": "Sun",
+   "date": "2026-11-15",
+   "baseline": true
+  },
+  "410 palmer": {
+   "address": "410 Palmer Dr",
+   "price": null,
+   "source": "MHVillage",
+   "date": "2026-11-16",
+   "baseline": true
+  },
+  "747 trevino": {
+   "address": "747 Trevino Dr",
+   "price": null,
+   "source": "MHVillage",
+   "date": "2026-11-16",
+   "baseline": true
+  },
+  "201 cottonwood": {
+   "address": "201 Cottonwood Cir",
+   "price": 208900,
+   "source": "Sun",
+   "date": "2026-11-20"
+  },
+  "944 w norman": {
+   "address": "944 W Norman St",
+   "price": 199999,
+   "source": "Sun",
+   "date": "2026-11-20"
+  }
+ }
+}
