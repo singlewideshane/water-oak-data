@@ -1,12 +1,13 @@
 name: Water Oak other sellers
 # Every Water Oak home on MHVillage that is not Sun's sales office or RE/MAX Foxfire.
-# Separate from the market robot: writes only data/other_sellers.json.
+# Separate from the market robot: writes data/other_sellers.json, then logs
+# any newly pending homes to data/pending_log.json (for the morning report).
 on:
   schedule:
     - cron: '12 8 * * *'    # 3:12am Eastern (winter) / 4:12am (summer), ready before the 5am report
   push:
     branches: [main]
-    paths: [other-sellers.mjs, others.mjs, .github/workflows/other-sellers.yml]
+    paths: [other-sellers.mjs, others.mjs, website/pending-log.mjs, .github/workflows/other-sellers.yml]
   workflow_dispatch:
 permissions:
   contents: write
@@ -21,12 +22,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: node --test test/others.test.mjs
+      - run: node --test test/others.test.mjs test/pending-log.test.mjs
       - run: node other-sellers.mjs
+      - run: node website/pending-log.mjs
       - run: |
           git config user.name "other-sellers-bot"
           git config user.email "other-sellers-bot@users.noreply.github.com"
-          git add data/other_sellers.json
+          git add data/other_sellers.json data/pending_log.json
           git diff --cached --quiet || git commit -m "Other sellers $(date +%F)"
           git pull --rebase
           git push
