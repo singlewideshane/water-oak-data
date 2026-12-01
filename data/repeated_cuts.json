@@ -1,5 +1,17 @@
 [
  {
+  "address": "309 Juniper Cir",
+  "source": "Foxfire",
+  "stableId": "27128",
+  "originalAsk": 59000,
+  "currentAsk": 44900,
+  "reductionCount": 2,
+  "totalDollars": 14100,
+  "percent": 0.23898305084745763,
+  "status": "active",
+  "dom": null
+ },
+ {
   "address": "401 Tulip Tree Ln",
   "source": "Foxfire",
   "stableId": "27218",
