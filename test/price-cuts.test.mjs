@@ -28,8 +28,9 @@ test('empty or missing data gives 0, never a crash', () => {
 });
 
 // Proof from stored data: Nov 25 - Dec 1 cuts were 209 Sanders Ln, 224 Bradley Ln,
-// 309 Juniper Cir (Dec 1), 678 Cedar La, 735 Sutton St (Nov 27).
-test('real data: 5 cuts in the week ending Dec 1, 2026', () => {
+// 309 Juniper Cir, 138 Evergreen Ln (Dec 1), 678 Cedar La, 735 Sutton St (Nov 27).
+// 138 Evergreen was found by the Dec 1 evening scan, after this test was first written.
+test('real data: 6 cuts in the week ending Dec 1, 2026', () => {
   const market = JSON.parse(fs.readFileSync('data/market.json', 'utf8'));
-  assert.equal(cutsInLast7(market, '2026-12-01'), 5);
+  assert.equal(cutsInLast7(market, '2026-12-01'), 6);
 });
