@@ -1,5 +1,5 @@
 {
- "date": "2026-11-27",
+ "date": "2026-12-04",
  "homes": {
   "711 e norman": {
    "address": "711 E. Norman Street",
@@ -33,7 +33,7 @@
   },
   "309 juniper": {
    "address": "309 Juniper Cir",
-   "price": 54000,
+   "price": 44900,
    "pending": false,
    "source": "Foxfire"
   },
@@ -79,34 +79,16 @@
    "pending": false,
    "source": "Foxfire"
   },
-  "201 cottonwood": {
-   "address": "201 Cottonwood Cir",
-   "price": 208900,
-   "pending": true,
-   "source": "Sun"
-  },
   "217 hogan": {
    "address": "217 Hogan Dr",
    "price": 199995,
    "pending": false,
    "source": "Sun"
   },
-  "832 bishop": {
-   "address": "832 Bishop Dr",
-   "price": 199900,
-   "pending": true,
-   "source": "Sun"
-  },
   "427 bemen": {
    "address": "427 Bemen Dr",
    "price": 179900,
    "pending": false,
-   "source": "Sun"
-  },
-  "892 byrnes": {
-   "address": "892 Byrnes Lp",
-   "price": 164995,
-   "pending": true,
    "source": "Sun"
   },
   "494 sheehan": {
@@ -127,16 +109,10 @@
    "pending": false,
    "source": "Sun"
   },
-  "805 sutton": {
-   "address": "805 Sutton St",
-   "price": 94995,
-   "pending": true,
-   "source": "Sun"
-  },
   "813 e norman": {
    "address": "813 E Norman St",
    "price": 95000,
-   "pending": false,
+   "pending": true,
    "source": "Sun"
   },
   "532 spruce": {
@@ -184,12 +160,6 @@
   "214 birch": {
    "address": "214 Birch St",
    "price": 63500,
-   "pending": true,
-   "source": "Sun"
-  },
-  "880 byrnes": {
-   "address": "880 Byrnes Lp",
-   "price": 164995,
    "pending": true,
    "source": "Sun"
   },
@@ -249,13 +219,13 @@
   },
   "209 sanders": {
    "address": "209 Sanders Ln",
-   "price": 92900,
+   "price": 89900,
    "pending": false,
    "source": "Sun"
   },
   "224 bradley": {
    "address": "224 Bradley Ln",
-   "price": 128000,
+   "price": 115000,
    "pending": false,
    "source": "Sun"
   },
@@ -267,7 +237,7 @@
   },
   "138 evergreen": {
    "address": "138 Evergreen Ln",
-   "price": 134900,
+   "price": 129900,
    "pending": false,
    "source": "Sun"
   },
@@ -297,7 +267,7 @@
   },
   "808 e norman": {
    "address": "808 E Norman St",
-   "price": 99900,
+   "price": 87900,
    "pending": false,
    "source": "Sun"
   },
@@ -373,6 +343,18 @@
    "pending": false,
    "source": "Sun"
   },
+  "912 e norman": {
+   "address": "912 E Norman St",
+   "price": 141995,
+   "pending": false,
+   "source": "Sun"
+  },
+  "853 thompson": {
+   "address": "853 Thompson St",
+   "price": 274995,
+   "pending": false,
+   "source": "Sun"
+  },
   "508 palmer": {
    "address": "508 Palmer Drive",
    "price": 114000,
@@ -409,12 +391,6 @@
    "pending": true,
    "source": "MHVillage"
   },
-  "219 littler": {
-   "address": "219 Littler Ln",
-   "price": 159000,
-   "pending": false,
-   "source": "Shane"
-  },
   "916 e norman": {
    "address": "916 E Norman St.",
    "price": 84000,
@@ -430,6 +406,12 @@
   "402 toskis": {
    "address": "402 Toskis Dr",
    "price": 75000,
+   "pending": false,
+   "source": "Zillow FSBO"
+  },
+  "219 littler": {
+   "address": "219 Littler Ln",
+   "price": 159000,
    "pending": false,
    "source": "Zillow FSBO"
   },

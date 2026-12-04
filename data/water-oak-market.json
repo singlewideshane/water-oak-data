@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-27",
- "total_for_sale": 64,
+ "updated": "2026-12-04",
+ "total_for_sale": 65,
  "total_for_sale_explainer": "Active homes for sale in Water Oak from every source — the sales office, brokerages, and for-sale-by-owner listings — with pending sales removed and each home counted once.",
- "pending_or_under_contract": 9,
- "stats_basis": "Median, price range and price bands use all 64 homes for sale.",
- "median_ask": 96450,
+ "pending_or_under_contract": 5,
+ "stats_basis": "Median, price range and price bands use all 65 homes for sale.",
+ "median_ask": 97900,
  "price_range": [
-  49900,
+  44900,
   289000
  ],
  "price_bands": [
@@ -20,23 +20,23 @@
   },
   {
    "band": "$80K–$100K",
-   "count": 7
+   "count": 6
   },
   {
    "band": "$100K–$150K",
-   "count": 10
+   "count": 11
   },
   {
    "band": "$150K+",
-   "count": 20
+   "count": 21
   }
  ],
  "whats_moving": {
-  "since": "2026-11-20",
-  "went_pending_count": 0,
+  "since": "2026-11-27",
+  "went_pending_count": 1,
   "went_pending_range": [
-   0,
-   0
+   95000,
+   95000
   ],
   "left_list_count": 0,
   "left_list_range": [
@@ -44,5 +44,5 @@
    0
   ]
  },
- "takeaway": "The most common price range in Water Oak right now is $60K–$80K (20 of 64 homes)."
+ "takeaway": "The most common price range in Water Oak right now is $150K+ (21 of 65 homes)."
 }
