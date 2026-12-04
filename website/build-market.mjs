@@ -58,8 +58,10 @@ export function collect({ market, others, stats, manual, live }) {
   }
   // Weekly live check (Shane's browser): valid 8 days. Adds owner listings and pending tags
   // the robot can't see (Sun's own site, Zillow, Facebook).
+  // Shane's own listings marked off/sold in stats.json are never counted, even if the live check still lists them.
+  const closed = new Set((stats?.listings || []).filter(l => !['active', 'pending'].includes(String(l.status).toLowerCase())).map(l => matchKey(l.address)));
   if (live?.date && (Date.now() - Date.parse(live.date)) / 86400000 <= 8) {
-    for (const h of live.owner_active || []) add(h.address, h.price, false, h.source || 'Owner');
+    for (const h of live.owner_active || []) if (!closed.has(matchKey(h.address))) add(h.address, h.price, false, h.source || 'Owner');
     for (const a of live.pending || []) { const h = homes.get(matchKey(a)); if (h) h.pending = true; else add(a, null, true, 'Live check'); }
   }
   return [...homes.values()];
