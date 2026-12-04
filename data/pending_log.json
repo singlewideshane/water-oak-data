@@ -83,6 +83,12 @@
    "price": 199999,
    "source": "Sun",
    "date": "2026-11-20"
+  },
+  "813 e norman": {
+   "address": "813 E Norman St",
+   "price": 95000,
+   "source": "Sun",
+   "date": "2026-12-04"
   }
  }
 }

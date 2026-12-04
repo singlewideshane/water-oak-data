@@ -132,6 +132,12 @@
    "status": "ok",
    "feed": 56,
    "others": 4
+  },
+  {
+   "date": "2026-12-04",
+   "status": "ok",
+   "feed": 58,
+   "others": 4
   }
  ],
  "homes": {
@@ -143,7 +149,7 @@
    "sellerType": "Community",
    "url": "https://www.mhvillage.com/homes/3587037",
    "firstSeen": "2026-11-15",
-   "lastSeen": "2026-12-03",
+   "lastSeen": "2026-12-04",
    "prices": [
     {
      "date": "2026-11-15",
@@ -161,7 +167,7 @@
    "sellerType": "Dealer",
    "url": "https://www.mhvillage.com/homes/3231323",
    "firstSeen": "2026-11-15",
-   "lastSeen": "2026-12-03",
+   "lastSeen": "2026-12-04",
    "prices": [
     {
      "date": "2026-11-15",
@@ -179,7 +185,7 @@
    "sellerType": "Dealer",
    "url": "https://www.mhvillage.com/homes/3521821",
    "firstSeen": "2026-11-15",
-   "lastSeen": "2026-12-03",
+   "lastSeen": "2026-12-04",
    "prices": [
     {
      "date": "2026-11-15",
@@ -197,7 +203,7 @@
    "sellerType": "Dealer",
    "url": "https://www.mhvillage.com/homes/3599061",
    "firstSeen": "2026-11-26",
-   "lastSeen": "2026-12-03",
+   "lastSeen": "2026-12-04",
    "prices": [
     {
      "date": "2026-11-26",
@@ -208,17 +214,22 @@
    "goneDate": null
   }
  },
- "updated": "2026-12-03",
+ "updated": "2026-12-04",
  "pendingOnMhv": {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "addresses": [
    "410 Palmer Dr",
    "747 Trevino Dr"
   ]
  },
  "sunOnMhv": {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "homes": [
+   {
+    "address": "853 Thompson St",
+    "price": 274995,
+    "pending": false
+   },
    {
     "address": "944 W Norman St",
     "price": 199999,
@@ -250,18 +261,13 @@
     "pending": false
    },
    {
-    "address": "886 Byrnes Lp",
-    "price": 167995,
-    "pending": false
-   },
-   {
     "address": "728 Woods Dr",
     "price": 167995,
     "pending": false
    },
    {
-    "address": "820 Byrnes Lp",
-    "price": 164995,
+    "address": "886 Byrnes Lp",
+    "price": 167995,
     "pending": false
    },
    {
@@ -270,7 +276,22 @@
     "pending": false
    },
    {
+    "address": "820 Byrnes Lp",
+    "price": 164995,
+    "pending": false
+   },
+   {
+    "address": "485 Rahm Way",
+    "price": 164995,
+    "pending": false
+   },
+   {
     "address": "856 Byrnes Lp",
+    "price": 164995,
+    "pending": false
+   },
+   {
+    "address": "461 Byrnes Lp",
     "price": 164995,
     "pending": false
    },
@@ -285,18 +306,13 @@
     "pending": false
    },
    {
-    "address": "461 Byrnes Lp",
-    "price": 164995,
-    "pending": false
-   },
-   {
-    "address": "485 Rahm Way",
-    "price": 164995,
-    "pending": false
-   },
-   {
     "address": "494 Sheehan Way",
     "price": 159995,
+    "pending": false
+   },
+   {
+    "address": "912 E Norman St",
+    "price": 141995,
     "pending": false
    },
    {
@@ -330,11 +346,6 @@
     "pending": false
    },
    {
-    "address": "808 E Norman St",
-    "price": 99900,
-    "pending": false
-   },
-   {
     "address": "705 Bishop Dr",
     "price": 97900,
     "pending": false
@@ -347,6 +358,11 @@
    {
     "address": "209 Sanders Ln",
     "price": 89900,
+    "pending": false
+   },
+   {
+    "address": "808 E Norman St",
+    "price": 87900,
     "pending": false
    },
    {
