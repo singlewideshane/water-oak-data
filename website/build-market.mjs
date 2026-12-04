@@ -24,10 +24,10 @@ export function csvRows(text) {
 // pending anywhere makes the home pending.
 export function collect({ market, others, stats, manual, live }) {
   const homes = new Map();
-  const add = (address, price, pending, source) => {
+  const add = (address, price, pending, source, streetOnly = false) => {
     if (!address) return;
     const k = matchKey(address);
-    if (!/^\d/.test(k)) return;
+    if (!streetOnly && !/^\d/.test(k)) return;   // street-only allowed only for Shane's manual sightings
     const h = homes.get(k);
     if (!h) homes.set(k, { key: k, address, price: price || null, pending: !!pending, source });
     else { if (pending) h.pending = true; if (!h.price && price) h.price = price; }
@@ -54,7 +54,7 @@ export function collect({ market, others, stats, manual, live }) {
     const st = String(r.status || 'active').toLowerCase();
     if (r.date_seen && r.date_seen < cutoff) continue;   // not re-confirmed in 30 days: left out
     if (!['active', 'pending'].includes(st)) continue;
-    add(r.address, Number(String(r.price || '').replace(/[$,]/g, '')) || null, st === 'pending', r.source || 'Manual');
+    add(r.address, Number(String(r.price || '').replace(/[$,]/g, '')) || null, st === 'pending', r.source || 'Manual', true);
   }
   // Weekly live check (Shane's browser): valid 8 days. Adds owner listings and pending tags
   // the robot can't see (Sun's own site, Zillow, Facebook).
