@@ -220,13 +220,16 @@ export function brokerWording(html) {
 }
 
 // 10) Footer line on every other page (Dec 5, 2026), under the not-affiliated-with-Sun paragraph.
-export const PARK_NOTE = 'Lot rent, fees, and park rules can change. Always confirm current details with Water Oak management.';
+export const PARK_NOTE = 'Lot rent, fees, and park rules can change. Please confirm rules, fees, and lease terms directly with the community.';
 export function addParkNote(html) {
-  // Dec 5, 2026: the older "Please confirm rules, fees, and lease terms..." sentence comes out (said the same thing).
-  const old = ' Please confirm rules, fees, and lease terms directly with the community.</p>';
+  // Dec 5, 2026: the footer ends with the park line, which now carries the "Please confirm..." sentence,
+  // so that sentence comes out of the Sun paragraph above it.
+  const old = 'general guidance only. Please confirm rules, fees, and lease terms directly with the community.</p>';
+  const trimmed = 'general guidance only.</p>';
   let out = html;
-  if (!out.includes(PARK_NOTE) && out.includes(old)) out = out.replace(old, old + `\n      <p class="park-note">${PARK_NOTE}</p>`);
-  out = out.replace(old, '</p>');
+  if (out.includes(old)) out = out.replace(old, trimmed);
+  if (/<p class="park-note">/.test(out)) out = out.replace(/<p class="park-note">[^<]*<\/p>/, `<p class="park-note">${PARK_NOTE}</p>`);
+  else if (out.includes(trimmed)) out = out.replace(trimmed, trimmed + `\n      <p class="park-note">${PARK_NOTE}</p>`);
   return { html: out, changed: out !== html };
 }
 

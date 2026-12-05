@@ -221,14 +221,22 @@ test('park rules line goes in the footer once, under the Sun paragraph', async (
   const { addParkNote, PARK_NOTE } = await import('../website/site-updates.mjs');
   const r = addParkNote(page);
   assert.equal(r.changed, true);
-  assert.ok(r.html.indexOf(PARK_NOTE) > r.html.indexOf('lease terms directly with the community.'));
+  assert.ok(r.html.indexOf(PARK_NOTE) > r.html.indexOf('general guidance only.'));
   assert.equal(addParkNote(r.html).changed, false);
 });
 
 test('footer: the older "Please confirm rules, fees, and lease terms" sentence is gone, park line stays', async () => {
   const { addParkNote, PARK_NOTE } = await import('../website/site-updates.mjs');
   const once = addParkNote(page).html;
-  assert.doesNotMatch(once, /Please confirm rules, fees, and lease terms/);
+  assert.doesNotMatch(once, /guidance only\. Please confirm/);
   assert.equal(once.split(PARK_NOTE).length, 2);
   assert.equal(addParkNote(once).changed, false);
+});
+
+test('footer: an older park line on a live page is brought up to date', async () => {
+  const { addParkNote, PARK_NOTE } = await import('../website/site-updates.mjs');
+  const live = '<p>Information on this site is general guidance only.</p>\n      <p class="park-note">Lot rent, fees, and park rules can change. Always confirm current details with Water Oak management.</p>';
+  const r = addParkNote(live);
+  assert.ok(r.html.endsWith(`<p class="park-note">${PARK_NOTE}</p>`));
+  assert.ok(PARK_NOTE.endsWith('Please confirm rules, fees, and lease terms directly with the community.'));
 });
