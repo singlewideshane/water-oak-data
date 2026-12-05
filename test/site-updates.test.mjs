@@ -238,5 +238,5 @@ test('footer: an older park line on a live page is brought up to date', async ()
   const live = '<p>Information on this site is general guidance only.</p>\n      <p class="park-note">Lot rent, fees, and park rules can change. Always confirm current details with Water Oak management.</p>';
   const r = addParkNote(live);
   assert.ok(r.html.endsWith(`<p class="park-note">${PARK_NOTE}</p>`));
-  assert.ok(PARK_NOTE.endsWith('Please confirm rules, fees, and lease terms directly with the community.'));
+  assert.ok(PARK_NOTE.endsWith('Please confirm rules, fees, and lease terms directly with the Water Oak management office.'));
 });
