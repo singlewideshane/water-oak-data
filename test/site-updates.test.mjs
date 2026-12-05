@@ -224,3 +224,11 @@ test('park rules line goes in the footer once, under the Sun paragraph', async (
   assert.ok(r.html.indexOf(PARK_NOTE) > r.html.indexOf('lease terms directly with the community.'));
   assert.equal(addParkNote(r.html).changed, false);
 });
+
+test('footer: the older "Please confirm rules, fees, and lease terms" sentence is gone, park line stays', async () => {
+  const { addParkNote, PARK_NOTE } = await import('../website/site-updates.mjs');
+  const once = addParkNote(page).html;
+  assert.doesNotMatch(once, /Please confirm rules, fees, and lease terms/);
+  assert.equal(once.split(PARK_NOTE).length, 2);
+  assert.equal(addParkNote(once).changed, false);
+});

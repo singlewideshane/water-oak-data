@@ -222,9 +222,12 @@ export function brokerWording(html) {
 // 10) Footer line on every other page (Dec 5, 2026), under the not-affiliated-with-Sun paragraph.
 export const PARK_NOTE = 'Lot rent, fees, and park rules can change. Always confirm current details with Water Oak management.';
 export function addParkNote(html) {
-  const at = 'Please confirm rules, fees, and lease terms directly with the community.</p>';
-  if (html.includes(PARK_NOTE) || !html.includes(at)) return { html, changed: false };
-  return { html: html.replace(at, at + `\n      <p class="park-note">${PARK_NOTE}</p>`), changed: true };
+  // Dec 5, 2026: the older "Please confirm rules, fees, and lease terms..." sentence comes out (said the same thing).
+  const old = ' Please confirm rules, fees, and lease terms directly with the community.</p>';
+  let out = html;
+  if (!out.includes(PARK_NOTE) && out.includes(old)) out = out.replace(old, old + `\n      <p class="park-note">${PARK_NOTE}</p>`);
+  out = out.replace(old, '</p>');
+  return { html: out, changed: out !== html };
 }
 
 // 4) Emerald glass buttons on every page (stylesheet loaded last).
