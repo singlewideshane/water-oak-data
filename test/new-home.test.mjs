@@ -12,7 +12,8 @@ const words = html => visibleText(html).map(decode);
 const count = arr => arr.reduce((m, t) => m.set(t, (m.get(t) || 0) + 1), new Map());
 const body = html => html.slice(html.indexOf('<body'));
 // Wording Shane asked to change after the snapshot was taken.
-const APPROVED = [['flat fee · No commission · You stay the seller', 'flat fee · No commission']];
+const APPROVED = [['flat fee · No commission · You stay the seller', 'flat fee · No commission'],
+  ["SingleWideShane is independent and is not affiliated with, endorsed by, or acting on behalf of Sun Communities, Water Oak Country Club Estates, or its sales office. Information on this site is general guidance only. Please confirm rules, fees, and lease terms directly with the community.", "SingleWideShane is independent and is not affiliated with, endorsed by, or acting on behalf of Sun Communities, Water Oak Country Club Estates, or its sales office. Information on this site is general guidance only."]];
 const REMOVED = ['SEE HOW WE DID IT', 'No contracts']; // No contracts: Shane removed it from the price card, Nov 29
 // Broker wording (approved Nov 25, 2026; put in Dec 5, 2026 once license BH/1155083/1 came through).
 const BROKER_OLD = [
