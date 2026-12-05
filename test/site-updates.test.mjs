@@ -216,3 +216,11 @@ test('broker wording: an older license line on a live page is brought up to date
   assert.equal((r.html.match(new RegExp(LICENSE_LINE.replace(/[#/]/g, '\\$&'), 'g')) || []).length, 2);
   assert.doesNotMatch(r.html, /Licensed Mobile Home Broker/);
 });
+
+test('park rules line goes in the footer once, under the Sun paragraph', async () => {
+  const { addParkNote, PARK_NOTE } = await import('../website/site-updates.mjs');
+  const r = addParkNote(page);
+  assert.equal(r.changed, true);
+  assert.ok(r.html.indexOf(PARK_NOTE) > r.html.indexOf('lease terms directly with the community.'));
+  assert.equal(addParkNote(r.html).changed, false);
+});
