@@ -2,11 +2,9 @@ name: Website — new homepage (window-sign intro)
 # Copies the LIVE site, puts in the new homepage from website/new-home (every word kept, see
 # test/new-home.test.mjs), and deploys. Other pages stay exactly as they are live.
 # Undo: Netlify > Deploys > pick the previous deploy > "Publish deploy".
+# Runs by hand only (Dec 5, 2026): homepage changes now go live with the editorial job, in one deploy.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: [website/new-home/**, website/new-home.mjs, .github/workflows/website-new-home.yml]
 permissions:
   contents: read
 concurrency:
