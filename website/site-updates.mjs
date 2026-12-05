@@ -188,6 +188,32 @@ html body .gx-stats .gd-tr, html body .gx-stats img, html body .gx-stats svg, ht
   return { html: out, changed: out !== html };
 }
 
+// 9) Broker wording on every other page (Dec 5, 2026, license BH/1155083/1): the footer loses
+//    "Presentation and prep guidance. Not Florida brokerage representation." and the consulting
+//    disclosure (the not-affiliated-with-Sun paragraph stays), and the license line goes under the
+//    header logo and the footer logo. The homepage has these in website/new-home. Safe to re-run.
+export const LICENSE_LINE = 'Licensed Mobile Home Broker #BH/1155083/1';
+const LIC = `<span class="lic-line">${LICENSE_LINE}</span>`;
+export function brokerWording(html) {
+  if (!html.includes('<footer') || html.includes('class="lic-line"')) return { html, changed: false };
+  let out = html
+    .replace(/\n?[ \t]*<span>Presentation and prep guidance\. Not Florida brokerage representation\.<\/span>/, '')
+    .replace(/\n?[ \t]*<h2>Independent consulting disclosure<\/h2>\s*<p>SingleWideShane provides flat-fee consulting[\s\S]*?<\/p>/, '');
+  // footer logo (or the plain © line on pages without one)
+  if (/(<img\b[^>]*class="footer-a-logo"[^>]*>)/.test(out)) out = out.replace(/(<img\b[^>]*class="footer-a-logo"[^>]*>)/, `$1${LIC}`);
+  else out = out.replace(/(<span>© 2026 SingleWideShane\.com<\/span>)/, `$1\n        ${LIC}`);
+  // header logo
+  out = out.replace(/(<img\b[^>]*class="brand-a-logo"[^>]*>)/, `$1${LIC}`);
+  if (!out.includes(LIC)) return { html, changed: false };
+  out = out.replace('</head>', `<style id="lic-line">
+.lic-line{display:block;margin:6px 0 0;font-family:"Lexend","Helvetica Neue",Arial,sans-serif;font-size:13px;font-weight:500;letter-spacing:.08em;line-height:1.3}
+.brand{display:inline-flex!important;flex-direction:column;align-items:center}
+.brand .lic-line{margin-top:3px;font-size:11px;letter-spacing:.06em;color:#183F32}
+</style>
+</head>`);
+  return { html: out, changed: true };
+}
+
 // 4) Emerald glass buttons on every page (stylesheet loaded last).
 export function addGlassButtons(html) {
   const V = '/glass-buttons.css?v=10';
@@ -231,14 +257,15 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   console.log(ns.changed ? 'Next-step buttons updated on the homepage.' : 'Next-step buttons already current.');
   }
   fs.copyFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'editorial', 'glass-buttons.css'), path.join(dir, 'glass-buttons.css'));
-  let n = 0, g = 0;
+  let n = 0, g = 0, k = 0;
   for (const f of htmlFiles(dir)) {
     const before = fs.readFileSync(f, 'utf8');
     if (before.includes('<meta name="sws-home"')) continue;
-    const a = useDarkHeaderLogo(before), b = addGlassButtons(a.html);
+    const a = useDarkHeaderLogo(before), b = addGlassButtons(a.html), c = brokerWording(b.html);
     if (a.changed) n++;
     if (b.changed) g++;
-    if (b.html !== before) fs.writeFileSync(f, b.html);
+    if (c.changed) k++;
+    if (c.html !== before) fs.writeFileSync(f, c.html);
   }
-  console.log(`Dark header logo on ${n} page(s); glass buttons on ${g} page(s).`);
+  console.log(`Dark header logo on ${n} page(s); glass buttons on ${g} page(s); broker wording on ${k} page(s).`);
 }

@@ -192,3 +192,18 @@ test('for sale vs. under contract bar: rounded outside, straight split inside', 
   assert.match(last, /\.gd-split\{border-radius:999px!important;overflow:hidden!important/);
   assert.match(last, /\.gd-split i,\s*html body #main \.gx-stage \.gd-chart \.gd-split em\{border-radius:0!important\}/);
 });
+
+test('broker wording on other pages: disclosure out, license line in, Sun paragraph kept, safe to re-run', async () => {
+  const { brokerWording, LICENSE_LINE } = await import('../website/site-updates.mjs');
+  for (const f of [new URL('./fixtures/costs-index.html', import.meta.url), new URL('../website/previous/water-oak-market.html', import.meta.url)]) {
+    const before = fs.readFileSync(f, 'utf8');
+    const r = brokerWording(before);
+    assert.equal(r.changed, true);
+    assert.doesNotMatch(r.html, /consulting|Not Florida brokerage representation/);
+    assert.match(r.html, /is not affiliated with, endorsed by, or acting on behalf of Sun Communities/);
+    assert.ok(r.html.includes(LICENSE_LINE));
+    const again = brokerWording(r.html);
+    assert.equal(again.changed, false);
+    assert.equal(again.html, r.html);
+  }
+});

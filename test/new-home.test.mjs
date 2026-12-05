@@ -14,6 +14,51 @@ const body = html => html.slice(html.indexOf('<body'));
 // Wording Shane asked to change after the snapshot was taken.
 const APPROVED = [['flat fee · No commission · You stay the seller', 'flat fee · No commission']];
 const REMOVED = ['SEE HOW WE DID IT', 'No contracts']; // No contracts: Shane removed it from the price card, Nov 29
+// Broker wording (approved Nov 25, 2026; put in Dec 5, 2026 once license BH/1155083/1 came through).
+const BROKER_OLD = [
+  "I bring real estate experience from my years as a Texas Realtor, along with a background in construction, landscaping, and photography. I help you get your home ready and looking its best, so you can",
+  "sell it like a pro.",
+  "I’m your personal consultant.",
+  "Hey realtors, I know FSBOs can sometimes be a headache. I come from a real estate background, so when you bring a buyer, you’re not navigating the deal alone. I help the homeowner stay prepared and organized so things keep moving.",
+  "My approach is a little different. I focus on getting homes noticed, and when a realtor brings a buyer, we work together to make things happen.",
+  "I help make working with a homeowner feel just as easy as working with another agent.",
+  "Have a buyer? The homeowner welcomes you. Let’s make the next deal a smooth one.",
+  "“I usually avoid FSBOs. This one was a totally different experience.”",
+  "Continued working behind the scenes, making adjustments and keeping the process moving toward an accepted offer.",
+  "My FSBO approach didn’t just match the market. It beat it by",
+  "Send me your address. I’ll look at the Water Oak market and give you a realistic price range to consider.",
+  "your consultant.",
+  "I have a real estate background, and I use that experience to help you navigate selling your own Water Oak home.",
+  "I’m behind the scenes doing the research, marketing, and paperwork that keep the sale moving.",
+  "I’m Shane. I live in Water Oak, and I help Water Oak homeowners sell their own homes. I’m behind the scenes doing the research, marketing, and paperwork that keep the sale moving. I only work in Water Oak, with just a few homeowners at a time.",
+  "A $900 flat fee, paid when we start working together. No commission, no contracts, and it’s the same whether or not your home sells.",
+  "How are you different from a traditional agent?",
+  "I’m a consultant, not an agent. You stay the seller and make the calls. I bring the pricing research, photography, listing copy, marketing, and updates on what buyers are doing, for one flat fee instead of a commission.",
+  "No. I’m not a licensed real estate agent, and I don’t act as one. What I offer is consulting. You can read the full details in the disclosure below.",
+  "Presentation and prep guidance. Not Florida brokerage representation.",
+  "Independent consulting disclosure",
+  "SingleWideShane provides flat-fee consulting services to homeowners who choose to sell their own manufactured homes. SingleWideShane does not buy or sell manufactured homes, take ownership or title to homes, or act as a real estate broker, real estate agent, or manufactured home dealer. The homeowner remains the seller of record, makes all sale decisions, and signs all transaction documents. Fees paid to SingleWideShane are for consulting services only and are not commissions or percentages of the sale price.",
+];
+export const BROKER_NEW = [
+  "Licensed Mobile Home Broker #BH/1155083/1",
+  "Now, as a licensed mobile home broker, I can handle the whole sale for you.",
+  "Continued making adjustments and keeping the process moving toward an accepted offer.",
+  "My approach didn’t just match the market. It beat it by",
+  "I bring real estate experience from my years as a Texas Realtor, along with a background in construction, landscaping, and photography. I get your home ready, looking its best, and marketed everywhere Water Oak buyers are looking.",
+  "I’m your broker.",
+  "Hey realtors, bring me your buyer. I’m a licensed mobile home broker who lives in Water Oak and knows this market. I’ll make the deal easy, and I’ll get it to the finish line with you.",
+  "“This one was a totally different experience.”",
+  "Send me your address. I’ll look at recent Water Oak sales, including MLS data, and give you a realistic price range.",
+  "your broker.",
+  "I’m a licensed mobile home broker with a real estate background, and I handle the listing, marketing, and buyers for your Water Oak home.",
+  "I handle the research, marketing, and paperwork that keep your sale moving.",
+  "I’m Shane, a licensed mobile home broker, and Water Oak is the only neighborhood I work in. I live here, I track this market every day, and I handle pricing, photos, marketing, and buyers for my neighbors selling their homes.",
+  "A $900 flat fee, paid only when your home sells. No commission, and if it doesn’t sell, you don’t owe me anything.",
+  "How are you different?",
+  "I only work in Water Oak, I live here, and I charge one flat fee instead of a commission.",
+  "Yes. I’m a licensed Florida mobile home broker, license number BH/1155083/1. That’s the license for selling manufactured homes on leased land like Water Oak.",
+];
+REMOVED.push(...BROKER_OLD);
 const approve = arr => arr.filter(t => !REMOVED.includes(t)).map(t => APPROVED.reduce((x, [from, to]) => (x === from ? to : x), t));
 
 test('new homepage has its marker; the old one does not', () => {
@@ -30,7 +75,7 @@ test('every word on the live homepage is still on the new one', () => {
 
 test('no new wording on the homepage', () => {
   const was = count(approve(words(body(live))));
-  const added = [...count(words(body(home))).keys()].filter(t => !was.has(t));
+  const added = [...count(words(body(home))).keys()].filter(t => !was.has(t) && !BROKER_NEW.includes(t));
   assert.deepEqual(added, []);
 });
 
@@ -62,4 +107,11 @@ test('the old editorial step leaves the new homepage alone', () => {
   const r = applyEditorial(home);
   assert.equal(r.changed, false);
   assert.equal(r.html, home);
+});
+
+test('broker wording is in, consultant wording is out', () => {
+  const text = words(body(home)).join(' ');
+  for (const t of BROKER_NEW) assert.ok(text.includes(t), t);
+  assert.doesNotMatch(body(home).replace(/<script[\s\S]*?<\/script>/g, ''), /consult/i);
+  assert.equal((home.match(/Licensed Mobile Home Broker #BH\/1155083\/1/g) || []).length, 5); // header, case study, price card, contact, footer
 });
