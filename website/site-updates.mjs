@@ -194,11 +194,16 @@ html body .gx-stats .gd-tr, html body .gx-stats img, html body .gx-stats svg, ht
 //    header logo and the footer logo. The homepage has these in website/new-home. Safe to re-run.
 export const LICENSE_LINE = 'Lic. #BH/1155083/1';
 const LIC = `<span class="lic-line">${LICENSE_LINE}</span>`;
+const LIC_STYLE = `<style id="lic-line">
+.lic-line{display:block;margin:6px 0 0;font-family:"Lexend","Helvetica Neue",Arial,sans-serif;font-size:13px;font-weight:500;letter-spacing:.08em;line-height:1.3;opacity:.7}
+.brand{display:inline-flex!important;flex-direction:column;align-items:center}
+.brand .lic-line{margin-top:3px;font-size:11px;letter-spacing:.06em;color:#183F32}
+</style>`;
 export function brokerWording(html) {
   if (!html.includes('<footer')) return { html, changed: false };
   // Already done: just bring the license line's wording up to date (Dec 5: shortened to "License #...").
   if (html.includes('class="lic-line"')) {
-    const out = html.replace(/<span class="lic-line">[^<]*<\/span>/g, LIC);
+    const out = html.replace(/<span class="lic-line">[^<]*<\/span>/g, LIC).replace(/<style id="lic-line">[\s\S]*?<\/style>/, LIC_STYLE);
     return { html: out, changed: out !== html };
   }
   let out = html
@@ -210,17 +215,12 @@ export function brokerWording(html) {
   // header logo
   out = out.replace(/(<img\b[^>]*class="brand-a-logo"[^>]*>)/, `$1${LIC}`);
   if (!out.includes(LIC)) return { html, changed: false };
-  out = out.replace('</head>', `<style id="lic-line">
-.lic-line{display:block;margin:6px 0 0;font-family:"Lexend","Helvetica Neue",Arial,sans-serif;font-size:13px;font-weight:500;letter-spacing:.08em;line-height:1.3}
-.brand{display:inline-flex!important;flex-direction:column;align-items:center}
-.brand .lic-line{margin-top:3px;font-size:11px;letter-spacing:.06em;color:#183F32}
-</style>
-</head>`);
+  out = out.replace('</head>', LIC_STYLE + '\n</head>');
   return { html: out, changed: true };
 }
 
 // 10) Footer line on every other page (Dec 5, 2026), under the not-affiliated-with-Sun paragraph.
-export const PARK_NOTE = 'Lot rent, fees, and park rules can change. Please confirm rules, fees, and lease terms directly with the community.';
+export const PARK_NOTE = 'Lot rent, fees, and park rules can change. Please confirm rules, fees, and lease terms directly with the Water Oak management office.';
 export function addParkNote(html) {
   // Dec 5, 2026: the footer ends with the park line, which now carries the "Please confirm..." sentence,
   // so that sentence comes out of the Sun paragraph above it.
