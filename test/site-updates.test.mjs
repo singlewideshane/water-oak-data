@@ -207,3 +207,12 @@ test('broker wording on other pages: disclosure out, license line in, Sun paragr
     assert.equal(again.html, r.html);
   }
 });
+
+test('broker wording: an older license line on a live page is brought up to date', async () => {
+  const { brokerWording, LICENSE_LINE } = await import('../website/site-updates.mjs');
+  const live = '<head></head><footer><span class="lic-line">Licensed Mobile Home Broker #BH/1155083/1</span></footer><a class="brand"><span class="lic-line">Licensed Mobile Home Broker #BH/1155083/1</span></a>';
+  const r = brokerWording(live);
+  assert.equal(r.changed, true);
+  assert.equal((r.html.match(new RegExp(LICENSE_LINE.replace(/[#/]/g, '\\$&'), 'g')) || []).length, 2);
+  assert.doesNotMatch(r.html, /Licensed Mobile Home Broker/);
+});

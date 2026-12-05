@@ -40,7 +40,7 @@ const BROKER_OLD = [
   "SingleWideShane provides flat-fee consulting services to homeowners who choose to sell their own manufactured homes. SingleWideShane does not buy or sell manufactured homes, take ownership or title to homes, or act as a real estate broker, real estate agent, or manufactured home dealer. The homeowner remains the seller of record, makes all sale decisions, and signs all transaction documents. Fees paid to SingleWideShane are for consulting services only and are not commissions or percentages of the sale price.",
 ];
 export const BROKER_NEW = [
-  "Licensed Mobile Home Broker #BH/1155083/1",
+  "Lic. #BH/1155083/1",
   "Now, as a licensed mobile home broker, I can handle the whole sale for you.",
   "Continued making adjustments and keeping the process moving toward an accepted offer.",
   "My approach didn’t just match the market. It beat it by",
@@ -113,5 +113,5 @@ test('broker wording is in, consultant wording is out', () => {
   const text = words(body(home)).join(' ');
   for (const t of BROKER_NEW) assert.ok(text.includes(t), t);
   assert.doesNotMatch(body(home).replace(/<script[\s\S]*?<\/script>/g, ''), /consult/i);
-  assert.equal((home.match(/Licensed Mobile Home Broker #BH\/1155083\/1/g) || []).length, 5); // header, case study, price card, contact, footer
+  assert.equal((home.match(/Lic\. #BH\/1155083\/1/g) || []).length, 5); // header, case study, price card, contact, footer
 });

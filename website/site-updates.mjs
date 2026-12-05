@@ -192,10 +192,15 @@ html body .gx-stats .gd-tr, html body .gx-stats img, html body .gx-stats svg, ht
 //    "Presentation and prep guidance. Not Florida brokerage representation." and the consulting
 //    disclosure (the not-affiliated-with-Sun paragraph stays), and the license line goes under the
 //    header logo and the footer logo. The homepage has these in website/new-home. Safe to re-run.
-export const LICENSE_LINE = 'Licensed Mobile Home Broker #BH/1155083/1';
+export const LICENSE_LINE = 'Lic. #BH/1155083/1';
 const LIC = `<span class="lic-line">${LICENSE_LINE}</span>`;
 export function brokerWording(html) {
-  if (!html.includes('<footer') || html.includes('class="lic-line"')) return { html, changed: false };
+  if (!html.includes('<footer')) return { html, changed: false };
+  // Already done: just bring the license line's wording up to date (Dec 5: shortened to "License #...").
+  if (html.includes('class="lic-line"')) {
+    const out = html.replace(/<span class="lic-line">[^<]*<\/span>/g, LIC);
+    return { html: out, changed: out !== html };
+  }
   let out = html
     .replace(/\n?[ \t]*<span>Presentation and prep guidance\. Not Florida brokerage representation\.<\/span>/, '')
     .replace(/\n?[ \t]*<h2>Independent consulting disclosure<\/h2>\s*<p>SingleWideShane provides flat-fee consulting[\s\S]*?<\/p>/, '');
