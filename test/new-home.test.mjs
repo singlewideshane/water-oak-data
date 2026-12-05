@@ -40,6 +40,7 @@ const BROKER_OLD = [
   "SingleWideShane provides flat-fee consulting services to homeowners who choose to sell their own manufactured homes. SingleWideShane does not buy or sell manufactured homes, take ownership or title to homes, or act as a real estate broker, real estate agent, or manufactured home dealer. The homeowner remains the seller of record, makes all sale decisions, and signs all transaction documents. Fees paid to SingleWideShane are for consulting services only and are not commissions or percentages of the sale price.",
 ];
 export const BROKER_NEW = [
+  "Lot rent, fees, and park rules can change. Always confirm current details with Water Oak management.", // footer line, Dec 5
   "Lic. #BH/1155083/1",
   "Now, as a licensed mobile home broker, I can handle the whole sale for you.",
   "Continued making adjustments and keeping the process moving toward an accepted offer.",

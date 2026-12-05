@@ -219,6 +219,14 @@ export function brokerWording(html) {
   return { html: out, changed: true };
 }
 
+// 10) Footer line on every other page (Dec 5, 2026), under the not-affiliated-with-Sun paragraph.
+export const PARK_NOTE = 'Lot rent, fees, and park rules can change. Always confirm current details with Water Oak management.';
+export function addParkNote(html) {
+  const at = 'Please confirm rules, fees, and lease terms directly with the community.</p>';
+  if (html.includes(PARK_NOTE) || !html.includes(at)) return { html, changed: false };
+  return { html: html.replace(at, at + `\n      <p class="park-note">${PARK_NOTE}</p>`), changed: true };
+}
+
 // 4) Emerald glass buttons on every page (stylesheet loaded last).
 export function addGlassButtons(html) {
   const V = '/glass-buttons.css?v=10';
@@ -266,7 +274,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   for (const f of htmlFiles(dir)) {
     const before = fs.readFileSync(f, 'utf8');
     if (before.includes('<meta name="sws-home"')) continue;
-    const a = useDarkHeaderLogo(before), b = addGlassButtons(a.html), c = brokerWording(b.html);
+    const a = useDarkHeaderLogo(before), b = addGlassButtons(a.html), c0 = brokerWording(b.html), c = { html: addParkNote(c0.html).html, changed: c0.changed || addParkNote(c0.html).changed };
     if (a.changed) n++;
     if (b.changed) g++;
     if (c.changed) k++;
