@@ -30,6 +30,9 @@ export const DEC6_NEW = ['I handle the pricing, marketing, buyers, and paperwork
 REMOVED.push(...DEC6_OLD);
 // Dec 6, 2026: Shane removed the "$900 flat fee · No commission" line under the hero question (price card keeps it).
 const HERO_PRICE = ['$900', 'flat fee · No commission'];
+// Dec 6, 2026: same words, split so the swoosh sits under the last line only.
+REMOVED.push('didn’t cost you thousands?');
+DEC6_NEW.push('didn’t', 'cost you thousands?');
 // Dec 5, 2026: "Why Some Listings Get Ignored" is 26 seconds long; its label said 0:45.
 const FIXED_LABELS = ['0:26', '0:50']; // 0:50 = Dec 6 replacement "Before You Pay Thousands" video (both spots)
 // Broker wording (approved Nov 25, 2026; put in Dec 5, 2026 once license BH/1155083/1 came through).
