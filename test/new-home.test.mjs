@@ -20,7 +20,7 @@ export const SECOND_THINK_BOX = ['Think of it like this.', 'You’re', 'the sell
   'I’m a licensed mobile home broker with a real estate background, and I handle the listing, marketing, and buyers for your Water Oak home.'];
 REMOVED.push(...SECOND_THINK_BOX);
 // Dec 5, 2026: "Why Some Listings Get Ignored" is 26 seconds long; its label said 0:45.
-const FIXED_LABELS = ['0:26'];
+const FIXED_LABELS = ['0:26', '0:50']; // 0:50 = Dec 6 replacement "Before You Pay Thousands" video (both spots)
 // Broker wording (approved Nov 25, 2026; put in Dec 5, 2026 once license BH/1155083/1 came through).
 const BROKER_OLD = [
   "I bring real estate experience from my years as a Texas Realtor, along with a background in construction, landscaping, and photography. I help you get your home ready and looking its best, so you can",
@@ -77,7 +77,7 @@ test('new homepage has its marker; the old one does not', () => {
 test('every word on the live homepage is still on the new one', () => {
   const have = count(words(body(home)));
   const missing = [];
-  for (const [t, n] of count(approve(words(body(live))))) if ((have.get(t) || 0) < n - (t === '0:45' ? 1 : 0)) missing.push(t); // one 0:45 label was really 0:26
+  for (const [t, n] of count(approve(words(body(live))))) if ((have.get(t) || 0) < n - (t === '0:45' ? 3 : 0)) missing.push(t); // one 0:45 label was really 0:26; two are now the 0:50 video
   assert.deepEqual(missing, []);
 });
 
