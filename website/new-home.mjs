@@ -21,6 +21,13 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   fs.copyFileSync(path.join(HERE, 'new-home', 'window-sign.jpg'), path.join(dir, 'assets', 'window-sign.jpg'));
   // Dec 5, 2026: Shane's updated "Before You Pay Thousands" video (Shorts + under the market report).
   fs.copyFileSync(path.join(HERE, 'new-home', 'selling-your-water-oak-home.mp4'), path.join(dir, 'assets', 'selling-your-water-oak-home.mp4'));
+  // Dec 6, 2026: Shane's updated "Bringing FSBO Back to Life" video (second Short), same cover picture.
+  // The file is added by the "Website - fetch FSBO video" job; until then the live copy stays.
+  const fsbo = path.join(HERE, 'new-home', 'fsbo-back-to-life.mp4');
+  if (fs.existsSync(fsbo)) {
+    fs.mkdirSync(path.join(dir, 'assets', 'videos'), { recursive: true });
+    fs.copyFileSync(fsbo, path.join(dir, 'assets', 'videos', 'fsbo-back-to-life.mp4'));
+  }
   for (const f of ['hero-porch.jpg', 'hero-porch-mobile.jpg', 'logo-wordmark.png', 'logo-wordmark-dark.png'])
     if (!fs.existsSync(path.join(dir, 'assets', f))) throw new Error(`live site is missing assets/${f}`);
   console.log('New homepage (window-sign intro) in place.');
