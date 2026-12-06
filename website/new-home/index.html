@@ -708,6 +708,8 @@ small{font-size:17px}
 .short-media:hover .play,.short-media:focus-visible .play{transform:scale(1.06)!important}
 .short-media{box-shadow:0 14px 28px -14px rgba(0,0,0,.45);outline-offset:4px}
 .short-media:hover{filter:brightness(1.05)}
+.short-video{display:block;width:100%!important;max-width:100%;height:auto!important;aspect-ratio:16/9;object-fit:contain;background:#000;border-radius:8px}
+.homes-video .short-video{margin:0}
 .contact-a-logo{width:min(320px,75%)!important}
 .footer-a-logo{width:230px!important}
 /* header over the porch photo: tinted emerald glass so logo and links stay readable */
@@ -839,7 +841,7 @@ main a.btn[href^="tel:"],.gx-ask{display:none!important}
 <p class="cs-prop">725 Sutton St. <span aria-hidden="true">|</span> Water Oak <span aria-hidden="true">|</span> <span class="cs-pending">Sold</span><span class="cs-next">Your home could be next</span><img alt="" class="sold-a-logo" height="368" src="/assets/logo-wordmark-dark.png" width="1229"/><span class="lic-line">Lic. #BH/1155083/1</span></p>
 <div class="next-step-wrap" data-step="case-study"><a class="btn btn-solid next-step next-step-gold" href="tel:+18086319258">Call or text (808) 631-9258</a></div>
 </div></section></div></section>
-  <section class="ed-intro">
+  <section class="ed-intro" id="about">
 <div class="wrap ed-intro-grid">
 <div class="ed-intro-copy">
 <p class="fx-flow"><span class="fx-lead">I live right here in Water Oak.</span> I bring real estate experience from my years as a Texas Realtor, along with a background in construction, landscaping, and photography. I get your home ready, looking its best, and marketed everywhere Water Oak buyers are looking.</p>
@@ -848,7 +850,7 @@ main a.btn[href^="tel:"],.gx-ask{display:none!important}
 </div>
 </section>
   <section class="section extras" aria-label="Realtors welcome"><div class="wrap"><div class="gx-stage" data-gx="full" id="weekly"></div><div class="homes-video">
-<button aria-label="Play: Before You Pay Thousands" class="short-media" data-video-poster="assets/videos/dont-pay-6-percent.jpg" data-video-src="assets/selling-your-water-oak-home.mp4" type="button">
+<button aria-label="Play: Before You Pay Thousands" class="short-media" data-video-poster="assets/videos/dont-pay-6-percent.jpg" data-video-src="assets/selling-your-water-oak-home.mp4?v=2026-12-05" type="button">
 <img alt="" loading="lazy" src="assets/videos/dont-pay-6-percent.jpg"/>
 <span aria-hidden="true" class="play"><svg height="22" viewbox="0 0 24 24" width="22"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg></span>
 <span class="duration">0:45</span>
@@ -909,19 +911,6 @@ main a.btn[href^="tel:"],.gx-ask{display:none!important}
 <div class="field"><label for="hw-address">Home address in Water Oak</label><input autocomplete="street-address" id="hw-address" name="address" required="" type="text"/></div>
 <button class="btn btn-solid btn-block" type="submit">Check my home value</button>
 </form>
-</div>
-</section>
-  <section aria-labelledby="roles-title" class="roles" id="about">
-<div class="wrap">
-<h2 class="roles-intro" id="roles-title">Think of it like this.</h2>
-<div class="roles-split">
-<p class="role"><span>You’re</span> the seller.</p>
-<p class="role"><span>I’m</span> your broker.</p>
-</div>
-<div class="roles-foot">
-<p>I’m a licensed mobile home broker with a real estate background, and I handle the listing, marketing, and buyers for your Water Oak home.</p>
-<p class="roles-strong">You make the decisions. You sign everything.</p>
-</div>
 </div>
 </section>
   <section aria-labelledby="pricing-title" class="section pricing gp" id="pricing">
@@ -992,7 +981,7 @@ main a.btn[href^="tel:"],.gx-ask{display:none!important}
 </div>
 <div class="shorts-grid" role="list">
 <article class="short" role="listitem">
-<button aria-label="Play: Before You Pay Thousands" class="short-media" data-video-poster="assets/videos/dont-pay-6-percent.jpg" data-video-src="assets/selling-your-water-oak-home.mp4" type="button">
+<button aria-label="Play: Before You Pay Thousands" class="short-media" data-video-poster="assets/videos/dont-pay-6-percent.jpg" data-video-src="assets/selling-your-water-oak-home.mp4?v=2026-12-05" type="button">
 <img alt="" loading="lazy" src="assets/videos/dont-pay-6-percent.jpg"/>
 <span aria-hidden="true" class="play"><svg height="22" viewbox="0 0 24 24" width="22"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg></span>
 <span class="duration">0:45</span>
@@ -1031,7 +1020,7 @@ main a.btn[href^="tel:"],.gx-ask{display:none!important}
 <button aria-label="Play: Why Some Listings Get Ignored" class="short-media" data-video-poster="assets/posters/listed-not-sold.jpg" data-video-src="assets/videos/listed-not-sold.mp4" type="button">
 <img alt="" loading="lazy" src="assets/posters/listed-not-sold.jpg"/>
 <span aria-hidden="true" class="play"><svg height="22" viewbox="0 0 24 24" width="22"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg></span>
-<span class="duration">0:45</span>
+<span class="duration">0:26</span>
 </button>
 <h3>Why Some Listings Get Ignored</h3>
 <p>Putting a home online is the easy part. Standing out from every other home for sale on the same streets takes more than a few phone photos.</p>
@@ -1326,11 +1315,11 @@ addEventListener('hashchange',route);route();
   document.querySelectorAll('.short-media').forEach(function(btn){
     btn.addEventListener('click',function(){
       var src=btn.getAttribute('data-video-src');if(!src)return;
-      document.querySelectorAll('.short video').forEach(function(v){v.pause();});
+      document.querySelectorAll('video').forEach(function(v){v.pause();});
       var v=document.createElement('video');
       v.src=src;v.controls=true;v.playsInline=true;v.setAttribute('playsinline','');
       v.poster=btn.getAttribute('data-video-poster')||'';v.className='short-video';
-      btn.replaceWith(v);var p=v.play();if(p&&p.catch)p.catch(function(){});
+      btn.replaceWith(v);v.addEventListener('play',function(){document.querySelectorAll('video').forEach(function(o){if(o!==v)o.pause();});});var p=v.play();if(p&&p.catch)p.catch(function(){});
       var vid=videoId(src);fetch('/api/video-views?id='+vid,{method:'POST'}).then(function(r){return r.json();}).then(function(d){setViews(vid,d.views);}).catch(function(){});
     });
   });

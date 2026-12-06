@@ -15,6 +15,12 @@ const body = html => html.slice(html.indexOf('<body'));
 const APPROVED = [['flat fee · No commission · You stay the seller', 'flat fee · No commission'],
   ["SingleWideShane is independent and is not affiliated with, endorsed by, or acting on behalf of Sun Communities, Water Oak Country Club Estates, or its sales office. Information on this site is general guidance only. Please confirm rules, fees, and lease terms directly with the community.", "SingleWideShane is independent and is not affiliated with, endorsed by, or acting on behalf of Sun Communities, Water Oak Country Club Estates, or its sales office. Information on this site is general guidance only."]];
 const REMOVED = ['SEE HOW WE DID IT', 'No contracts']; // No contracts: Shane removed it from the price card, Nov 29
+// Dec 5, 2026: Shane removed the second (lower) "Think of it like this" box; the first one, under his bio, stays.
+export const SECOND_THINK_BOX = ['Think of it like this.', 'You’re', 'the seller.', 'I’m', 'your broker.', 'You make the decisions. You sign everything.',
+  'I’m a licensed mobile home broker with a real estate background, and I handle the listing, marketing, and buyers for your Water Oak home.'];
+REMOVED.push(...SECOND_THINK_BOX);
+// Dec 5, 2026: "Why Some Listings Get Ignored" is 26 seconds long; its label said 0:45.
+const FIXED_LABELS = ['0:26'];
 // Broker wording (approved Nov 25, 2026; put in Dec 5, 2026 once license BH/1155083/1 came through).
 const BROKER_OLD = [
   "I bring real estate experience from my years as a Texas Realtor, along with a background in construction, landscaping, and photography. I help you get your home ready and looking its best, so you can",
@@ -71,13 +77,13 @@ test('new homepage has its marker; the old one does not', () => {
 test('every word on the live homepage is still on the new one', () => {
   const have = count(words(body(home)));
   const missing = [];
-  for (const [t, n] of count(approve(words(body(live))))) if ((have.get(t) || 0) < n) missing.push(t);
+  for (const [t, n] of count(approve(words(body(live))))) if ((have.get(t) || 0) < n - (t === '0:45' ? 1 : 0)) missing.push(t); // one 0:45 label was really 0:26
   assert.deepEqual(missing, []);
 });
 
 test('no new wording on the homepage', () => {
   const was = count(approve(words(body(live))));
-  const added = [...count(words(body(home))).keys()].filter(t => !was.has(t) && !BROKER_NEW.includes(t));
+  const added = [...count(words(body(home))).keys()].filter(t => !was.has(t) && !BROKER_NEW.includes(t) && !FIXED_LABELS.includes(t));
   assert.deepEqual(added, []);
 });
 
@@ -111,9 +117,22 @@ test('the old editorial step leaves the new homepage alone', () => {
   assert.equal(r.html, home);
 });
 
+test('only one "Think of it like this" box, and the About menu link still lands on a section', () => {
+  assert.equal((body(home).match(/Think of it like this/g) || []).length, 1);
+  assert.doesNotMatch(home, /roles-title/);
+  assert.equal((home.match(/ id="about"/g) || []).length, 1);
+  assert.match(home, /<section class="ed-intro" id="about">/);
+});
+
+test('videos stay in their box and only one plays at a time', () => {
+  assert.match(home, /\.short-video\{display:block;width:100%!important/);
+  assert.match(home, /document\.querySelectorAll\('video'\)\.forEach\(function\(v\)\{v\.pause\(\);\}\)/);
+  assert.match(home, /listed-not-sold\.mp4"[\s\S]{0,500}?<span class="duration">0:26<\/span>/);
+});
+
 test('broker wording is in, consultant wording is out', () => {
   const text = words(body(home)).join(' ');
-  for (const t of BROKER_NEW) assert.ok(text.includes(t), t);
+  for (const t of BROKER_NEW.filter(t => !SECOND_THINK_BOX.includes(t))) assert.ok(text.includes(t), t);
   assert.doesNotMatch(body(home).replace(/<script[\s\S]*?<\/script>/g, ''), /consult/i);
   assert.equal((home.match(/Lic\. #BH\/1155083\/1/g) || []).length, 5); // header, case study, price card, contact, footer
 });

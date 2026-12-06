@@ -19,6 +19,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   fs.writeFileSync(path.join(dir, 'index.html'), html);
   fs.mkdirSync(path.join(dir, 'assets'), { recursive: true });
   fs.copyFileSync(path.join(HERE, 'new-home', 'window-sign.jpg'), path.join(dir, 'assets', 'window-sign.jpg'));
+  // Dec 5, 2026: Shane's updated "Before You Pay Thousands" video (Shorts + under the market report).
+  fs.copyFileSync(path.join(HERE, 'new-home', 'selling-your-water-oak-home.mp4'), path.join(dir, 'assets', 'selling-your-water-oak-home.mp4'));
   for (const f of ['hero-porch.jpg', 'hero-porch-mobile.jpg', 'logo-wordmark.png', 'logo-wordmark-dark.png'])
     if (!fs.existsSync(path.join(dir, 'assets', f))) throw new Error(`live site is missing assets/${f}`);
   console.log('New homepage (window-sign intro) in place.');
