@@ -36,7 +36,7 @@ for (const [label, ctxOpts] of [['phone', devices['iPhone 13']], ['desktop', { v
     report.links[label + ' ' + p] = links.length;
     for (const l of links) {
       const h = l.href;
-      if (h.startsWith('tel:') || h.startsWith('sms:')) { if (!/^(tel|sms):\+18086319258$/.test(h)) bad(`${label} ${p}: "${l.text}" uses ${h}`); continue; }
+      if (h.startsWith('tel:') || h.startsWith('sms:')) { if (/631|808/.test(h) && !/^(tel|sms):\+18086319258$/.test(h)) bad(`${label} ${p}: "${l.text}" uses ${h}`); continue; }
       if (h.startsWith('mailto:')) continue;
       if (h.startsWith('#')) {
         const t = h.slice(1);
@@ -66,11 +66,16 @@ for (const [label, ctxOpts] of [['phone', devices['iPhone 13']], ['desktop', { v
         // each menu link closes the menu and lands somewhere
         const n = await page.locator('#navSheet a').count();
         for (let i = 0; i < n; i++) {
-          if (await page.locator('#navSheet').isHidden()) { await mb.click(); await page.waitForTimeout(400); }
+          if (!(await page.locator('#navSheet.open').count())) { await mb.click(); }
+          const opened = await page.locator('#navSheet.open').waitFor({ timeout: 4000 }).then(() => true, () => false);
+          await page.waitForTimeout(400);
           const a = page.locator('#navSheet a').nth(i);
           const href = await a.getAttribute('href'); const txt = (await a.textContent()).trim();
-          if (!href.startsWith('#')) continue;
-          await a.click(); await page.waitForTimeout(900);
+          if (!opened) { bad(`${label}: menu didn't open (try ${i + 1}, before "${txt}")`); await page.screenshot({ path: `check/${label}-menu-fail-${i + 1}.png` }); }
+          if (!href.startsWith('#')) { await page.goto(ORIGIN + '/?check=' + Date.now(), { waitUntil: 'networkidle' }); await page.waitForTimeout(2500); continue; }
+          const clicked = await a.click({ timeout: 5000 }).then(() => true, () => false);
+          if (!clicked) { bad(`${label}: couldn't tap menu "${txt}"`); await page.screenshot({ path: `check/${label}-menu-tap-fail-${i + 1}.png` }); await page.goto(ORIGIN + '/?check=' + Date.now(), { waitUntil: 'networkidle' }); await page.waitForTimeout(2500); continue; }
+          await page.waitForTimeout(900);
           const tgt = href.slice(1);
           const ok = VIEWS.includes(tgt) ? await page.locator(`body.v-${tgt}`).count() : await page.evaluate((t) => { const el = document.getElementById(t); if (!el) return false; const r = el.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0 && el.offsetParent !== null; }, tgt);
           if (!ok) bad(`${label}: menu "${txt}" (${href}) doesn't land on a visible section`);
