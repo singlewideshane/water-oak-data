@@ -19,6 +19,15 @@ const REMOVED = ['SEE HOW WE DID IT', 'No contracts', 'Thinking about selling yo
 export const SECOND_THINK_BOX = ['Think of it like this.', 'You’re', 'the seller.', 'I’m', 'your broker.', 'You make the decisions. You sign everything.',
   'I’m a licensed mobile home broker with a real estate background, and I handle the listing, marketing, and buyers for your Water Oak home.'];
 REMOVED.push(...SECOND_THINK_BOX);
+// Dec 6, 2026: Shane's broker rewording of "Why I built this" and the Think box (no "now"/"then" framing).
+export const DEC6_OLD = ['I help with the strategy, coordination, and details from start to finish.',
+  'With my background in real estate, construction, landscaping, and photography, I started realizing I could help homeowners get their home ready to sell and feel more prepared throughout the process.',
+  'Every home teaches me something new, and I pass it on to the next Water Oak homeowner selling their own home.',
+  'Now, as a licensed mobile home broker, I can handle the whole sale for you.'];
+export const DEC6_NEW = ['I handle the pricing, marketing, buyers, and paperwork from start to finish.',
+  'With my background in real estate, construction, landscaping, and photography, I started realizing I could help my neighbors sell their homes the right way.',
+  'Every home teaches me something new, and I bring it to the next Water Oak home I sell.'];
+REMOVED.push(...DEC6_OLD);
 // Dec 5, 2026: "Why Some Listings Get Ignored" is 26 seconds long; its label said 0:45.
 const FIXED_LABELS = ['0:26', '0:50']; // 0:50 = Dec 6 replacement "Before You Pay Thousands" video (both spots)
 // Broker wording (approved Nov 25, 2026; put in Dec 5, 2026 once license BH/1155083/1 came through).
@@ -49,7 +58,6 @@ const BROKER_OLD = [
 export const BROKER_NEW = [
   "Lot rent, fees, and park rules can change. Please confirm rules, fees, and lease terms directly with the Water Oak management office.", // footer line, Dec 5
   "Lic. #BH/1155083/1",
-  "Now, as a licensed mobile home broker, I can handle the whole sale for you.",
   "Continued making adjustments and keeping the process moving toward an accepted offer.",
   "My approach didn’t just match the market. It beat it by",
   "I bring real estate experience from my years as a Texas Realtor, along with a background in construction, landscaping, and photography. I get your home ready, looking its best, and marketed everywhere Water Oak buyers are looking.",
@@ -83,7 +91,7 @@ test('every word on the live homepage is still on the new one', () => {
 
 test('no new wording on the homepage', () => {
   const was = count(approve(words(body(live))));
-  const added = [...count(words(body(home))).keys()].filter(t => !was.has(t) && !BROKER_NEW.includes(t) && !FIXED_LABELS.includes(t));
+  const added = [...count(words(body(home))).keys()].filter(t => !was.has(t) && !BROKER_NEW.includes(t) && !DEC6_NEW.includes(t) && !FIXED_LABELS.includes(t));
   assert.deepEqual(added, []);
 });
 
@@ -132,7 +140,7 @@ test('videos stay in their box and only one plays at a time', () => {
 
 test('broker wording is in, consultant wording is out', () => {
   const text = words(body(home)).join(' ');
-  for (const t of BROKER_NEW.filter(t => !SECOND_THINK_BOX.includes(t))) assert.ok(text.includes(t), t);
+  for (const t of [...BROKER_NEW.filter(t => !SECOND_THINK_BOX.includes(t)), ...DEC6_NEW]) assert.ok(text.includes(t), t);
   assert.doesNotMatch(body(home).replace(/<script[\s\S]*?<\/script>/g, ''), /consult/i);
   assert.equal((home.match(/Lic\. #BH\/1155083\/1/g) || []).length, 5); // header, case study, price card, contact, footer
 });
