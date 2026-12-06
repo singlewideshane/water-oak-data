@@ -16,7 +16,7 @@ const APPROVED = [['flat fee · No commission · You stay the seller', 'flat fee
   ['Bringing FSBO Back to Life', 'A New Way to Sell in Water Oak'], // Shane picked the new video title, Dec 6
   ['Always testing better data and better ways to get Water Oak for-sale-by-owner homes seen and sold.', 'Always testing better data and better ways to get Water Oak homes seen and sold.'], // and its line, Dec 6
   ["SingleWideShane is independent and is not affiliated with, endorsed by, or acting on behalf of Sun Communities, Water Oak Country Club Estates, or its sales office. Information on this site is general guidance only. Please confirm rules, fees, and lease terms directly with the community.", "SingleWideShane is independent and is not affiliated with, endorsed by, or acting on behalf of Sun Communities, Water Oak Country Club Estates, or its sales office. Information on this site is general guidance only."]];
-const REMOVED = ['SEE HOW WE DID IT', 'No contracts', 'Thinking about selling your home in Water Oak?']; // No contracts: Shane removed it from the price card, Nov 29. Thinking about...: Shane cut it so the hero says Water Oak once, Nov 29 (published Dec 6)
+const REMOVED = ['SEE HOW WE DID IT', 'No contracts', 'Thinking about selling your home in Water Oak?', 'You Inherited It. Now What?', '1:15', 'Why Some Listings Get Ignored', '0:26', 'Putting a home online is the easy part. Standing out from every other home for sale on the same streets takes more than a few phone photos.', 'You’re not moving in. You can’t carry two sets of bills. The home needs to sell, and I can help you get it done.']; // Dec 6: Shane removed the inherited video // No contracts: Shane removed it from the price card, Nov 29. Thinking about...: Shane cut it so the hero says Water Oak once, Nov 29 (published Dec 6)
 // Dec 5, 2026: Shane removed the second (lower) "Think of it like this" box; the first one, under his bio, stays.
 export const SECOND_THINK_BOX = ['Think of it like this.', 'You’re', 'the seller.', 'I’m', 'your broker.', 'You make the decisions. You sign everything.',
   'I’m a licensed mobile home broker with a real estate background, and I handle the listing, marketing, and buyers for your Water Oak home.'];
@@ -142,7 +142,7 @@ test('only one "Think of it like this" box, and the About menu link still lands 
 test('videos stay in their box and only one plays at a time', () => {
   assert.match(home, /\.short-video\{display:block;width:100%!important/);
   assert.match(home, /document\.querySelectorAll\('video'\)\.forEach\(function\(v\)\{v\.pause\(\);\}\)/);
-  assert.match(home, /listed-not-sold\.mp4"[\s\S]{0,500}?<span class="duration">0:26<\/span>/);
+  assert.match(home, /hawaii-to-water-oak\.mp4\?v=2026-12-06"[\s\S]{0,500}?<span class="duration">0:35<\/span>/);
 });
 
 test('broker wording is in, consultant wording is out', () => {
@@ -162,4 +162,10 @@ test('second Short: new video file and title, same cover and length', () => {
 test('From Hawaii to Water Oak: new file with the logo, same cover, title and length', () => {
   assert.ok(home.includes('data-video-poster="assets/videos/hawaii-to-water-oak.jpg" data-video-src="assets/videos/hawaii-to-water-oak.mp4?v=2026-12-06"'));
   assert.ok(home.includes('<h3>From Hawaii to Water Oak</h3>'));
+});
+
+test('videos 4 and 5 (Inherited, Listings Ignored) are gone', () => {
+  assert.ok(!home.includes('listed-not-sold'));
+  assert.ok(!home.includes('inherited-now-what'));
+  assert.ok(!home.includes('You Inherited It'));
 });
