@@ -154,3 +154,17 @@ html body #main .gx-stage .gd-chart .gd-split em{
 html body #main .gx-stage .gd-chart .gd-split{border-radius:999px!important;overflow:hidden!important;gap:3px!important}
 html body #main .gx-stage .gd-chart .gd-split i,
 html body #main .gx-stage .gd-chart .gd-split em{border-radius:0!important}
+
+/* ---------- Dec 6: weekly market card in soft sage instead of gold (Shane picked option C) ---------- */
+html body #main .gx-stage.gx-stage.gx-stage .gd-chart .gd-bar i,
+html body #main .gx-stage.gx-stage.gx-stage .gd-chart .gd-split i{
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.18) 42%,rgba(255,255,255,.04) 50%,rgba(0,0,0,0) 72%,rgba(20,50,35,.28) 100%),
+    linear-gradient(90deg,#8FB29C 0%,#A9C9B4 50%,#CFE3D5 100%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 3px rgba(20,50,35,.3),0 2px 6px rgba(0,0,0,.3)!important;
+}
+html body #main .gx-stage.gx-stage.gx-stage .gd-chart .gd-rng{background:rgba(255,255,255,.16)!important;box-shadow:inset 0 1px 2px rgba(0,0,0,.35)!important}
+html body #main .gx-stage.gx-stage.gx-stage .gd-dot{background:radial-gradient(circle at 35% 30%,#F2F8F4,#A9C9B4 50%,#6E957D)!important;box-shadow:0 0 0 5px rgba(169,201,180,.25),0 0 16px rgba(169,201,180,.45)!important}
+html body #main .gx-stage.gx-stage.gx-stage .gd-leg i{background:#A9C9B4!important}
+html body #main .gx-stage.gx-stage.gx-stage :is(.gx-date,.gx-sec,.gd-ct){color:#CFE3D5!important}
+html body #main .gx-stage.gx-stage.gx-stage .gx-stats>div{border-color:rgba(255,255,255,.25)!important}
