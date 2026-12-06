@@ -28,6 +28,13 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     fs.mkdirSync(path.join(dir, 'assets', 'videos'), { recursive: true });
     fs.copyFileSync(fsbo, path.join(dir, 'assets', 'videos', 'fsbo-back-to-life.mp4'));
   }
+  // Dec 6, 2026: "From Hawaii to Water Oak" with Shane's logo added above the web address on the end card.
+  // Made by the "Website - add logo to Hawaii video" job; until then the live copy stays.
+  const hawaii = path.join(HERE, 'new-home', 'hawaii-to-water-oak.mp4');
+  if (fs.existsSync(hawaii)) {
+    fs.mkdirSync(path.join(dir, 'assets', 'videos'), { recursive: true });
+    fs.copyFileSync(hawaii, path.join(dir, 'assets', 'videos', 'hawaii-to-water-oak.mp4'));
+  }
   for (const f of ['hero-porch.jpg', 'hero-porch-mobile.jpg', 'logo-wordmark.png', 'logo-wordmark-dark.png'])
     if (!fs.existsSync(path.join(dir, 'assets', f))) throw new Error(`live site is missing assets/${f}`);
   console.log('New homepage (window-sign intro) in place.');
