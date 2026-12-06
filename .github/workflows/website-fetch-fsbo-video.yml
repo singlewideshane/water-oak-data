@@ -1,0 +1,45 @@
+name: Website - fetch FSBO video
+# Dec 6, 2026: puts Shane's new "Bringing FSBO Back to Life" video (made in HeyGen) into
+# website/new-home/fsbo-back-to-life.mp4, then runs the editorial job so it goes live.
+# Runs by hand with the HeyGen download link (the link is not stored in this public repo).
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: HeyGen 1080p download link
+        required: true
+      bytes:
+        description: Expected file size in bytes
+        required: true
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: fsbo-video
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the video
+        env:
+          URL: ${{ inputs.url }}
+          BYTES: ${{ inputs.bytes }}
+        run: |
+          curl -fsSL -o website/new-home/fsbo-back-to-life.mp4 "$URL"
+          size=$(stat -c %s website/new-home/fsbo-back-to-life.mp4)
+          echo "Downloaded $size bytes"
+          test "$size" = "$BYTES"
+          head -c 12 website/new-home/fsbo-back-to-life.mp4 | grep -q ftyp
+      - name: Commit it
+        run: |
+          git config user.name "water-oak-data robot"
+          git config user.email "singlewideshane@gmail.com"
+          git add website/new-home/fsbo-back-to-life.mp4
+          git commit -m "New Bringing FSBO Back to Life video (Dec 6, 2026)"
+          git push
+      - name: Take it live
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run website-editorial.yml --ref main

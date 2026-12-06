@@ -149,3 +149,9 @@ test('broker wording is in, consultant wording is out', () => {
   assert.doesNotMatch(body(home).replace(/<script[\s\S]*?<\/script>/g, ''), /consult/i);
   assert.equal((home.match(/Lic\. #BH\/1155083\/1/g) || []).length, 5); // header, case study, price card, contact, footer
 });
+
+test('Bringing FSBO Back to Life: new video file, same cover, title and length', () => {
+  assert.ok(home.includes('data-video-poster="assets/videos/fsbo-back-to-life.jpg" data-video-src="assets/videos/fsbo-back-to-life.mp4?v=2026-12-06"'));
+  assert.ok(home.includes('<h3>Bringing FSBO Back to Life</h3>'));
+  assert.ok(home.includes('<span class="duration">0:29</span>'));
+});
