@@ -14,6 +14,7 @@ const body = html => html.slice(html.indexOf('<body'));
 // Wording Shane asked to change after the snapshot was taken.
 const APPROVED = [['flat fee · No commission · You stay the seller', 'flat fee · No commission'],
   ['Bringing FSBO Back to Life', 'A New Way to Sell in Water Oak'], // Shane picked the new video title, Dec 6
+  ['Always testing better data and better ways to get Water Oak for-sale-by-owner homes seen and sold.', 'Always testing better data and better ways to get Water Oak homes seen and sold.'], // and its line, Dec 6
   ["SingleWideShane is independent and is not affiliated with, endorsed by, or acting on behalf of Sun Communities, Water Oak Country Club Estates, or its sales office. Information on this site is general guidance only. Please confirm rules, fees, and lease terms directly with the community.", "SingleWideShane is independent and is not affiliated with, endorsed by, or acting on behalf of Sun Communities, Water Oak Country Club Estates, or its sales office. Information on this site is general guidance only."]];
 const REMOVED = ['SEE HOW WE DID IT', 'No contracts', 'Thinking about selling your home in Water Oak?']; // No contracts: Shane removed it from the price card, Nov 29. Thinking about...: Shane cut it so the hero says Water Oak once, Nov 29 (published Dec 6)
 // Dec 5, 2026: Shane removed the second (lower) "Think of it like this" box; the first one, under his bio, stays.
