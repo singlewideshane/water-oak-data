@@ -14,7 +14,7 @@ const body = html => html.slice(html.indexOf('<body'));
 // Wording Shane asked to change after the snapshot was taken.
 const APPROVED = [['flat fee · No commission · You stay the seller', 'flat fee · No commission'],
   ["SingleWideShane is independent and is not affiliated with, endorsed by, or acting on behalf of Sun Communities, Water Oak Country Club Estates, or its sales office. Information on this site is general guidance only. Please confirm rules, fees, and lease terms directly with the community.", "SingleWideShane is independent and is not affiliated with, endorsed by, or acting on behalf of Sun Communities, Water Oak Country Club Estates, or its sales office. Information on this site is general guidance only."]];
-const REMOVED = ['SEE HOW WE DID IT', 'No contracts']; // No contracts: Shane removed it from the price card, Nov 29
+const REMOVED = ['SEE HOW WE DID IT', 'No contracts', 'Thinking about selling your home in Water Oak?']; // No contracts: Shane removed it from the price card, Nov 29. Thinking about...: Shane cut it so the hero says Water Oak once, Nov 29 (published Dec 6)
 // Dec 5, 2026: Shane removed the second (lower) "Think of it like this" box; the first one, under his bio, stays.
 export const SECOND_THINK_BOX = ['Think of it like this.', 'You’re', 'the seller.', 'I’m', 'your broker.', 'You make the decisions. You sign everything.',
   'I’m a licensed mobile home broker with a real estate background, and I handle the listing, marketing, and buyers for your Water Oak home.'];
