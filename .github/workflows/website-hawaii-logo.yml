@@ -1,0 +1,38 @@
+name: Website - add logo to Hawaii video
+# Dec 6, 2026: copies the live "From Hawaii to Water Oak" video and puts Shane's white logo
+# (the same file used in the HeyGen "Behind the Listing" ending) above SingleWideSHANE.com
+# on the end card, same size and spot as that video. Saves it to website/new-home/. No deploy here.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: hawaii-logo
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Get the live video and the logo
+        run: |
+          curl -fsSL -o in.mp4 https://singlewideshane.com/assets/videos/hawaii-to-water-oak.mp4
+          curl -fsSL -o logo.png "https://resource2.heygen.ai/image/da4225b03c0c40fcb8780b5c509d9025/639x360.png"
+          ffprobe -v error -show_entries stream=width,height,duration -of csv=p=0 in.mp4
+      - name: Add the logo to the end card (from 30.92s)
+        run: |
+          # Behind the Listing: 1920x1080, logo 640x360 centered at (890,370).
+          # This video is 1280x720, so x2/3: 427x240, top-left (380,127).
+          ffmpeg -y -v error -i in.mp4 -i logo.png -filter_complex \
+            "[1:v]scale=427:240[l];[0:v][l]overlay=380:127:enable='gte(t,30.92)'[v]" \
+            -map "[v]" -map 0:a? -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -c:a copy -movflags +faststart \
+            website/new-home/hawaii-to-water-oak.mp4
+          ffprobe -v error -show_entries format=duration -of csv=p=0 website/new-home/hawaii-to-water-oak.mp4
+      - name: Commit it
+        run: |
+          git config user.name "water-oak-data robot"
+          git config user.email "singlewideshane@gmail.com"
+          git add website/new-home/hawaii-to-water-oak.mp4
+          git commit -m "From Hawaii to Water Oak: logo on the end card (Dec 6, 2026)"
+          git push

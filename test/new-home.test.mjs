@@ -158,3 +158,8 @@ test('second Short: new video file and title, same cover and length', () => {
   assert.ok(!home.includes('Bringing FSBO Back to Life'));
   assert.ok(home.includes('<span class="duration">0:29</span>'));
 });
+
+test('From Hawaii to Water Oak: new file with the logo, same cover, title and length', () => {
+  assert.ok(home.includes('data-video-poster="assets/videos/hawaii-to-water-oak.jpg" data-video-src="assets/videos/hawaii-to-water-oak.mp4?v=2026-12-06"'));
+  assert.ok(home.includes('<h3>From Hawaii to Water Oak</h3>'));
+});
