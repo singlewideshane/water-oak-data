@@ -99,7 +99,11 @@ for (const [label, ctxOpts] of [['phone', devices['iPhone 13']], ['desktop', { v
         const dur = await btn.locator('.duration').textContent().catch(() => '');
         await btn.scrollIntoViewIfNeeded();
         const before = await btn.boundingBox();
-        await btn.click();
+        await page.waitForTimeout(800);
+        const cover = await btn.evaluate((b) => { const r = b.getBoundingClientRect(); const e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return e && !b.contains(e) ? (e.tagName + '.' + e.className + ' "' + (e.textContent || '').trim().slice(0, 40) + '" in #' + (e.closest('section') || {}).id) : null; });
+        if (cover) { bad(`${label}: video "${name}" is covered by ${cover}, so a tap doesn't reach it`); await page.screenshot({ path: `check/${label}-covered-${i + 1}.png` }); }
+        const ok = await btn.click({ timeout: 5000 }).then(() => true, () => false);
+        if (!ok) await btn.click({ force: true });
         await page.waitForTimeout(3500);
         const info = await page.evaluate((s) => {
           const all = [...document.querySelectorAll('video')];
