@@ -13,6 +13,7 @@ const count = arr => arr.reduce((m, t) => m.set(t, (m.get(t) || 0) + 1), new Map
 const body = html => html.slice(html.indexOf('<body'));
 // Wording Shane asked to change after the snapshot was taken.
 const APPROVED = [['flat fee · No commission · You stay the seller', 'flat fee · No commission'],
+  ['Bringing FSBO Back to Life', 'A New Way to Sell in Water Oak'], // Shane picked the new video title, Dec 6
   ["SingleWideShane is independent and is not affiliated with, endorsed by, or acting on behalf of Sun Communities, Water Oak Country Club Estates, or its sales office. Information on this site is general guidance only. Please confirm rules, fees, and lease terms directly with the community.", "SingleWideShane is independent and is not affiliated with, endorsed by, or acting on behalf of Sun Communities, Water Oak Country Club Estates, or its sales office. Information on this site is general guidance only."]];
 const REMOVED = ['SEE HOW WE DID IT', 'No contracts', 'Thinking about selling your home in Water Oak?']; // No contracts: Shane removed it from the price card, Nov 29. Thinking about...: Shane cut it so the hero says Water Oak once, Nov 29 (published Dec 6)
 // Dec 5, 2026: Shane removed the second (lower) "Think of it like this" box; the first one, under his bio, stays.
@@ -150,8 +151,9 @@ test('broker wording is in, consultant wording is out', () => {
   assert.equal((home.match(/Lic\. #BH\/1155083\/1/g) || []).length, 5); // header, case study, price card, contact, footer
 });
 
-test('Bringing FSBO Back to Life: new video file, same cover, title and length', () => {
+test('second Short: new video file and title, same cover and length', () => {
   assert.ok(home.includes('data-video-poster="assets/videos/fsbo-back-to-life.jpg" data-video-src="assets/videos/fsbo-back-to-life.mp4?v=2026-12-06"'));
-  assert.ok(home.includes('<h3>Bringing FSBO Back to Life</h3>'));
+  assert.ok(home.includes('<h3>A New Way to Sell in Water Oak</h3>'));
+  assert.ok(!home.includes('Bringing FSBO Back to Life'));
   assert.ok(home.includes('<span class="duration">0:29</span>'));
 });
