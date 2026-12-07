@@ -249,12 +249,12 @@ def page6(c):
              ('GET REALISTIC ON PRICE.', "Use the 3 Prices on page 2. Look at homes in your park that actually SOLD recently — not what's listed."),
              ('TAKE PROFESSIONAL PHOTOS.', "I'll shoot your home at its best, bright and clutter-free."),
              ('LET ME HANDLE THE SALE.', "I'll photograph it, list it on the MLS, and see it through to closing."),
-             ('CALL ME IF YOU GET STUCK.', "No pressure, no pitch. I help Florida manufactured-home sellers think through the next step. That's it.")]
+             ('CALL ME WHEN YOU\'RE READY.', '')]  # Dec 7: Shane's wording, heading only
     for i, (h, t) in enumerate(steps, 1):
         c.setFillColor(CARD); c.roundRect(M, y - 34, 40, 40, 5, 0, 1)
         c.setFont('Helvetica-Bold', 20); c.setFillColor(HexColor('#D9B77A')); c.drawCentredString(M + 20, y - 21, f'{i:02d}')
         c.setFont('Helvetica-Bold', 15); c.setFillColor(INK); c.drawString(M + 56, y - 4, h)
-        yy = para(c, M + 56, y - 24, t, size=13.5, width=W - 2 * M - 56, lead=17.5)
+        yy = para(c, M + 56, y - 24, t, size=13.5, width=W - 2 * M - 56, lead=17.5) if t else y - 24
         y = min(yy, y - 34) - 6
         c.setStrokeColor(HexColor('#E0D5BE')); c.setLineWidth(.7); c.line(M, y + 2, W - M, y + 2); y -= 14
     bh = 124
