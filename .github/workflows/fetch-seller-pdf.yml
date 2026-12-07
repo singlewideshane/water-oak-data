@@ -1,0 +1,19 @@
+name: Fetch seller checklist PDF (one-off)
+on:
+  push:
+    branches: [pdf-fetch-dec7]
+    paths: [.github/workflows/fetch-seller-pdf.yml]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p website/seller-pdf
+          curl -fsSL -o website/seller-pdf/original.pdf https://singlewideshane.com/assets/singlewideshane-seller-checklist.pdf
+          curl -fsSL -o website/seller-pdf/logo-wordmark.png https://singlewideshane.com/assets/logo-wordmark.png
+          curl -fsSL -o website/seller-pdf/logo-wordmark-dark.png https://singlewideshane.com/assets/logo-wordmark-dark.png
+          git config user.name "water-oak-data robot"; git config user.email "singlewideshane@gmail.com"
+          git add website/seller-pdf && git commit -m "Copy of live seller checklist PDF and logos" && git push
