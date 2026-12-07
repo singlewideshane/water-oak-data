@@ -691,6 +691,26 @@ main a.btn[href^="tel:"],.gx-ask{display:none!important}
   *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
   .line{opacity:1;transform:none}
 }
+/* Dec 7, 2026: Water Oak Weekly without the diagonal glare, crisp text, soft sage instead of gold */
+#weekly{scroll-margin-top:110px}
+.gx-card{background:radial-gradient(80% 60% at 100% 100%,rgba(169,201,180,.12),rgba(0,0,0,0) 60%),linear-gradient(160deg,#245c4a 0%,#174233 48%,#0b261d 100%)!important;color:#f3efe6!important}
+.gx-card::before{display:none!important}
+.gx-card h3{color:#fff!important;opacity:1!important;text-shadow:none!important}
+.gx-card .gx-sub,.gx-card p,.gx-card .gd-row,.gx-card .gd-rl,.gx-card .gd-leg{color:#f3efe6;opacity:1}
+.gx-card .gd-bar i,.gx-card .gd-split i{background:linear-gradient(180deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.18) 42%,rgba(255,255,255,.04) 50%,rgba(0,0,0,0) 72%,rgba(20,50,35,.28) 100%),linear-gradient(90deg,#8FB29C 0%,#A9C9B4 50%,#CFE3D5 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 3px rgba(20,50,35,.3),0 2px 6px rgba(0,0,0,.3)!important}
+.gx-card .gd-dot{background:radial-gradient(circle at 35% 30%,#F2F8F4,#A9C9B4 50%,#6E957D)!important;box-shadow:0 0 0 5px rgba(169,201,180,.25),0 0 16px rgba(169,201,180,.45)!important}
+.gx-card .gd-leg i{background:#A9C9B4!important}
+.gx-card :is(.gx-date,.gx-sec,.gd-ct){color:#CFE3D5!important}
+.gx-card .gx-stats>div{border-color:rgba(255,255,255,.25)!important}
+/* Dec 7, 2026: bigger, easier-to-spot play button, still in the corner so the picture stays clear */
+.short-media .play{height:62px!important;padding:0 24px 0 18px!important;gap:10px;border:2px solid rgba(255,255,255,.85)!important}
+.short-media .duration{height:62px!important;font:600 18px/62px var(--sans)!important;padding:0 24px 0 60px!important}
+.short-media .play svg{width:30px!important;height:30px!important}
+/* Dec 7, 2026: icons keep their own space and never sit behind the text */
+.pz-col,.ik-steps li,.service-list>div{gap:18px!important;align-items:flex-start}
+.pz-icon,.ik-icon,.gl{flex:0 0 auto!important;width:48px;height:48px;display:grid!important;place-items:center;position:relative;z-index:0}
+.pz-icon svg,.ik-icon svg,.gl svg{width:28px!important;height:28px!important}
+.pz-col>div,.svc-text{min-width:0;flex:1}
 /* Broker license line under the logo (Dec 5, 2026) */
 .lic-line{display:block;margin:6px auto 0;font-family:"Lexend","Helvetica Neue",Arial,sans-serif;font-size:13px;font-weight:500;letter-spacing:.08em;line-height:1.3;text-align:center;color:inherit;opacity:.7;text-shadow:none;white-space:normal}
 .brand{display:inline-flex;flex-direction:column;align-items:center}
@@ -745,7 +765,7 @@ main a.btn[href^="tel:"],.gx-ask{display:none!important}
 <div class="story-copy">
 <h2 class="line" id="story-title">Why I <em class="why-accent">built</em> this</h2>
 <p class="line">This actually started from a conversation with a neighbor. He mentioned he might try selling his manufactured home on his own, and it got me thinking.</p>
-<p class="line">With my background in real estate, construction, landscaping, and photography, I started realizing I could help my neighbors sell their homes the right way.</p>
+<p class="line">With my background in real estate, construction, landscaping, and photography, I started realizing I could help my neighbors sell their homes.</p>
 <p class="line">What I realized was that a lot of homeowners simply needed some help getting started. That idea turned into SingleWideShane.</p>
 <p class="line">Every home teaches me something new, and I bring it to the next Water Oak home I sell.</p>
 </div>
@@ -810,13 +830,13 @@ main a.btn[href^="tel:"],.gx-ask{display:none!important}
 </aside>
 <div class="services">
 <h2 id="pricing-title">What I do</h2>
-<p class="lead services-lead">I handle the research, marketing, and paperwork that keep your sale moving.</p>
+<p class="lead services-lead">I don’t sell homes everywhere. I only sell them here.</p>
 <dl class="service-list">
-<div><span aria-hidden="true" class="gl"><svg viewbox="0 0 24 24"><path d="M6 20v-5"></path><path d="M12 20V9"></path><path d="M18 20V4"></path><path d="M3 20h18"></path></svg></span><div class="svc-text"><dt>Develop a pricing strategy for your Water Oak home.</dt><dd>I continuously study competing homes, active inventory, price changes, and market activity so you have current information when choosing your price.</dd></div></div>
-<div><span aria-hidden="true" class="gl"><svg viewbox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"></path><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path></svg></span><div class="svc-text"><dt>Develop a marketing strategy for your home.</dt><dd>We work together to create a plan that identifies the best online and local platforms to reach potential buyers and give your home maximum exposure.</dd></div></div>
+<div><span aria-hidden="true" class="gl"><svg viewbox="0 0 24 24"><path d="M6 20v-5"></path><path d="M12 20V9"></path><path d="M18 20V4"></path><path d="M3 20h18"></path></svg></span><div class="svc-text"><dt>Develop a strategic price for your home.</dt><dd>I continuously study competing homes, active inventory, price changes, and market activity so you have current information when choosing your price.</dd></div></div>
+<div><span aria-hidden="true" class="gl"><svg viewbox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"></path><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path></svg></span><div class="svc-text"><dt>Build a creative marketing plan for your home.</dt><dd>We work together to create a plan that identifies the best online and local platforms to reach potential buyers and give your home maximum exposure.</dd></div></div>
 <div><span aria-hidden="true" class="gl"><svg viewbox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></svg></span><div class="svc-text"><dt>Make your home stand out.</dt><dd>Professional-quality photography, strong listing copy, accurate property details, and presentation designed to compete for attention.</dd></div></div>
-<div><span aria-hidden="true" class="gl"><svg viewbox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="m7 15 4-4 3 3 6-6"></path><path d="M15 8h5v5"></path></svg></span><div class="svc-text"><dt>Track what buyers are actually doing.</dt><dd>I monitor views, saves, inquiries, and market changes to see how your home is performing.</dd></div></div>
-<div><span aria-hidden="true" class="gl"><svg viewbox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg></span><div class="svc-text"><dt>Keep evaluating after your listing goes live.</dt><dd>I regularly review the numbers, buyer response, and competition to identify what’s working and what may need to change.</dd></div></div>
+<div><span aria-hidden="true" class="gl"><svg viewbox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="m7 15 4-4 3 3 6-6"></path><path d="M15 8h5v5"></path></svg></span><div class="svc-text"><dt>Track what buyers are actually doing.</dt><dd>I built my own tools to track how buyers respond to your home, in real time.</dd></div></div>
+<div><span aria-hidden="true" class="gl"><svg viewbox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg></span><div class="svc-text"><dt>Keep evaluating after your listing goes live.</dt><dd>A listing isn’t set and forget. I keep fine-tuning it until it sells.</dd></div></div>
 <div><span aria-hidden="true" class="gl"><svg viewbox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path><path d="M8 12h.01"></path><path d="M12 12h.01"></path><path d="M16 12h.01"></path></svg></span><div class="svc-text"><dt>Stay informed from start to sold.</dt><dd>I keep you updated on your home’s activity, buyer response, competing homes, price changes, and what I’m seeing across Water Oak.</dd></div></div>
 </dl>
 </div>
@@ -826,8 +846,7 @@ main a.btn[href^="tel:"],.gx-ask{display:none!important}
   <section class="ed-intro" id="about">
 <div class="wrap ed-intro-grid">
 <div class="ed-intro-copy">
-<p class="fx-flow"><span class="fx-lead">I live right here in Water Oak.</span> I bring real estate experience from my years as a Texas Realtor, along with a background in construction, landscaping, and photography. I get your home ready, looking its best, and marketed everywhere Water Oak buyers are looking.</p>
-<div class="fx-think think-band"><h2>Think of it like this…</h2><div class="roles-split think-split"><p class="role"><b>You’re the seller.</b></p><p class="role">I’m your broker.</p></div><p class="think-foot"><b>You make the decisions.</b> I handle the pricing, marketing, buyers, and paperwork from start to finish.</p></div>
+<p class="fx-flow"><span class="fx-lead">I live right here in Water Oak</span>, and as a licensed Florida mobile home broker, it’s the only neighborhood I work. I bring years of real estate experience from Texas, along with a background in construction, landscaping, and photography. I see your home through a builder’s eye and a photographer’s lens, then put it in front of every buyer looking in Water Oak.</p>
 </div>
 </div>
 </section>
@@ -840,41 +859,21 @@ main a.btn[href^="tel:"],.gx-ask{display:none!important}
 </div><div class="realtors">
 <div class="realtors-copy">
 <h3>Realtors <em>welcome</em></h3>
-<p>Hey realtors, bring me your buyer. I’m a licensed mobile home broker who lives in Water Oak and knows this market. I’ll make the deal easy, and I’ll get it to the finish line with you.</p>
+<p>Hey Realtors, bring me your buyers. I’ll make the deal easy, and I’ll get it to the finish line with you.</p>
 </div>
 <figure class="realtors-quote">
 <blockquote>“This one was a totally different experience.”</blockquote>
 <figcaption>Local Realtor</figcaption>
 </figure>
 </div></div></section>
-  <section aria-labelledby="data-title" class="section data" id="market">
+  <section aria-label="One community. One market. My focus." class="section data" id="market">
 <div class="wrap">
 <div class="mk-head">
 <p class="mk-eyebrow">One community. One market. My focus.</p>
-<h2 id="data-title">What’s Selling <span>in Water Oak Right Now.</span></h2>
-<p class="mk-sub">I track the Water Oak market so you can make informed decisions about selling your home.</p>
-</div>
-<div class="mk-grid">
-<div class="mk-card">
-<span aria-hidden="true" class="mk-icon"><svg viewbox="0 0 24 24"><path d="M12 3.2 1.8 11.4a1 1 0 0 0 1.3 1.6L4 12.3V20a1 1 0 0 0 1 1h4.5v-6h5v6H19a1 1 0 0 0 1-1v-7.7l.9.7a1 1 0 0 0 1.3-1.6Z"></path></svg></span>
-<div class="mk-body"><h3>Inventory</h3><p>Competing homes and active inventory across Water Oak.</p></div>
-</div>
-<div class="mk-card">
-<span aria-hidden="true" class="mk-icon"><svg viewbox="0 0 24 24"><path d="M21.4 11.6 12.4 2.6A2 2 0 0 0 11 2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 .6 1.4l9 9a2 2 0 0 0 2.8 0l7-7a2 2 0 0 0 0-2.8ZM7 9a2 2 0 1 1 0-4 2 2 0 0 1 0 4Z"></path></svg></span>
-<div class="mk-body"><h3>Price Changes</h3><p>Price changes and market activity, so you have current information when choosing your price.</p></div>
-</div>
-<div class="mk-card">
-<span aria-hidden="true" class="mk-icon"><svg viewbox="0 0 24 24"><circle cx="12" cy="6.5" r="3"></circle><circle cx="5" cy="8.5" r="2.4"></circle><circle cx="19" cy="8.5" r="2.4"></circle><path d="M7 20v-3.5a5 5 0 0 1 10 0V20Z"></path><path d="M1.5 20v-2.5A3.5 3.5 0 0 1 6.6 14.4 6.9 6.9 0 0 0 5.4 18.2V20Z"></path><path d="M22.5 20v-2.5a3.5 3.5 0 0 0-5.1-3.1 6.9 6.9 0 0 1 1.2 3.8V20Z"></path></svg></span>
-<div class="mk-body"><h3>Buyer Activity</h3><p>Inquiries and buyer response, so you can see what’s working and what may need to change.</p></div>
-</div>
-<div class="mk-card">
-<span aria-hidden="true" class="mk-icon"><svg viewbox="0 0 24 24"><path d="M12 4.5C6.5 4.5 2.4 8.2.8 11.4a1.3 1.3 0 0 0 0 1.2C2.4 15.8 6.5 19.5 12 19.5s9.6-3.7 11.2-6.9a1.3 1.3 0 0 0 0-1.2C21.6 8.2 17.5 4.5 12 4.5Zm0 12a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9Zm0-2.3a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4Z" fill-rule="evenodd"></path></svg></span>
-<div class="mk-body"><h3>Views &amp; Saves</h3><p>How your home is performing online, from the day the listing goes live.</p></div>
-</div>
 </div>
 <figure class="data-photo"><img alt="Aerial view of the Water Oak clubhouse, pool, and tennis courts on the lake" height="910" loading="lazy" src="assets/water-oak-aerial.jpg" width="1728"/></figure>
 </div>
-<div class="next-step-wrap" data-step="market"><a class="btn btn-solid next-step" href="/water-oak-market/">See this week’s market</a></div>
+<div class="next-step-wrap" data-step="market"><a class="btn btn-solid next-step" href="/water-oak-market/">See what’s selling now</a></div>
 </section>
   <section aria-labelledby="worth-title" class="section worth" id="home-worth">
 <div class="wrap worth-grid">
@@ -883,7 +882,7 @@ main a.btn[href^="tel:"],.gx-ask{display:none!important}
 <p class="lead">Water Oak homes don’t price like traditional real estate.</p>
 <p>Lot rent, age, condition, upgrades, location within the community, and what buyers are actually paying all matter.</p>
 <p>That’s why I don’t use a generic online home value calculator.</p>
-<p>Send me your address. I’ll look at recent Water Oak sales, including MLS data, and give you a realistic price range.</p>
+<p>Send me your address. I’ll run it against real Water Oak sales and give you a realistic price range.</p>
 <p class="promise">No obligation. No sales pitch.</p>
 </div>
 <form data-netlify="true" class="form" method="POST" name="home-worth">
@@ -971,12 +970,7 @@ main a.btn[href^="tel:"],.gx-ask{display:none!important}
 <div class="ik-card intake-grid">
 <div class="intake-copy">
 <h2 id="intake-title">Not sure what you’ve got?</h2>
-<p class="ik-lead">Send a few photos and I’ll take a look. I’ll give you honest feedback and explain your options.</p>
-<ol class="ik-steps">
-<li><span aria-hidden="true" class="ik-icon"><svg viewbox="0 0 24 24"><path d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"></path><circle cx="12" cy="13" r="3.6"></circle><circle cx="17.6" cy="10.4" r=".4"></circle></svg></span><div><h3>Send a few photos</h3><p>Exterior, kitchen, living area, main bedroom, or anything you’re unsure about.</p></div></li>
-<li><span aria-hidden="true" class="ik-icon"><svg viewbox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 21 21"></path></svg></span><div><h3>I’ll take a look</h3><p>I’ll review the photos and give you honest feedback.</p></div></li>
-<li><span aria-hidden="true" class="ik-icon"><svg viewbox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path><path d="M9 12h6M9 15.5h6M9 19h4"></path></svg></span><div><h3>Get clear next steps</h3><p>I’ll explain your options so you can make the best decision.</p></div></li>
-</ol>
+<p class="ik-lead">Send a few photos. I’ll take a look.</p>
 <div class="tip">
 <svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><rect height="13" rx="4" width="8" x="8" y="2"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"></path></svg>
 <p><strong>Don’t like typing?</strong> Tap the microphone button on your phone’s keyboard and simply talk to fill out the form.</p>
