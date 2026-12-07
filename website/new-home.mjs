@@ -35,6 +35,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     fs.mkdirSync(path.join(dir, 'assets', 'videos'), { recursive: true });
     fs.copyFileSync(hawaii, path.join(dir, 'assets', 'videos', 'hawaii-to-water-oak.mp4'));
   }
+  // Dec 7, 2026: rebuilt free seller packet (new logo, broker license line, larger type),
+  // made by website/seller-pdf/build.py.
+  fs.copyFileSync(path.join(HERE, 'seller-pdf', 'singlewideshane-seller-checklist.pdf'), path.join(dir, 'assets', 'singlewideshane-seller-checklist.pdf'));
   for (const f of ['hero-porch.jpg', 'hero-porch-mobile.jpg', 'logo-wordmark.png', 'logo-wordmark-dark.png'])
     if (!fs.existsSync(path.join(dir, 'assets', f))) throw new Error(`live site is missing assets/${f}`);
   console.log('New homepage (window-sign intro) in place.');
