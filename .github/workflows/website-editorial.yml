@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [website/new-home/**, website/new-home.mjs, website/editorial.mjs, website/editorial/**, website/site-updates.mjs, website/dark_logo.py, website/restore-previous.mjs, website/previous/**, .github/workflows/website-editorial.yml]
+    paths: [website/new-home/**, website/seller-pdf/**, website/new-home.mjs, website/editorial.mjs, website/editorial/**, website/site-updates.mjs, website/dark_logo.py, website/restore-previous.mjs, website/previous/**, .github/workflows/website-editorial.yml]
 permissions:
   contents: read
 concurrency:
@@ -49,5 +49,5 @@ jobs:
           curl -fsS https://singlewideshane.com/water-oak-2027-costs/ | grep -q 'logo-wordmark-dark.png'
           curl -fsS -o /dev/null https://singlewideshane.com/glass-buttons.css
           curl -fsS -o /dev/null https://singlewideshane.com/assets/water-oak-billiards.jpg
-          curl -fsS https://singlewideshane.com/ | grep -q 'glass-buttons.css'
+          curl -fsS https://singlewideshane.com/assets/singlewideshane-seller-checklist.pdf | grep -aq "Seller's Checklist, Edition 01"
           echo "Redesign, costs page, dark header logo, video counter and market link are live."
