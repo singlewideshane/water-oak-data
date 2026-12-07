@@ -82,6 +82,37 @@ export const BROKER_NEW = [
   "Yes. I’m a licensed Florida mobile home broker, license number BH/1155083/1. That’s the license for selling manufactured homes on leased land like Water Oak.",
 ];
 REMOVED.push(...BROKER_OLD);
+// Dec 7, 2026: Shane's top-to-bottom homepage pass (voice session): wording swaps, "Think of it like this"
+// box removed, "What's Selling" cards removed (eyebrow + aerial photo kept), photo-intake steps removed.
+export const DEC7_OLD = ['With my background in real estate, construction, landscaping, and photography, I started realizing I could help my neighbors sell their homes the right way.',
+  'I handle the research, marketing, and paperwork that keep your sale moving.',
+  'I live right here in Water Oak.',
+  'I bring real estate experience from my years as a Texas Realtor, along with a background in construction, landscaping, and photography. I get your home ready, looking its best, and marketed everywhere Water Oak buyers are looking.',
+  'Think of it like this…', 'You’re the seller.', 'I’m your broker.', 'your broker.', 'You make the decisions.', 'I handle the pricing, marketing, buyers, and paperwork from start to finish.',
+  'Hey realtors, bring me your buyer. I’m a licensed mobile home broker who lives in Water Oak and knows this market. I’ll make the deal easy, and I’ll get it to the finish line with you.',
+  'What’s Selling', 'in Water Oak Right Now.', 'I track the Water Oak market so you can make informed decisions about selling your home.',
+  'Inventory', 'Competing homes and active inventory across Water Oak.', 'Price Changes', 'Price changes and market activity, so you have current information when choosing your price.',
+  'Buyer Activity', 'Inquiries and buyer response, so you can see what’s working and what may need to change.', 'Views & Saves', 'How your home is performing online, from the day the listing goes live.',
+  'See this week’s market',
+  'Develop a pricing strategy for your Water Oak home.', 'Develop a marketing strategy for your home.',
+  'I monitor views, saves, inquiries, and market changes to see how your home is performing.',
+  'I regularly review the numbers, buyer response, and competition to identify what’s working and what may need to change.',
+  'Send me your address. I’ll look at recent Water Oak sales, including MLS data, and give you a realistic price range.',
+  'Send a few photos and I’ll take a look. I’ll give you honest feedback and explain your options.',
+  'Send a few photos', 'Exterior, kitchen, living area, main bedroom, or anything you’re unsure about.', 'I’ll take a look',
+  'I’ll review the photos and give you honest feedback.', 'Get clear next steps', 'I’ll explain your options so you can make the best decision.'];
+export const DEC7_NEW = ['With my background in real estate, construction, landscaping, and photography, I started realizing I could help my neighbors sell their homes.',
+  'I don’t sell homes everywhere. I only sell them here.',
+  'Develop a strategic price for your home.', 'Build a creative marketing plan for your home.',
+  'I built my own tools to track how buyers respond to your home, in real time.',
+  'A listing isn’t set and forget. I keep fine-tuning it until it sells.',
+  'I live right here in Water Oak',
+  ', and as a licensed Florida mobile home broker, it’s the only neighborhood I work. I bring years of real estate experience from Texas, along with a background in construction, landscaping, and photography. I see your home through a builder’s eye and a photographer’s lens, then put it in front of every buyer looking in Water Oak.',
+  'Hey Realtors, bring me your buyers. I’ll make the deal easy, and I’ll get it to the finish line with you.',
+  'See what’s selling now',
+  'Send me your address. I’ll run it against real Water Oak sales and give you a realistic price range.',
+  'Send a few photos. I’ll take a look.'];
+REMOVED.push(...DEC7_OLD);
 const approve = arr => arr.filter(t => !REMOVED.includes(t)).map(t => APPROVED.reduce((x, [from, to]) => (x === from ? to : x), t));
 
 test('new homepage has its marker; the old one does not', () => {
@@ -98,7 +129,7 @@ test('every word on the live homepage is still on the new one', () => {
 
 test('no new wording on the homepage', () => {
   const was = count(approve(words(body(live))));
-  const added = [...count(words(body(home))).keys()].filter(t => !was.has(t) && !BROKER_NEW.includes(t) && !DEC6_NEW.includes(t) && !FIXED_LABELS.includes(t));
+  const added = [...count(words(body(home))).keys()].filter(t => !was.has(t) && !BROKER_NEW.includes(t) && !DEC6_NEW.includes(t) && !DEC7_NEW.includes(t) && !FIXED_LABELS.includes(t));
   assert.deepEqual(added, []);
 });
 
@@ -132,8 +163,8 @@ test('the old editorial step leaves the new homepage alone', () => {
   assert.equal(r.html, home);
 });
 
-test('only one "Think of it like this" box, and the About menu link still lands on a section', () => {
-  assert.equal((body(home).match(/Think of it like this/g) || []).length, 1);
+test('no "Think of it like this" box (Shane cut it Dec 7), and the About menu link still lands on a section', () => {
+  assert.equal((body(home).match(/Think of it like this/g) || []).length, 0);
   assert.doesNotMatch(home, /roles-title/);
   assert.equal((home.match(/ id="about"/g) || []).length, 1);
   assert.match(home, /<section class="ed-intro" id="about">/);
@@ -147,7 +178,7 @@ test('videos stay in their box and only one plays at a time', () => {
 
 test('broker wording is in, consultant wording is out', () => {
   const text = words(body(home)).join(' ');
-  for (const t of [...BROKER_NEW.filter(t => !SECOND_THINK_BOX.includes(t)), ...DEC6_NEW]) assert.ok(text.includes(t), t);
+  for (const t of [...BROKER_NEW.filter(t => !SECOND_THINK_BOX.includes(t) && !DEC7_OLD.includes(t)), ...DEC6_NEW.filter(t => !DEC7_OLD.includes(t)), ...DEC7_NEW]) assert.ok(text.includes(t), t);
   assert.doesNotMatch(body(home).replace(/<script[\s\S]*?<\/script>/g, ''), /consult/i);
   assert.equal((home.match(/Lic\. #BH\/1155083\/1/g) || []).length, 5); // header, case study, price card, contact, footer
 });
