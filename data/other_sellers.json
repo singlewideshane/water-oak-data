@@ -156,6 +156,12 @@
    "status": "ok",
    "feed": 56,
    "others": 4
+  },
+  {
+   "date": "2026-12-08",
+   "status": "ok",
+   "feed": 56,
+   "others": 4
   }
  ],
  "homes": {
@@ -167,7 +173,7 @@
    "sellerType": "Community",
    "url": "https://www.mhvillage.com/homes/3587037",
    "firstSeen": "2026-11-15",
-   "lastSeen": "2026-12-07",
+   "lastSeen": "2026-12-08",
    "prices": [
     {
      "date": "2026-11-15",
@@ -185,7 +191,7 @@
    "sellerType": "Dealer",
    "url": "https://www.mhvillage.com/homes/3231323",
    "firstSeen": "2026-11-15",
-   "lastSeen": "2026-12-07",
+   "lastSeen": "2026-12-08",
    "prices": [
     {
      "date": "2026-11-15",
@@ -203,7 +209,7 @@
    "sellerType": "Dealer",
    "url": "https://www.mhvillage.com/homes/3521821",
    "firstSeen": "2026-11-15",
-   "lastSeen": "2026-12-07",
+   "lastSeen": "2026-12-08",
    "prices": [
     {
      "date": "2026-11-15",
@@ -221,7 +227,7 @@
    "sellerType": "Dealer",
    "url": "https://www.mhvillage.com/homes/3599061",
    "firstSeen": "2026-11-26",
-   "lastSeen": "2026-12-07",
+   "lastSeen": "2026-12-08",
    "prices": [
     {
      "date": "2026-11-26",
@@ -232,15 +238,15 @@
    "goneDate": null
   }
  },
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "pendingOnMhv": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "addresses": [
    "747 Trevino Dr"
   ]
  },
  "sunOnMhv": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "homes": [
    {
     "address": "853 Thompson St",
