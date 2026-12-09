@@ -36,11 +36,13 @@ test('each page has the approved wording, logo, license, phone and Google tag', 
   assert.ok(!renderPage(PAGES[1]).includes('No obligation'), 'reassurance line only on the inherited page');
 });
 
-test('homepage feature goes above "Call me." once, and re-running changes nothing', () => {
+test('homepage feature goes right before Water Oak Weekly once, and re-running changes nothing', () => {
   const home = fs.readFileSync(NEW_HOME, 'utf8');
   const a = addHomeSection(home);
   assert.ok(a.changed);
-  assert.ok(a.html.indexOf(HOME_MARK) < a.html.indexOf('id="closing-title"'));
+  assert.ok(a.html.includes(homeSection() + '  <section class="section extras" aria-label="Realtors welcome">'), 'sits right before Water Oak Weekly');
+  const moved = addHomeSection(home.replace('<section aria-labelledby="closing-title" class="closing">', homeSection() + '  <section aria-labelledby="closing-title" class="closing">'));
+  assert.equal(moved.html, a.html, 'an old copy above "Call me." is moved, not duplicated');
   for (const t of ['When Life Changes.', 'Whatever brings you to the decision to sell, I’m right here in Water Oak.', 'Inherited a Home?', 'Estate Sales &amp; Cleanouts', 'Moving Into Your Next Chapter',
     'I help families navigate the process of selling an inherited home.',
     'Coordinating the sale of belongings and preparing the home for market.',
