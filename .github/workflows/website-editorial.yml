@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [website/new-home/**, website/seller-pdf/**, website/new-home.mjs, website/editorial.mjs, website/editorial/**, website/site-updates.mjs, website/dark_logo.py, website/restore-previous.mjs, website/previous/**, .github/workflows/website-editorial.yml]
+    paths: [website/new-home/**, website/seller-pdf/**, website/new-home.mjs, website/editorial.mjs, website/editorial/**, website/site-updates.mjs, website/dark_logo.py, website/life-changes.mjs, website/life-changes/**, website/restore-previous.mjs, website/previous/**, .github/workflows/website-editorial.yml]
 permissions:
   contents: read
 concurrency:
@@ -25,7 +25,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --test test/new-home.test.mjs test/editorial.test.mjs test/site-updates.test.mjs test/restore-previous.test.mjs
+      - run: node --test test/new-home.test.mjs test/editorial.test.mjs test/site-updates.test.mjs test/restore-previous.test.mjs test/life-changes.test.mjs
       - run: node website/mirror.mjs
       - run: node website/restore-previous.mjs site
       - run: node website/new-home.mjs site
@@ -33,6 +33,7 @@ jobs:
       - run: pip install --quiet pillow
       - run: python website/dark_logo.py site/assets/logo-wordmark.png site/assets/logo-wordmark-dark.png
       - run: node website/site-updates.mjs site
+      - run: node website/life-changes.mjs site
       - run: npm install --prefix website --no-audit --no-fund
       - run: npx -y netlify-cli@latest deploy --prod --dir site --functions website/functions --site "$NETLIFY_SITE_ID" --message "Editorial redesign - porch hero and ivory theme (water-oak-data robot)"
       - name: Check the live site
@@ -50,4 +51,10 @@ jobs:
           curl -fsS -o /dev/null https://singlewideshane.com/glass-buttons.css
           curl -fsS -o /dev/null https://singlewideshane.com/assets/water-oak-billiards.jpg
           curl -fsS https://singlewideshane.com/assets/singlewideshane-seller-checklist.pdf | grep -aq "Seller's Checklist, Edition 01"
+          curl -fsS https://singlewideshane.com/ | grep -q 'id="life-changes"'
+          curl -fsS https://singlewideshane.com/inherited-home-water-oak/ | grep -q 'G-D3LJPYPN20'
+          curl -fsS -o /dev/null https://singlewideshane.com/estate-sales-cleanouts-water-oak/
+          curl -fsS -o /dev/null https://singlewideshane.com/moving-next-chapter-water-oak/
+          curl -fsS -o /dev/null https://singlewideshane.com/assets/water-oak-sunset-swing.jpg
+          curl -fsS https://singlewideshane.com/sitemap.xml | grep -q 'inherited-home-water-oak'
           echo "Redesign, costs page, dark header logo, video counter and market link are live."
