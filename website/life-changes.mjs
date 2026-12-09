@@ -214,13 +214,22 @@ ${cards}
 `;
 }
 
-const CLOSING = '<section aria-labelledby="closing-title" class="closing">';
+// Dec 9, 2026: the section sits right before "Shane's Water Oak Weekly", higher up the homepage.
+const WEEKLY = '<section class="section extras" aria-label="Realtors welcome">';
 
 export function addHomeSection(html) {
-  if (html.includes(HOME_MARK)) return { html, changed: false };
-  const n = html.split(CLOSING).length - 1;
-  if (n !== 1) throw new Error(`homepage: expected the closing "Call me." section once, found ${n}`);
-  return { html: html.replace(CLOSING, homeSection() + '  ' + CLOSING), changed: true };
+  let out = html;
+  const start = out.indexOf(`<section ${HOME_MARK}`);
+  if (start !== -1) {
+    const end = out.indexOf('</section>', start) + '</section>\n'.length;
+    let cut = end;
+    if (out.slice(cut, cut + 2) === '  ') cut += 2;
+    out = out.slice(0, start) + out.slice(cut);
+  }
+  const n = out.split(WEEKLY).length - 1;
+  if (n !== 1) throw new Error(`homepage: expected the Water Oak Weekly section once, found ${n}`);
+  out = out.replace(WEEKLY, homeSection() + '  ' + WEEKLY);
+  return { html: out, changed: out !== html };
 }
 
 export function updateSitemap(xml, urls) {
