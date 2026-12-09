@@ -42,7 +42,7 @@ test('homepage feature goes above "Call me." once, and re-running changes nothin
   assert.ok(a.changed);
   assert.ok(a.html.indexOf(HOME_MARK) < a.html.indexOf('id="closing-title"'));
   for (const t of ['When Life Changes.', 'Whatever brings you to the decision to sell, I’m right here in Water Oak.', 'Inherited a Home?', 'Estate Sales &amp; Cleanouts', 'Moving Into Your Next Chapter',
-    'Helping families navigate inherited home sales, probate requirements and title transfers.',
+    'I help families navigate the process of selling an inherited home.',
     'Coordinating the sale of belongings and preparing the home for market.',
     'Helping residents transition into assisted living or move closer to family.']) assert.ok(homeSection().includes(t), t);
   const b = addHomeSection(a.html);

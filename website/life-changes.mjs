@@ -23,7 +23,7 @@ export const PAGES = [
   {
     slug: 'inherited-home-water-oak',
     card: 'Inherited a Home?',
-    cardLine: 'Helping families navigate inherited home sales, probate requirements and title transfers.',
+    cardLine: 'I help families navigate the process of selling an inherited home.',
     title: 'Sell an Inherited Mobile Home in Water Oak, Lady Lake FL | SingleWideShane',
     description: 'Inherited a manufactured home in Water Oak Country Club Estates, Lady Lake FL? Licensed mobile home broker who lives in Water Oak. Sell from out of state.',
     h1: 'Inherited a Home in Water Oak?',
