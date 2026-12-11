@@ -168,6 +168,12 @@
    "status": "ok",
    "feed": 56,
    "others": 4
+  },
+  {
+   "date": "2026-12-11",
+   "status": "ok",
+   "feed": 57,
+   "others": 4
   }
  ],
  "homes": {
@@ -179,7 +185,7 @@
    "sellerType": "Community",
    "url": "https://www.mhvillage.com/homes/3587037",
    "firstSeen": "2026-11-15",
-   "lastSeen": "2026-12-09",
+   "lastSeen": "2026-12-11",
    "prices": [
     {
      "date": "2026-11-15",
@@ -197,7 +203,7 @@
    "sellerType": "Dealer",
    "url": "https://www.mhvillage.com/homes/3231323",
    "firstSeen": "2026-11-15",
-   "lastSeen": "2026-12-09",
+   "lastSeen": "2026-12-11",
    "prices": [
     {
      "date": "2026-11-15",
@@ -215,7 +221,7 @@
    "sellerType": "Dealer",
    "url": "https://www.mhvillage.com/homes/3521821",
    "firstSeen": "2026-11-15",
-   "lastSeen": "2026-12-09",
+   "lastSeen": "2026-12-11",
    "prices": [
     {
      "date": "2026-11-15",
@@ -233,7 +239,7 @@
    "sellerType": "Dealer",
    "url": "https://www.mhvillage.com/homes/3599061",
    "firstSeen": "2026-11-26",
-   "lastSeen": "2026-12-09",
+   "lastSeen": "2026-12-11",
    "prices": [
     {
      "date": "2026-11-26",
@@ -244,15 +250,15 @@
    "goneDate": null
   }
  },
- "updated": "2026-12-09",
+ "updated": "2026-12-11",
  "pendingOnMhv": {
-  "date": "2026-12-09",
+  "date": "2026-12-11",
   "addresses": [
    "747 Trevino Dr"
   ]
  },
  "sunOnMhv": {
-  "date": "2026-12-09",
+  "date": "2026-12-11",
   "homes": [
    {
     "address": "853 Thompson St",
@@ -275,12 +281,12 @@
     "pending": false
    },
    {
-    "address": "850 Byrnes Lp",
+    "address": "832 Byrnes Lp",
     "price": 168995,
     "pending": false
    },
    {
-    "address": "832 Byrnes Lp",
+    "address": "850 Byrnes Lp",
     "price": 168995,
     "pending": false
    },
@@ -300,7 +306,7 @@
     "pending": false
    },
    {
-    "address": "734 Woods Dr",
+    "address": "461 Byrnes Lp",
     "price": 164995,
     "pending": false
    },
@@ -310,17 +316,17 @@
     "pending": false
    },
    {
-    "address": "461 Byrnes Lp",
-    "price": 164995,
-    "pending": false
-   },
-   {
-    "address": "725 Woods Dr",
+    "address": "734 Woods Dr",
     "price": 164995,
     "pending": false
    },
    {
     "address": "856 Byrnes Lp",
+    "price": 164995,
+    "pending": false
+   },
+   {
+    "address": "725 Woods Dr",
     "price": 164995,
     "pending": false
    },
@@ -350,12 +356,12 @@
     "pending": false
    },
    {
-    "address": "220 Maple Dr",
+    "address": "304 Redbud Ln",
     "price": 124995,
     "pending": false
    },
    {
-    "address": "304 Redbud Ln",
+    "address": "220 Maple Dr",
     "price": 124995,
     "pending": false
    },
@@ -400,6 +406,11 @@
     "pending": false
    },
    {
+    "address": "610 Spruce Dr",
+    "price": 79900,
+    "pending": false
+   },
+   {
     "address": "104 Magnolia Dr",
     "price": 75995,
     "pending": false
@@ -426,7 +437,7 @@
    },
    {
     "address": "706 Water Oak Blvd",
-    "price": 66900,
+    "price": 63874,
     "pending": false
    },
    {
