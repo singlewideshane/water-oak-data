@@ -523,6 +523,9 @@ function openDetail(id){
       <div class="facts"><div class="fact"><span>Calls taken</span><b>${(l.calls||[]).length}</b></div>
       <div class="fact"><span>Showings held</span><b>${(l.showings||[]).length}</b></div></div>`}
 
+      ${activityHTML(l, today(), true)}
+      ${activityHistoryHTML(l)}
+
       <button class="btn ghost" id="fsBtn">Fact sheet and buyer questions</button>
 
       <div class="facts">${facts.map(f => `<div class="fact"><span>${f[0]}</span><b>${f[1]}</b></div>`).join('')}</div>
@@ -552,6 +555,7 @@ function openDetail(id){
   const b2 = document.getElementById('back2'); if(b2) b2.onclick = $('back').onclick;
   $('edit').onclick = () => openForm(l.id);
   $('fsBtn').onclick = () => openFactSheet(l.id);
+  bindActivity(l, true, () => openDetail(id));
   [...sheet.querySelectorAll('.step')].forEach(b => b.onclick = () => {
     const k = b.dataset.k, arr = l[k] || (l[k] = []);
     if(b.dataset.v === '1') arr.push(Date.now()); else arr.pop();
@@ -1405,11 +1409,13 @@ function openViewsDetail(id){
   sheet.innerHTML = `<div class="sheet">
     <div class="sheetbar">
       <button class="link" id="back">Done</button>
-      <div><button class="link" id="addChg">Log a change</button><button class="link" id="addOne">Add a day</button></div>
+      <div><button class="link" id="addChg">Log a change</button></div>
     </div>
     <div class="wrap">
       <h1 class="brand" style="font-size:24px">${esc(l.address || 'Untitled listing')}</h1>
       <p class="pulse" style="margin-bottom:18px">${s ? `${s.m.length} day${s.m.length===1?'':'s'} logged` : 'Nothing logged yet'}</p>
+
+      ${activityHTML(l, yesterday(), false)}
 
       ${s ? `<div class="facts">
         <div class="fact"><span>Total views</span><b>${s.totalViews}</b></div>
@@ -1434,33 +1440,152 @@ function openViewsDetail(id){
   const done = () => { sheet.innerHTML = ''; render(); };
   $('back').onclick = done;
   $('back2').onclick = done;
-  $('addOne').onclick = () => openViewsDayForm(id, null);
+  bindActivity(l, false, () => openViewsDetail(id));
   $('addChg').onclick = () => openChangeForm(id, null);
   [...sheet.querySelectorAll('[data-chg]')].forEach(r =>
     r.onclick = () => openChangeForm(id, r.dataset.chg));
   [...sheet.querySelectorAll('[data-edit]')].forEach(r =>
-    r.onclick = () => openViewsDayForm(id, r.dataset.edit));
+    r.onclick = () => {
+      const input = $('activityDate');
+      input.value = r.dataset.edit;
+      input.onchange();
+      input.focus();
+    });
   window.scrollTo(0, 0);
 }
 
-function openViewsDayForm(id, date){
-  const l = state.listings.find(x => x.id === id);
-  if(!l) return;
-  l.metrics = l.metrics || [];
-  const existing = date ? l.metrics.find(e => e.date === date) : null;
-  const dt = askDate('Date (YYYY-MM-DD)', date || yesterday());
-  if(!dt) return;
-  const onDay = existing || l.metrics.find(e => e.date === dt);
-  const vIn = prompt('Views that day', onDay ? onDay.views : '');
-  if(vIn === null) return;
-  const sIn = prompt('Saves that day', onDay ? onDay.saves : '');
-  if(sIn === null) return;
-  l.metrics = l.metrics.filter(e => e !== existing && e.date !== dt);
-  if(vIn.trim() !== '' || sIn.trim() !== ''){
-    l.metrics.push({ date: dt, views: num(vIn) === '' ? 0 : num(vIn), saves: num(sIn) === '' ? 0 : num(sIn) });
+const activityLabels = { calls:'Calls', showings:'Showings', views:'Zillow views', saves:'Zillow saves' };
+
+function activityHTML(l, date, includeCalls){
+  const fields = includeCalls ? Object.keys(activityLabels) : ['views', 'saves'];
+  return `<h2 class="sec">Log activity</h2>
+    <form id="activityForm">
+      <label for="activityDate">Date</label>
+      <input id="activityDate" type="date" required value="${date}">
+      <div class="two">
+        ${fields.map(key => `<div><label for="act_${key}">${activityLabels[key]}</label>
+          <input id="act_${key}" type="number" min="0" max="${key === 'calls' || key === 'showings' ? 10000 : Number.MAX_SAFE_INTEGER}" step="1" inputmode="numeric"></div>`).join('')}
+      </div>
+      <p class="note">Enter totals for the selected date. Blank fields keep their saved values.</p>
+      <button type="submit" class="btn">Save activity</button>
+      <button type="button" class="btn ghost" id="removeZillow" hidden>Remove Zillow numbers for this date</button>
+      <p class="note" id="activityStatus" role="status"></p>
+    </form>
+    <form id="moveZillow" hidden>
+      <details>
+        <summary>Correct the date on this Zillow entry</summary>
+        <label for="newZillowDate">Correct date</label>
+        <input id="newZillowDate" type="date" required>
+        <button class="btn ghost" type="submit">Move Zillow entry</button>
+      </details>
+    </form>`;
+}
+
+function activityHistoryHTML(l){
+  const stats = viewStats(l);
+  const byDate = new Map();
+  const entry = date => {
+    if(!byDate.has(date)) byDate.set(date, { calls:0, showings:0, metrics:[] });
+    return byDate.get(date);
+  };
+  for(const key of ['calls', 'showings']){
+    for(const stamp of l[key] || []) entry(ymd(new Date(stamp)))[key]++;
   }
-  save();
-  openViewsDetail(id);
+  for(const metric of l.metrics || []) entry(metric.date).metrics.push(metric);
+  const rows = [...byDate.keys()].sort().reverse();
+  return `<div class="facts">
+      <div class="fact"><span>Total Zillow views</span><b>${stats ? stats.totalViews : 0}</b></div>
+      <div class="fact"><span>Total Zillow saves</span><b>${stats ? stats.totalSaves : 0}</b></div>
+    </div>
+    <details style="margin:16px 0">
+      <summary>Activity history</summary>
+      ${rows.length ? `<div class="facts">${rows.map(date => {
+        const day = byDate.get(date);
+        return `<button type="button" class="btn ghost" data-activity-date="${esc(date)}">
+          ${fmtLong(date)}<br>${day.calls} calls · ${day.showings} showings
+          ${day.metrics.map(m => `<br>${esc(m.views ?? 0)} views · ${esc(m.saves ?? 0)} saves`).join('')}
+        </button>`;
+      }).join('')}</div>` : '<p class="note">No activity logged yet.</p>'}
+    </details>`;
+}
+
+function bindActivity(l, includeCalls, refresh){
+  const form = $('activityForm');
+  const dateInput = $('activityDate');
+  const remove = $('removeZillow');
+  const move = $('moveZillow');
+  const status = $('activityStatus');
+  const fields = includeCalls ? Object.keys(activityLabels) : ['views', 'saves'];
+  const read = date => {
+    const metric = (l.metrics || []).find(m => m.date === date);
+    const values = { views:metric?.views, saves:metric?.saves };
+    for(const key of ['calls', 'showings']){
+      values[key] = (l[key] || []).filter(t => ymd(new Date(t)) === date).length || null;
+    }
+    return values;
+  };
+  function loadDate(){
+    const values = read(dateInput.value);
+    for(const key of fields) $('act_' + key).value = values[key] ?? '';
+    remove.hidden = !(l.metrics || []).some(m => m.date === dateInput.value);
+    remove.style.display = remove.hidden ? 'none' : '';
+    move.hidden = remove.hidden;
+    $('newZillowDate').value = '';
+    status.textContent = '';
+  }
+  dateInput.onchange = loadDate;
+  for(const button of $('sheet').querySelectorAll('[data-activity-date]')){
+    button.onclick = () => {
+      dateInput.value = button.dataset.activityDate;
+      loadDate();
+      dateInput.focus();
+    };
+  }
+  function finish(date, message){
+    save();
+    refresh();
+    $('activityDate').value = date;
+    $('activityDate').onchange();
+    $('activityStatus').textContent = message;
+  }
+  form.onsubmit = event => {
+    event.preventDefault();
+    const date = dateInput.value;
+    if(!form.reportValidity() || cleanDate(date) !== date) return;
+    const saved = read(date);
+    const changes = {};
+    for(const key of fields){
+      const raw = $('act_' + key).value;
+      if(raw !== '' && Number(raw) !== saved[key]) changes[key] = Number(raw);
+    }
+    if(!Object.keys(changes).length){
+      status.textContent = 'No changes to save.';
+      return;
+    }
+    applyLogEntry({ date, ...changes }, l);
+    finish(date, 'Activity saved.');
+  };
+  move.onsubmit = event => {
+    event.preventDefault();
+    const date = dateInput.value;
+    const next = $('newZillowDate').value;
+    if(!move.reportValidity() || cleanDate(next) !== next || next === date) return;
+    if((l.metrics || []).some(m => m.date === next)){
+      status.textContent = 'That date already has Zillow numbers.';
+      return;
+    }
+    const metric = (l.metrics || []).find(m => m.date === date);
+    if(!metric) return;
+    metric.date = next;
+    finish(next, 'Zillow entry moved.');
+  };
+  remove.onclick = () => {
+    const date = dateInput.value;
+    if(!confirm('Remove the Zillow views and saves for this date?')) return;
+    l.metrics = (l.metrics || []).filter(m => m.date !== date);
+    finish(date, 'Zillow numbers removed.');
+  };
+  loadDate();
 }
 
 /* ---------- fact sheet: one source of facts per home ---------- */
@@ -2319,9 +2444,9 @@ function matchListing(name){
 }
 function dayCountSet(l, key, date, n){
   const arr = l[key] = l[key] || [];
-  const onDay = t => new Date(t).toLocaleDateString('en-CA') === date;
+  const onDay = t => ymd(new Date(t)) === date;
   const have = arr.filter(onDay).length;
-  if(n > have){ const base = new Date(date + 'T12:00:00').getTime(); for(let i = have; i < n; i++) arr.push(base + i*60000); }
+  if(n > have){ const base = new Date(date + 'T12:00:00').getTime(); for(let i = have; i < n; i++) arr.push(base + i); }
   else if(n < have){ let drop = have - n; for(let i = arr.length - 1; i >= 0 && drop; i--) if(onDay(arr[i])){ arr.splice(i,1); drop--; } }
   arr.sort((a,b) => a - b);
 }
@@ -2415,7 +2540,7 @@ function syncLineText(){
 }
 function setSyncInfo(t){ lsSet(SYNC_INFO, t); const el = document.getElementById('syncLine'); if(el) el.textContent = t; }
 function statsSnapshot(){
-  const day = t => new Date(t).toLocaleDateString('en-CA');
+  const day = t => ymd(new Date(t));
   const perDay = arr => { const o = {}; (arr||[]).forEach(t => { const d = day(t); o[d] = (o[d]||0) + 1; }); return o; };
   return {
     note: 'Sent by the Listings app on Shane\'s phone each time something changes. calls/showings are counts per day; views/saves are that day\'s Zillow numbers.',
