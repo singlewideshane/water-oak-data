@@ -36,6 +36,18 @@
   "dom": null
  },
  {
+  "address": "706 Water Oak Blvd",
+  "source": "Sun",
+  "stableId": "3547363",
+  "originalAsk": 69900,
+  "currentAsk": 63874,
+  "reductionCount": 2,
+  "totalDollars": 6026,
+  "percent": 0.08620886981402003,
+  "status": "active",
+  "dom": null
+ },
+ {
   "address": "735 Sutton St",
   "source": "Foxfire",
   "stableId": "27231",
