@@ -415,7 +415,7 @@
   },
   {
    "address": "916 E Norman St.",
-   "status": "active",
+   "status": "off",
    "listDate": "2026-06-20",
    "listPrice": 84000,
    "priceHistory": [
@@ -428,7 +428,7 @@
    "contractPrice": "",
    "soldDate": "",
    "soldPrice": "",
-   "offDate": "",
+   "offDate": "2026-12-08",
    "views": [
     {
      "date": "2026-09-16",
