@@ -17,7 +17,7 @@ export const CARDS = [
   { photo: '916-e-norman.jpg', w: 1200, h: 900, alt: '916 E. Norman St. in Water Oak', price: '$84,000', addr: '916 E. Norman St.', facts: ['3 bed · 2.5 bath · 1,568 sq ft'] },
   { photo: '219-littler.jpg', w: 1200, h: 900, alt: '219 Littler Ln. in Water Oak', price: '$159,000', addr: '219 Littler Ln.', facts: ['2 bed · 2 bath · 1,456 sq ft'], tag: 'Two-car garage' },
   { photo: '725-sutton-sold.jpg', w: 900, h: 1200, alt: 'Living room at 725 Sutton St. in Water Oak', sold: true, price: 'SOLD', addr: '725 Sutton Street',
-    facts: ['From listed to pending in just <b>63 days</b>.', '<b>$0</b> spent on advertising.'] },
+    facts: ['From listed to pending in just <b>63 days</b>.'] },
 ];
 
 export function homeSection() {
