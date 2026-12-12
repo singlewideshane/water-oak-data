@@ -10,7 +10,7 @@ test('cards say exactly what Shane approved (Dec 11, 2026)', () => {
   const s = homeSection();
   for (const t of ['Homes for Sale', '$84,000', '916 E. Norman St.', '3 bed · 2.5 bath · 1,568 sq ft',
     '$159,000', '219 Littler Ln.', '2 bed · 2 bath · 1,456 sq ft', 'Two-car garage',
-    '725 Sutton Street', 'From listed to pending in just <b>63 days</b>.', '<b>$0</b> spent on advertising.', '<span class="hl-sold">Sold</span>'])
+    '725 Sutton Street', 'From listed to pending in just <b>63 days</b>.', '<span class="hl-sold">Sold</span>'])
     assert.ok(s.includes(t), `missing "${t}"`);
   assert.equal(CARDS.length, 3);
   assert.equal(s.split('hl-sold"').length - 1, 1, 'one red Sold pill, on 725 Sutton only');

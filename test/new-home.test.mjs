@@ -113,6 +113,13 @@ export const DEC7_NEW = ['With my background in real estate, construction, lands
   'Send me your address. I’ll run it against real Water Oak sales and give you a realistic price range.',
   'Send a few photos. I’ll take a look.'];
 REMOVED.push(...DEC7_OLD);
+// Dec 12, 2026: Shane removed every "$0 spent on advertising" line from the 725 Sutton card and case study.
+export const DEC12_OLD = ['$0', 'spent on advertising.', 'Spent on Advertising.',
+  'Updated the presentation, refreshed the listing, and expanded exposure through no-cost online channels and local groups without spending on advertising.',
+  'The Result: Sold. $0 Spent on Advertising.'];
+export const DEC12_NEW = ['Updated the presentation, refreshed the listing, and expanded exposure through no-cost online channels and local groups.',
+  'The Result: Sold.'];
+REMOVED.push(...DEC12_OLD);
 const approve = arr => arr.filter(t => !REMOVED.includes(t)).map(t => APPROVED.reduce((x, [from, to]) => (x === from ? to : x), t));
 
 test('new homepage has its marker; the old one does not', () => {
@@ -129,7 +136,7 @@ test('every word on the live homepage is still on the new one', () => {
 
 test('no new wording on the homepage', () => {
   const was = count(approve(words(body(live))));
-  const added = [...count(words(body(home))).keys()].filter(t => !was.has(t) && !BROKER_NEW.includes(t) && !DEC6_NEW.includes(t) && !DEC7_NEW.includes(t) && !FIXED_LABELS.includes(t));
+  const added = [...count(words(body(home))).keys()].filter(t => !was.has(t) && !BROKER_NEW.includes(t) && !DEC6_NEW.includes(t) && !DEC7_NEW.includes(t) && !DEC12_NEW.includes(t) && !FIXED_LABELS.includes(t));
   assert.deepEqual(added, []);
 });
 
@@ -199,4 +206,9 @@ test('videos 4 and 5 (Inherited, Listings Ignored) are gone', () => {
   assert.ok(!home.includes('listed-not-sold'));
   assert.ok(!home.includes('inherited-now-what'));
   assert.ok(!home.includes('You Inherited It'));
+});
+
+test('no "$0 spent on advertising" wording left on the homepage (Dec 12, 2026)', () => {
+  assert.doesNotMatch(body(home), /advertising/i);
+  assert.doesNotMatch(body(home), /\$0/);
 });
