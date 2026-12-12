@@ -684,7 +684,9 @@
    "soldPrice": "",
    "offDate": "",
    "views": [],
-   "calls": {},
+   "calls": {
+    "2026-12-12": 1
+   },
    "showings": {},
    "changes": []
   }
