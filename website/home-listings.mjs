@@ -48,7 +48,11 @@ export function homeSection() {
 .hl .hl-buy-line{font-family:"Libre Caslon Text",Georgia,serif;font-size:24px;line-height:1.45;color:#23211D}
 .hl .hl-buy-sub{font-family:"Libre Caslon Text",Georgia,serif;font-size:28px;line-height:1.35;color:#1C1B18;margin-top:6px}
 .hl .hl-buy-small{font-family:"Libre Caslon Text",Georgia,serif;font-size:22px;line-height:1.5;color:#57514A;margin-top:10px}
-@media (max-width:700px){.hl{padding:60px 16px 72px}.hl-grid{gap:56px}.hl-buy{margin-top:60px;padding-top:40px}.hl-me{margin-bottom:48px;padding-bottom:40px}.hl .hl-me-line{font-size:22px}.hl .hl-buy-line{font-size:21px}.hl .hl-buy-sub{font-size:24px}.hl .hl-buy-small{font-size:19px}}
+.hl .hl-buy-cta{margin-top:26px}
+.hl a.hl-call{display:inline-flex;align-items:center;gap:12px;min-height:60px;padding:16px 34px;color:#fff;text-decoration:none;border:1px solid #C9A869;border-radius:3px;font-family:"Lexend",Arial,sans-serif;font-weight:500;font-size:20px;letter-spacing:.04em;text-shadow:0 1px 0 rgba(0,0,0,.28);background:linear-gradient(180deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.22) 44%,rgba(255,255,255,0) 50%),radial-gradient(120% 70% at 50% 118%,rgba(130,235,190,.55),rgba(130,235,190,0) 60%),linear-gradient(180deg,#3d9a78 0%,#1f5a48 50%,#0f3328 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -3px 6px rgba(0,0,0,.35),0 2px 3px rgba(10,30,22,.3),0 14px 30px -8px rgba(10,30,22,.65)}
+.hl a.hl-call .hl-call-num{padding-left:12px;border-left:1px solid rgba(255,255,255,.45);font-weight:600}
+@media (hover:hover) and (pointer:fine){.hl a.hl-call{pointer-events:none;cursor:default}}
+@media (max-width:700px){.hl{padding:60px 16px 72px}.hl-grid{gap:56px}.hl-buy{margin-top:60px;padding-top:40px}.hl-me{margin-bottom:48px;padding-bottom:40px}.hl .hl-me-line{font-size:22px}.hl .hl-buy-line{font-size:21px}.hl .hl-buy-sub{font-size:24px}.hl .hl-buy-small{font-size:19px}.hl a.hl-call{font-size:18px;padding:14px 22px;gap:10px}}
 </style>
 <div class="hl-me">
 <p class="hl-me-q">Your Water Oak home specialist.</p>
@@ -60,7 +64,7 @@ ${cards}
 </div>
 <div class="hl-buy">
 <p class="hl-buy-q">Haven’t found the right Water Oak home yet?</p>
-<p class="hl-buy-sub"><a href="tel:+18086319258" style="color:inherit;text-decoration:none">Call Shane.</a></p>
+<p class="hl-buy-cta"><a class="hl-call" href="tel:+18086319258" aria-label="Call Shane at (808) 631-9258"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg><span>Call Shane</span><span class="hl-call-num">(808) 631-9258</span></a></p>
 </div>
 </section>
 `;
