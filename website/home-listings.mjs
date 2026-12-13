@@ -3,6 +3,7 @@
 // "Why I built this" on the homepage, with three cards: 916 E. Norman ($84,000), 219 Littler
 // ($159,000, two-car garage) and 725 Sutton (Sold, red pill). Photos are shown whole, not cropped.
 // Stops (no deploy) if the homepage isn't as expected. Safe to re-run.
+// Dec 13, 2026: specialist line above the heading and buyer lines added under the cards (Shane's wording), in the card fonts.
 // Undo: Netlify > Deploys > pick the previous deploy > "Publish deploy".
 import fs from 'node:fs';
 import path from 'node:path';
@@ -39,11 +40,28 @@ export function homeSection() {
 .hl .hl-addr{font-family:"Libre Caslon Text",Georgia,serif;font-size:26px;line-height:1.3;margin:6px 0 14px;color:#23211D}
 .hl .hl-facts{font-family:"Libre Caslon Text",Georgia,serif;font-size:20px;line-height:1.5;color:#57514A}
 .hl-tag{display:inline-block;margin-top:14px;font:600 16px/1.2 Lexend,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7A5C22;border-top:1px solid #C2A06A;border-bottom:1px solid #C2A06A;padding:6px 12px}
-@media (max-width:700px){.hl{padding:60px 16px 72px}.hl-grid{gap:56px}}
+.hl-me{max-width:900px;margin:0 auto 64px;padding-bottom:52px;border-bottom:2px solid #C2A06A}
+.hl .hl-me-q{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:clamp(40px,4.6vw,56px);line-height:1.12;color:#1C1B18;margin:0 0 10px}
+.hl .hl-me-line{font-family:"Libre Caslon Text",Georgia,serif;font-size:26px;line-height:1.4;color:#23211D}
+.hl-buy{max-width:900px;margin:72px auto 0;padding-top:52px;border-top:2px solid #C2A06A}
+.hl .hl-buy-q{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:clamp(40px,4.6vw,56px);line-height:1.12;color:#1C1B18;margin:0 0 14px}
+.hl .hl-buy-line{font-family:"Libre Caslon Text",Georgia,serif;font-size:24px;line-height:1.45;color:#23211D}
+.hl .hl-buy-sub{font-family:"Libre Caslon Text",Georgia,serif;font-size:28px;line-height:1.35;color:#1C1B18;margin-top:6px}
+.hl .hl-buy-small{font-family:"Libre Caslon Text",Georgia,serif;font-size:22px;line-height:1.5;color:#57514A;margin-top:10px}
+@media (max-width:700px){.hl{padding:60px 16px 72px}.hl-grid{gap:56px}.hl-buy{margin-top:60px;padding-top:40px}.hl-me{margin-bottom:48px;padding-bottom:40px}.hl .hl-me-line{font-size:22px}.hl .hl-buy-line{font-size:21px}.hl .hl-buy-sub{font-size:24px}.hl .hl-buy-small{font-size:19px}}
 </style>
+<div class="hl-me">
+<p class="hl-me-q">Your Water Oak home specialist.</p>
+<p class="hl-me-line">The only neighborhood I work in, and the one I call home.</p>
+</div>
 <h2 id="hl-title">Homes for Sale</h2>
 <div class="hl-grid">
 ${cards}
+</div>
+<div class="hl-buy">
+<p class="hl-buy-q">Haven’t found the right home yet?</p>
+<p class="hl-buy-sub">Your Water Oak home search starts here.</p>
+<p class="hl-buy-small">Let me help you find what you’re looking for in Water Oak.</p>
 </div>
 </section>
 `;
