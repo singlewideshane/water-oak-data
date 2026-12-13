@@ -59,9 +59,8 @@ export function homeSection() {
 ${cards}
 </div>
 <div class="hl-buy">
-<p class="hl-buy-q">Haven’t found the right home yet?</p>
-<p class="hl-buy-sub">Your Water Oak home search starts here.</p>
-<p class="hl-buy-small">Let me help you find what you’re looking for in Water Oak.</p>
+<p class="hl-buy-q">Haven’t found the right Water Oak home yet?</p>
+<p class="hl-buy-sub"><a href="tel:+18086319258" style="color:inherit;text-decoration:none">Call Shane.</a></p>
 </div>
 </section>
 `;
