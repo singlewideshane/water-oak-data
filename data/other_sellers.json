@@ -192,6 +192,12 @@
    "status": "ok",
    "feed": 66,
    "others": 4
+  },
+  {
+   "date": "2026-12-15",
+   "status": "ok",
+   "feed": 66,
+   "others": 4
   }
  ],
  "homes": {
@@ -203,7 +209,7 @@
    "sellerType": "Community",
    "url": "https://www.mhvillage.com/homes/3587037",
    "firstSeen": "2026-11-15",
-   "lastSeen": "2026-12-13",
+   "lastSeen": "2026-12-15",
    "prices": [
     {
      "date": "2026-11-15",
@@ -221,7 +227,7 @@
    "sellerType": "Dealer",
    "url": "https://www.mhvillage.com/homes/3231323",
    "firstSeen": "2026-11-15",
-   "lastSeen": "2026-12-13",
+   "lastSeen": "2026-12-15",
    "prices": [
     {
      "date": "2026-11-15",
@@ -239,7 +245,7 @@
    "sellerType": "Dealer",
    "url": "https://www.mhvillage.com/homes/3521821",
    "firstSeen": "2026-11-15",
-   "lastSeen": "2026-12-13",
+   "lastSeen": "2026-12-15",
    "prices": [
     {
      "date": "2026-11-15",
@@ -257,7 +263,7 @@
    "sellerType": "Dealer",
    "url": "https://www.mhvillage.com/homes/3599061",
    "firstSeen": "2026-11-26",
-   "lastSeen": "2026-12-13",
+   "lastSeen": "2026-12-15",
    "prices": [
     {
      "date": "2026-11-26",
@@ -268,15 +274,15 @@
    "goneDate": null
   }
  },
- "updated": "2026-12-13",
+ "updated": "2026-12-15",
  "pendingOnMhv": {
-  "date": "2026-12-13",
+  "date": "2026-12-15",
   "addresses": [
    "747 Trevino Dr"
   ]
  },
  "sunOnMhv": {
-  "date": "2026-12-13",
+  "date": "2026-12-15",
   "homes": [
    {
     "address": "853 Thompson St",
@@ -299,12 +305,12 @@
     "pending": false
    },
    {
-    "address": "850 Byrnes Lp",
+    "address": "832 Byrnes Lp",
     "price": 168995,
     "pending": false
    },
    {
-    "address": "832 Byrnes Lp",
+    "address": "850 Byrnes Lp",
     "price": 168995,
     "pending": false
    },
@@ -316,6 +322,11 @@
    {
     "address": "886 Byrnes Lp",
     "price": 167995,
+    "pending": false
+   },
+   {
+    "address": "485 Rahm Way",
+    "price": 164995,
     "pending": false
    },
    {
@@ -364,12 +375,12 @@
     "pending": false
    },
    {
-    "address": "220 Maple Dr",
+    "address": "304 Redbud Ln",
     "price": 124995,
     "pending": false
    },
    {
-    "address": "304 Redbud Ln",
+    "address": "220 Maple Dr",
     "price": 124995,
     "pending": false
    },
@@ -415,11 +426,6 @@
    },
    {
     "address": "610 Spruce Dr",
-    "price": 79900,
-    "pending": false
-   },
-   {
-    "address": "532 Spruce Dr",
     "price": 79900,
     "pending": false
    },
