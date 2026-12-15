@@ -1,7 +1,7 @@
 {
  "version": 3,
  "started": "2026-10-04",
- "updated": "2026-12-11",
+ "updated": "2026-12-15",
  "runs": [
   {
    "date": "2026-10-04",
@@ -201,6 +201,13 @@
    "foxfire": 27,
    "sunWebsite": 36,
    "sunCheck": "match"
+  },
+  {
+   "date": "2026-12-15",
+   "sun": 38,
+   "foxfire": 27,
+   "sunWebsite": 38,
+   "sunCheck": "match"
   }
  ],
  "homes": {
@@ -239,7 +246,7 @@
    "pending": false,
    "url": "https://foxfiremanufactured.com/HomedetailCustom.asp?id=26968",
    "firstSeen": "2026-10-04",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": true,
    "prices": [
     {
@@ -289,7 +296,7 @@
    "pending": false,
    "url": "https://foxfiremanufactured.com/HomedetailCustom.asp?id=26988",
    "firstSeen": "2026-10-04",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": true,
    "prices": [
     {
@@ -339,7 +346,7 @@
    "pending": false,
    "url": "https://foxfiremanufactured.com/HomedetailCustom.asp?id=27214",
    "firstSeen": "2026-10-04",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": true,
    "prices": [
     {
@@ -399,7 +406,7 @@
   "643 mickelson way": {
    "source": "Foxfire",
    "address": "643 Mickelson Way",
-   "price": 149900,
+   "price": 144900,
    "beds": 2,
    "baths": 2,
    "sqft": 1248,
@@ -408,7 +415,7 @@
    "pending": false,
    "url": "https://foxfiremanufactured.com/HomedetailCustom.asp?id=27216",
    "firstSeen": "2026-10-04",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": true,
    "prices": [
     {
@@ -418,6 +425,10 @@
     {
      "date": "2026-10-15",
      "price": 149900
+    },
+    {
+     "date": "2026-12-15",
+     "price": 144900
     }
    ],
    "gone": false,
@@ -435,7 +446,7 @@
    "pending": false,
    "url": "https://foxfiremanufactured.com/HomedetailCustom.asp?id=27218",
    "firstSeen": "2026-10-04",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": true,
    "prices": [
     {
@@ -466,7 +477,7 @@
    "pending": false,
    "url": "https://foxfiremanufactured.com/HomedetailCustom.asp?id=27128",
    "firstSeen": "2026-10-04",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": true,
    "prices": [
     {
@@ -557,7 +568,7 @@
   "812 trevino dr": {
    "source": "Foxfire",
    "address": "812 Trevino Dr",
-   "price": 79900,
+   "price": 77900,
    "beds": 2,
    "baths": 2,
    "sqft": 1144,
@@ -566,12 +577,16 @@
    "pending": false,
    "url": "https://foxfiremanufactured.com/HomedetailCustom.asp?id=27155",
    "firstSeen": "2026-10-04",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": true,
    "prices": [
     {
      "date": "2026-10-04",
      "price": 79900
+    },
+    {
+     "date": "2026-12-15",
+     "price": 77900
     }
    ],
    "gone": false,
@@ -589,7 +604,7 @@
    "pending": false,
    "url": "https://foxfiremanufactured.com/HomedetailCustom.asp?id=27159",
    "firstSeen": "2026-10-04",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": true,
    "prices": [
     {
@@ -620,7 +635,7 @@
    "pending": false,
    "url": "https://foxfiremanufactured.com/HomedetailCustom.asp?id=27174",
    "firstSeen": "2026-10-04",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": true,
    "prices": [
     {
@@ -683,7 +698,8 @@
     }
    ],
    "gone": false,
-   "goneDate": null
+   "goneDate": null,
+   "firstAbsent": "2026-12-15"
   },
   "620 sycamore sq": {
    "source": "Foxfire",
@@ -697,7 +713,7 @@
    "pending": false,
    "url": "https://foxfiremanufactured.com/HomedetailCustom.asp?id=27225",
    "firstSeen": "2026-10-04",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": true,
    "prices": [
     {
@@ -720,7 +736,7 @@
    "pending": false,
    "url": "https://foxfiremanufactured.com/HomedetailCustom.asp?id=27231",
    "firstSeen": "2026-10-04",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": true,
    "prices": [
     {
@@ -751,7 +767,7 @@
    "pending": false,
    "url": "https://foxfiremanufactured.com/HomedetailCustom.asp?id=27233",
    "firstSeen": "2026-10-04",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": true,
    "prices": [
     {
@@ -835,7 +851,7 @@
    "pending": false,
    "url": "https://www.suncommunities.com/florida/water-oak-country-club-estates/73577-217-hogan-dr-32159",
    "firstSeen": "2026-10-04",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": true,
    "prices": [
     {
@@ -887,7 +903,7 @@
    "pending": false,
    "url": "https://www.suncommunities.com/florida/water-oak-country-club-estates/73506-427-bemen-dr-32159",
    "firstSeen": "2026-10-04",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": true,
    "prices": [
     {
@@ -972,7 +988,7 @@
    "pending": true,
    "url": "https://www.suncommunities.com/florida/water-oak-country-club-estates/156579-494-sheehan-way-32159",
    "firstSeen": "2026-10-04",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": true,
    "prices": [
     {
@@ -1020,10 +1036,10 @@
    "year": 2004,
    "lotRent": null,
    "parking": "Carport",
-   "pending": false,
+   "pending": true,
    "url": "https://www.suncommunities.com/florida/water-oak-country-club-estates/58896-220-maple-dr-32159",
    "firstSeen": "2026-10-04",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": true,
    "prices": [
     {
@@ -1049,7 +1065,7 @@
    "pending": false,
    "url": "https://www.suncommunities.com/florida/water-oak-country-club-estates/59392-214-bradley-ln-32159",
    "firstSeen": "2026-10-04",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": true,
    "prices": [
     {
@@ -1105,7 +1121,7 @@
    "pending": true,
    "url": "https://www.suncommunities.com/florida/water-oak-country-club-estates/59553-813-e-norman-st-32159",
    "firstSeen": "2026-10-05",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": false,
    "prices": [
     {
@@ -1145,7 +1161,8 @@
    ],
    "gone": false,
    "goneDate": null,
-   "site": "WAT-0365"
+   "site": "WAT-0365",
+   "firstAbsent": "2026-12-15"
   },
   "704 water oak blvd": {
    "key": "3566803",
@@ -1161,7 +1178,7 @@
    "pending": false,
    "url": "https://www.suncommunities.com/florida/water-oak-country-club-estates/59369-704-water-oak-blvd-32159",
    "firstSeen": "2026-10-05",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": false,
    "prices": [
     {
@@ -1212,7 +1229,7 @@
    "pending": false,
    "url": "https://www.suncommunities.com/florida/water-oak-country-club-estates/58739-104-magnolia-dr-32159",
    "firstSeen": "2026-10-04",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": true,
    "prices": [
     {
@@ -1238,7 +1255,7 @@
    "pending": false,
    "url": "https://www.suncommunities.com/florida/water-oak-country-club-estates/58738-102-magnolia-dr-32159",
    "firstSeen": "2026-10-04",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": true,
    "prices": [
     {
@@ -1264,7 +1281,7 @@
    "pending": false,
    "url": "https://www.suncommunities.com/florida/water-oak-country-club-estates/59246-416-snead-dr-32159",
    "firstSeen": "2026-10-04",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": true,
    "prices": [
     {
@@ -1290,7 +1307,7 @@
    "pending": false,
    "url": "https://www.suncommunities.com/florida/water-oak-country-club-estates/58987-644-hickory-hill-32159",
    "firstSeen": "2026-10-04",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": true,
    "prices": [
     {
@@ -1320,7 +1337,7 @@
    "pending": false,
    "url": "https://www.suncommunities.com/florida/water-oak-country-club-estates/59370-706-water-oak-blvd-32159",
    "firstSeen": "2026-10-04",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": true,
    "prices": [
     {
@@ -1379,7 +1396,7 @@
    "pending": true,
    "url": "https://www.suncommunities.com/florida/water-oak-country-club-estates/58917-214-birch-st-32159",
    "firstSeen": "2026-10-04",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": true,
    "prices": [
     {
@@ -1507,7 +1524,7 @@
    "pending": false,
    "url": "https://www.suncommunities.com/florida/water-oak-country-club-estates/161288-886-byrnes-lp-32159",
    "firstSeen": "2026-10-15",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": false,
    "prices": [
     {
@@ -1533,7 +1550,7 @@
    "pending": false,
    "url": "https://www.suncommunities.com/florida/water-oak-country-club-estates/59746-962-w-norman-st-32159",
    "firstSeen": "2026-10-15",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": false,
    "prices": [
     {
@@ -1557,7 +1574,7 @@
    "pending": false,
    "url": "https://foxfiremanufactured.com/HomedetailCustom.asp?id=27243",
    "firstSeen": "2026-10-15",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": false,
    "prices": [
     {
@@ -1584,7 +1601,7 @@
    "pending": false,
    "url": "https://foxfiremanufactured.com/HomedetailCustom.asp?id=27245",
    "firstSeen": "2026-10-15",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": false,
    "prices": [
     {
@@ -1639,7 +1656,7 @@
    "pending": false,
    "url": "https://www.suncommunities.com/florida/water-oak-country-club-estates/55058-304-redbud-ln-32159",
    "firstSeen": "2026-10-22",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": false,
    "prices": [
     {
@@ -1658,7 +1675,7 @@
   "818 sutton st": {
    "source": "Foxfire",
    "address": "818 Sutton St",
-   "price": 124900,
+   "price": 123900,
    "beds": 2,
    "baths": 2,
    "sqft": 1352,
@@ -1667,16 +1684,26 @@
    "pending": false,
    "url": "https://foxfiremanufactured.com/HomedetailCustom.asp?id=27258",
    "firstSeen": "2026-10-26",
-   "lastSeen": "2026-10-26",
+   "lastSeen": "2026-12-15",
    "onAtStart": false,
    "prices": [
     {
      "date": "2026-10-26",
      "price": 124900
+    },
+    {
+     "date": "2026-12-15",
+     "price": 123900
     }
    ],
-   "gone": true,
-   "goneDate": "2026-10-29"
+   "gone": false,
+   "goneDate": null,
+   "offList": [
+    {
+     "left": "2026-10-29",
+     "back": "2026-12-15"
+    }
+   ]
   },
   "912 w norman st": {
    "source": "Foxfire",
@@ -1713,7 +1740,7 @@
    "pending": false,
    "url": "https://foxfiremanufactured.com/HomedetailCustom.asp?id=27265",
    "firstSeen": "2026-10-29",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": false,
    "prices": [
     {
@@ -1736,7 +1763,7 @@
    "pending": false,
    "url": "https://foxfiremanufactured.com/HomedetailCustom.asp?id=27262",
    "firstSeen": "2026-10-29",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": false,
    "prices": [
     {
@@ -1759,7 +1786,7 @@
    "pending": false,
    "url": "https://foxfiremanufactured.com/HomedetailCustom.asp?id=27266",
    "firstSeen": "2026-11-02",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": false,
    "prices": [
     {
@@ -1788,7 +1815,7 @@
    "pending": false,
    "url": "https://www.suncommunities.com/florida/water-oak-country-club-estates/59303-209-sanders-ln-32159",
    "firstSeen": "2026-11-05",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": false,
    "prices": [
     {
@@ -1818,7 +1845,7 @@
    "pending": false,
    "url": "https://www.suncommunities.com/florida/water-oak-country-club-estates/59387-224-bradley-ln-32159",
    "firstSeen": "2026-11-10",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": false,
    "prices": [
     {
@@ -1846,7 +1873,7 @@
    "pending": false,
    "url": "https://foxfiremanufactured.com/HomedetailCustom.asp?id=27269",
    "firstSeen": "2026-11-10",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": false,
    "prices": [
     {
@@ -1871,7 +1898,7 @@
    "pending": true,
    "url": "https://www.suncommunities.com/florida/water-oak-country-club-estates/58847-138-evergreen-ln-32159",
    "firstSeen": "2026-11-13",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": false,
    "prices": [
     {
@@ -1901,7 +1928,7 @@
    "pending": false,
    "url": "https://www.suncommunities.com/florida/water-oak-country-club-estates/59355-705-bishop-dr-32159",
    "firstSeen": "2026-11-13",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": false,
    "prices": [
     {
@@ -1925,7 +1952,7 @@
    "pending": false,
    "url": "https://foxfiremanufactured.com/HomedetailCustom.asp?id=27270",
    "firstSeen": "2026-11-17",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": false,
    "prices": [
     {
@@ -1948,7 +1975,7 @@
    "pending": false,
    "url": "https://foxfiremanufactured.com/HomedetailCustom.asp?id=27272",
    "firstSeen": "2026-11-17",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": false,
    "prices": [
     {
@@ -1971,7 +1998,7 @@
    "pending": false,
    "url": "https://foxfiremanufactured.com/HomedetailCustom.asp?id=27274",
    "firstSeen": "2026-11-17",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": false,
    "prices": [
     {
@@ -1993,7 +2020,7 @@
    "baths": 2,
    "sqft": 1352,
    "firstSeen": "2026-11-20",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": false,
    "prices": [
     {
@@ -2019,7 +2046,7 @@
    "baths": 2,
    "sqft": 1536,
    "firstSeen": "2026-11-20",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": false,
    "prices": [
     {
@@ -2041,7 +2068,7 @@
    "baths": 2,
    "sqft": 1008,
    "firstSeen": "2026-11-24",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": false,
    "prices": [
     {
@@ -2063,7 +2090,7 @@
    "baths": 2,
    "sqft": 1344,
    "firstSeen": "2026-11-24",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": false,
    "prices": [
     {
@@ -2078,14 +2105,14 @@
    "source": "Sun",
    "address": "485 Rahm Way",
    "price": 164995,
-   "pending": false,
+   "pending": true,
    "url": "https://www.suncommunities.com/florida/water-oak-country-club-estates/161280-485-rahm-way-32159",
    "site": "WAT-2971",
    "beds": 3,
    "baths": 2,
    "sqft": 1344,
    "firstSeen": "2026-11-24",
-   "lastSeen": "2026-12-08",
+   "lastSeen": "2026-12-15",
    "onAtStart": false,
    "prices": [
     {
@@ -2094,8 +2121,7 @@
     }
    ],
    "gone": false,
-   "goneDate": null,
-   "firstAbsent": "2026-12-11"
+   "goneDate": null
   },
   "725 woods dr": {
    "source": "Sun",
@@ -2108,7 +2134,7 @@
    "baths": 2,
    "sqft": 1344,
    "firstSeen": "2026-11-24",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": false,
    "prices": [
     {
@@ -2123,14 +2149,14 @@
    "source": "Sun",
    "address": "820 Byrnes Lp",
    "price": 164995,
-   "pending": false,
+   "pending": true,
    "url": "https://www.suncommunities.com/florida/water-oak-country-club-estates/161283-820-byrnes-lp-32159",
    "site": "WAT-3121",
    "beds": 3,
    "baths": 2,
    "sqft": 1344,
    "firstSeen": "2026-11-24",
-   "lastSeen": "2026-12-08",
+   "lastSeen": "2026-12-15",
    "onAtStart": false,
    "prices": [
     {
@@ -2139,8 +2165,7 @@
     }
    ],
    "gone": false,
-   "goneDate": null,
-   "firstAbsent": "2026-12-11"
+   "goneDate": null
   },
   "734 woods dr": {
    "source": "Sun",
@@ -2153,7 +2178,7 @@
    "baths": 2,
    "sqft": 1344,
    "firstSeen": "2026-11-24",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": false,
    "prices": [
     {
@@ -2175,7 +2200,7 @@
    "baths": 2,
    "sqft": 1344,
    "firstSeen": "2026-11-24",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": false,
    "prices": [
     {
@@ -2197,7 +2222,7 @@
    "baths": 2,
    "sqft": 1344,
    "firstSeen": "2026-11-24",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": false,
    "prices": [
     {
@@ -2219,7 +2244,7 @@
    "baths": 2,
    "sqft": 1248,
    "firstSeen": "2026-11-24",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": false,
    "prices": [
     {
@@ -2241,7 +2266,7 @@
    "baths": 2,
    "sqft": 1248,
    "firstSeen": "2026-11-24",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": false,
    "prices": [
     {
@@ -2263,7 +2288,7 @@
    "baths": 2,
    "sqft": 1248,
    "firstSeen": "2026-11-24",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": false,
    "prices": [
     {
@@ -2285,7 +2310,7 @@
    "baths": 2,
    "sqft": 1456,
    "firstSeen": "2026-12-04",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": false,
    "prices": [
     {
@@ -2307,7 +2332,7 @@
    "baths": 2,
    "sqft": 1800,
    "firstSeen": "2026-12-04",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": false,
    "prices": [
     {
@@ -2334,7 +2359,7 @@
    "pending": false,
    "url": "https://foxfiremanufactured.com/HomedetailCustom.asp?id=27277",
    "firstSeen": "2026-12-08",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": false,
    "prices": [
     {
@@ -2357,7 +2382,7 @@
    "pending": false,
    "url": "https://foxfiremanufactured.com/HomedetailCustom.asp?id=27281",
    "firstSeen": "2026-12-08",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": false,
    "prices": [
     {
@@ -2380,7 +2405,7 @@
    "pending": false,
    "url": "https://foxfiremanufactured.com/HomedetailCustom.asp?id=27283",
    "firstSeen": "2026-12-08",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": false,
    "prices": [
     {
@@ -2403,7 +2428,7 @@
    "pending": false,
    "url": "https://foxfiremanufactured.com/HomedetailCustom.asp?id=27285",
    "firstSeen": "2026-12-08",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": false,
    "prices": [
     {
@@ -2426,7 +2451,7 @@
    "pending": false,
    "url": "https://foxfiremanufactured.com/HomedetailCustom.asp?id=27287",
    "firstSeen": "2026-12-08",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": false,
    "prices": [
     {
@@ -2448,7 +2473,7 @@
    "baths": 2,
    "sqft": 1040,
    "firstSeen": "2026-12-11",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": false,
    "prices": [
     {
@@ -2470,7 +2495,7 @@
    "baths": 2,
    "sqft": 1344,
    "firstSeen": "2026-12-11",
-   "lastSeen": "2026-12-11",
+   "lastSeen": "2026-12-15",
    "onAtStart": false,
    "prices": [
     {
@@ -2480,11 +2505,33 @@
    ],
    "gone": false,
    "goneDate": null
+  },
+  "868 byrnes lp": {
+   "source": "Sun",
+   "address": "868 Byrnes Lp",
+   "price": 168995,
+   "pending": false,
+   "url": "https://www.suncommunities.com/florida/water-oak-country-club-estates/161274-868-byrnes-lp-32159",
+   "site": "WAT-3113",
+   "beds": 2,
+   "baths": 2,
+   "sqft": 1248,
+   "firstSeen": "2026-12-15",
+   "lastSeen": "2026-12-15",
+   "onAtStart": false,
+   "prices": [
+    {
+     "date": "2026-12-15",
+     "price": 168995
+    }
+   ],
+   "gone": false,
+   "goneDate": null
   }
  },
  "seen": {
   "Sun": {
-   "date": "2026-12-11",
+   "date": "2026-12-15",
    "ids": [
     "102 magnolia dr",
     "104 magnolia dr",
@@ -2501,9 +2548,9 @@
     "427 bemen dr",
     "461 byrnes lp",
     "479 rahm way",
+    "485 rahm way",
     "494 sheehan way",
     "513 palmer dr",
-    "532 spruce dr",
     "610 spruce dr",
     "644 hickory hill",
     "704 water oak blvd",
@@ -2514,18 +2561,20 @@
     "734 woods dr",
     "808 e norman st",
     "813 e norman st",
+    "820 byrnes lp",
     "832 byrnes lp",
     "838 byrnes lp",
     "850 byrnes lp",
     "853 thompson st",
     "856 byrnes lp",
+    "868 byrnes lp",
     "886 byrnes lp",
     "912 e norman st",
     "962 w norman st"
    ]
   },
   "Foxfire": {
-   "date": "2026-12-11",
+   "date": "2026-12-15",
    "ids": [
     "111 magnolia dr",
     "114 magnolia dr",
@@ -2538,7 +2587,6 @@
     "434 watson dr",
     "450 watson dr",
     "526 palmer dr",
-    "611 nicklaus ct",
     "620 sycamore sq",
     "621 sycamore sq",
     "626 cedar ln",
@@ -2553,6 +2601,7 @@
     "812 trevino dr",
     "815 sutton st",
     "816 trevino dr",
+    "818 sutton st",
     "921 strange st"
    ]
   }
