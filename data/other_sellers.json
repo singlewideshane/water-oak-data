@@ -198,6 +198,12 @@
    "status": "ok",
    "feed": 66,
    "others": 4
+  },
+  {
+   "date": "2026-12-16",
+   "status": "ok",
+   "feed": 62,
+   "others": 4
   }
  ],
  "homes": {
@@ -209,7 +215,7 @@
    "sellerType": "Community",
    "url": "https://www.mhvillage.com/homes/3587037",
    "firstSeen": "2026-11-15",
-   "lastSeen": "2026-12-15",
+   "lastSeen": "2026-12-16",
    "prices": [
     {
      "date": "2026-11-15",
@@ -227,7 +233,7 @@
    "sellerType": "Dealer",
    "url": "https://www.mhvillage.com/homes/3231323",
    "firstSeen": "2026-11-15",
-   "lastSeen": "2026-12-15",
+   "lastSeen": "2026-12-16",
    "prices": [
     {
      "date": "2026-11-15",
@@ -245,7 +251,7 @@
    "sellerType": "Dealer",
    "url": "https://www.mhvillage.com/homes/3521821",
    "firstSeen": "2026-11-15",
-   "lastSeen": "2026-12-15",
+   "lastSeen": "2026-12-16",
    "prices": [
     {
      "date": "2026-11-15",
@@ -263,7 +269,7 @@
    "sellerType": "Dealer",
    "url": "https://www.mhvillage.com/homes/3599061",
    "firstSeen": "2026-11-26",
-   "lastSeen": "2026-12-15",
+   "lastSeen": "2026-12-16",
    "prices": [
     {
      "date": "2026-11-26",
@@ -274,15 +280,15 @@
    "goneDate": null
   }
  },
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "pendingOnMhv": {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "addresses": [
    "747 Trevino Dr"
   ]
  },
  "sunOnMhv": {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "homes": [
    {
     "address": "853 Thompson St",
@@ -305,32 +311,12 @@
     "pending": false
    },
    {
-    "address": "832 Byrnes Lp",
-    "price": 168995,
-    "pending": false
-   },
-   {
-    "address": "850 Byrnes Lp",
-    "price": 168995,
-    "pending": false
-   },
-   {
-    "address": "728 Woods Dr",
-    "price": 167995,
-    "pending": false
-   },
-   {
-    "address": "886 Byrnes Lp",
-    "price": 167995,
-    "pending": false
-   },
-   {
     "address": "485 Rahm Way",
     "price": 164995,
     "pending": false
    },
    {
-    "address": "461 Byrnes Lp",
+    "address": "725 Woods Dr",
     "price": 164995,
     "pending": false
    },
@@ -340,17 +326,7 @@
     "pending": false
    },
    {
-    "address": "734 Woods Dr",
-    "price": 164995,
-    "pending": false
-   },
-   {
-    "address": "856 Byrnes Lp",
-    "price": 164995,
-    "pending": false
-   },
-   {
-    "address": "725 Woods Dr",
+    "address": "461 Byrnes Lp",
     "price": 164995,
     "pending": false
    },
