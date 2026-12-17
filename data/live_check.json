@@ -1,9 +1,17 @@
 {
  "note": "Weekly live check done in Shane's browser (Sun site with pending tags, RE/MAX, MHVillage, Zillow FSBO, Facebook). Used by the report and website for 8 days after 'date'.",
- "date": "2026-12-03",
+ "date": "2026-12-17",
  "pending": [
+  "494 Sheehan Way",
+  "220 Maple Dr",
+  "813 E Norman St",
   "214 Birch St",
-  "944 W Norman St"
+  "138 Evergreen Ln",
+  "485 Rahm Way",
+  "820 Byrnes Lp",
+  "838 Byrnes Lp",
+  "853 Thompson St",
+  "479 Rahm Way"
  ],
  "owner_active": [
   {
@@ -12,18 +20,8 @@
    "source": "Zillow FSBO"
   },
   {
-   "address": "402 Toskis Dr",
-   "price": 75000,
-   "source": "Zillow FSBO"
-  },
-  {
    "address": "916 E Norman St",
    "price": 84000,
-   "source": "Zillow FSBO"
-  },
-  {
-   "address": "219 Littler Ln",
-   "price": 159000,
    "source": "Zillow FSBO"
   },
   {
@@ -35,12 +33,5 @@
   }
  ],
  "facebook_leads_no_address": [],
- "facebook_duplicates": [
-  {
-   "address": "209 Sanders Ln",
-   "facebook_price": 139900,
-   "posted": "2026-10-08",
-   "note": "Address from listing photo, not post text. Already counted under the Sun sales office ($92,900)"
-  }
- ]
+ "facebook_duplicates": []
 }
