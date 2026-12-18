@@ -1,5 +1,5 @@
 {
- "date": "2026-12-12",
+ "date": "2026-12-18",
  "homes": {
   "711 e norman": {
    "address": "711 E. Norman Street",
@@ -21,7 +21,7 @@
   },
   "643 mickelson": {
    "address": "643 Mickelson Way",
-   "price": 149900,
+   "price": 144900,
    "pending": false,
    "source": "Foxfire"
   },
@@ -39,7 +39,7 @@
   },
   "812 trevino": {
    "address": "812 Trevino Dr",
-   "price": 79900,
+   "price": 77900,
    "pending": false,
    "source": "Foxfire"
   },
@@ -52,12 +52,6 @@
   "206 bradley": {
    "address": "206 Bradley Ln",
    "price": 55300,
-   "pending": false,
-   "source": "Foxfire"
-  },
-  "611 nicklaus": {
-   "address": "611 Nicklaus Ct",
-   "price": 159000,
    "pending": false,
    "source": "Foxfire"
   },
@@ -79,15 +73,117 @@
    "pending": false,
    "source": "Foxfire"
   },
+  "217 hogan": {
+   "address": "217 Hogan Dr",
+   "price": 199995,
+   "pending": false,
+   "source": "Sun"
+  },
+  "427 bemen": {
+   "address": "427 Bemen Dr",
+   "price": 169900,
+   "pending": false,
+   "source": "Sun"
+  },
+  "494 sheehan": {
+   "address": "494 Sheehan Way",
+   "price": 159995,
+   "pending": true,
+   "source": "Sun"
+  },
+  "220 maple": {
+   "address": "220 Maple Dr",
+   "price": 124995,
+   "pending": true,
+   "source": "Sun"
+  },
+  "214 bradley": {
+   "address": "214 Bradley Ln",
+   "price": 109995,
+   "pending": false,
+   "source": "Sun"
+  },
+  "813 e norman": {
+   "address": "813 E Norman St",
+   "price": 95000,
+   "pending": true,
+   "source": "Sun"
+  },
+  "704 water oak": {
+   "address": "704 Water Oak Blvd",
+   "price": 82995,
+   "pending": false,
+   "source": "Sun"
+  },
+  "104 magnolia": {
+   "address": "104 Magnolia Dr",
+   "price": 75995,
+   "pending": false,
+   "source": "Sun"
+  },
+  "102 magnolia": {
+   "address": "102 Magnolia Dr",
+   "price": 74000,
+   "pending": false,
+   "source": "Sun"
+  },
+  "416 snead": {
+   "address": "416 Snead Dr",
+   "price": 72900,
+   "pending": false,
+   "source": "Sun"
+  },
+  "644 hickory": {
+   "address": "644 Hickory Hill",
+   "price": 69000,
+   "pending": false,
+   "source": "Sun"
+  },
+  "706 water oak": {
+   "address": "706 Water Oak Blvd",
+   "price": 63874,
+   "pending": false,
+   "source": "Sun"
+  },
+  "214 birch": {
+   "address": "214 Birch St",
+   "price": 63500,
+   "pending": true,
+   "source": "Sun"
+  },
+  "886 byrnes": {
+   "address": "886 Byrnes Lp",
+   "price": 167995,
+   "pending": false,
+   "source": "Sun"
+  },
+  "962 w norman": {
+   "address": "962 W Norman St",
+   "price": 128995,
+   "pending": false,
+   "source": "Sun"
+  },
   "434 watson": {
    "address": "434 Watson Drive",
-   "price": 265000,
+   "price": 189000,
    "pending": false,
    "source": "Foxfire"
   },
   "450 watson": {
    "address": "450 WATSON DRIVE",
    "price": 289000,
+   "pending": false,
+   "source": "Foxfire"
+  },
+  "304 redbud": {
+   "address": "304 Redbud Ln",
+   "price": 124995,
+   "pending": false,
+   "source": "Sun"
+  },
+  "818 sutton": {
+   "address": "818 Sutton St",
+   "price": 123900,
    "pending": false,
    "source": "Foxfire"
   },
@@ -105,15 +201,39 @@
   },
   "921 strange": {
    "address": "921 Strange St",
-   "price": 124900,
+   "price": 122900,
    "pending": false,
    "source": "Foxfire"
+  },
+  "209 sanders": {
+   "address": "209 Sanders Ln",
+   "price": 89900,
+   "pending": false,
+   "source": "Sun"
+  },
+  "224 bradley": {
+   "address": "224 Bradley Ln",
+   "price": 115000,
+   "pending": false,
+   "source": "Sun"
   },
   "816 trevino": {
    "address": "816 Trevino Dr",
    "price": 78000,
    "pending": false,
    "source": "Foxfire"
+  },
+  "138 evergreen": {
+   "address": "138 Evergreen Ln",
+   "price": 129900,
+   "pending": true,
+   "source": "Sun"
+  },
+  "705 bishop": {
+   "address": "705 Bishop Dr",
+   "price": 97900,
+   "pending": false,
+   "source": "Sun"
   },
   "213 sanders": {
    "address": "213 Sanders Ln",
@@ -132,6 +252,96 @@
    "price": 49900,
    "pending": false,
    "source": "Foxfire"
+  },
+  "808 e norman": {
+   "address": "808 E Norman St",
+   "price": 87900,
+   "pending": false,
+   "source": "Sun"
+  },
+  "513 palmer": {
+   "address": "513 Palmer Dr",
+   "price": 189900,
+   "pending": false,
+   "source": "Sun"
+  },
+  "212 birch": {
+   "address": "212 Birch St",
+   "price": 69900,
+   "pending": false,
+   "source": "Sun"
+  },
+  "856 byrnes": {
+   "address": "856 Byrnes Lp",
+   "price": 164995,
+   "pending": false,
+   "source": "Sun"
+  },
+  "485 rahm": {
+   "address": "485 Rahm Way",
+   "price": 164995,
+   "pending": true,
+   "source": "Sun"
+  },
+  "725 woods": {
+   "address": "725 Woods Dr",
+   "price": 164995,
+   "pending": false,
+   "source": "Sun"
+  },
+  "820 byrnes": {
+   "address": "820 Byrnes Lp",
+   "price": 164995,
+   "pending": true,
+   "source": "Sun"
+  },
+  "734 woods": {
+   "address": "734 Woods Dr",
+   "price": 164995,
+   "pending": false,
+   "source": "Sun"
+  },
+  "461 byrnes": {
+   "address": "461 Byrnes Lp",
+   "price": 164995,
+   "pending": false,
+   "source": "Sun"
+  },
+  "838 byrnes": {
+   "address": "838 Byrnes Lp",
+   "price": 164995,
+   "pending": true,
+   "source": "Sun"
+  },
+  "728 woods": {
+   "address": "728 Woods Dr",
+   "price": 167995,
+   "pending": false,
+   "source": "Sun"
+  },
+  "832 byrnes": {
+   "address": "832 Byrnes Lp",
+   "price": 168995,
+   "pending": false,
+   "source": "Sun"
+  },
+  "850 byrnes": {
+   "address": "850 Byrnes Lp",
+   "price": 168995,
+   "pending": false,
+   "source": "Sun"
+  },
+  "912 e norman": {
+   "address": "912 E Norman St",
+   "price": 141995,
+   "pending": false,
+   "source": "Sun"
+  },
+  "853 thompson": {
+   "address": "853 Thompson St",
+   "price": 254995,
+   "pending": true,
+   "source": "Sun"
   },
   "815 sutton": {
    "address": "815 Sutton St",
@@ -163,219 +373,21 @@
    "pending": false,
    "source": "Foxfire"
   },
-  "853 thompson": {
-   "address": "853 Thompson St",
-   "price": 254995,
-   "pending": false,
-   "source": "Sun"
-  },
-  "217 hogan": {
-   "address": "217 Hogan Dr",
-   "price": 199995,
-   "pending": false,
-   "source": "Sun"
-  },
-  "513 palmer": {
-   "address": "513 Palmer Dr",
-   "price": 189900,
-   "pending": false,
-   "source": "Sun"
-  },
-  "427 bemen": {
-   "address": "427 Bemen Dr",
-   "price": 169900,
-   "pending": false,
-   "source": "Sun"
-  },
-  "850 byrnes": {
-   "address": "850 Byrnes Lp",
-   "price": 168995,
-   "pending": false,
-   "source": "Sun"
-  },
-  "832 byrnes": {
-   "address": "832 Byrnes Lp",
-   "price": 168995,
-   "pending": false,
-   "source": "Sun"
-  },
-  "728 woods": {
-   "address": "728 Woods Dr",
-   "price": 167995,
-   "pending": false,
-   "source": "Sun"
-  },
-  "886 byrnes": {
-   "address": "886 Byrnes Lp",
-   "price": 167995,
-   "pending": false,
-   "source": "Sun"
-  },
-  "461 byrnes": {
-   "address": "461 Byrnes Lp",
-   "price": 164995,
-   "pending": false,
-   "source": "Sun"
-  },
-  "838 byrnes": {
-   "address": "838 Byrnes Lp",
-   "price": 164995,
-   "pending": false,
-   "source": "Sun"
-  },
-  "734 woods": {
-   "address": "734 Woods Dr",
-   "price": 164995,
-   "pending": false,
-   "source": "Sun"
-  },
-  "856 byrnes": {
-   "address": "856 Byrnes Lp",
-   "price": 164995,
-   "pending": false,
-   "source": "Sun"
-  },
-  "725 woods": {
-   "address": "725 Woods Dr",
-   "price": 164995,
-   "pending": false,
-   "source": "Sun"
-  },
-  "494 sheehan": {
-   "address": "494 Sheehan Way",
-   "price": 159995,
-   "pending": false,
-   "source": "Sun"
-  },
-  "912 e norman": {
-   "address": "912 E Norman St",
-   "price": 141995,
-   "pending": false,
-   "source": "Sun"
-  },
-  "138 evergreen": {
-   "address": "138 Evergreen Ln",
-   "price": 129900,
-   "pending": false,
-   "source": "Sun"
-  },
-  "962 w norman": {
-   "address": "962 W Norman St",
-   "price": 128995,
-   "pending": false,
-   "source": "Sun"
-  },
-  "220 maple": {
-   "address": "220 Maple Dr",
-   "price": 124995,
-   "pending": false,
-   "source": "Sun"
-  },
-  "304 redbud": {
-   "address": "304 Redbud Ln",
-   "price": 124995,
-   "pending": false,
-   "source": "Sun"
-  },
-  "224 bradley": {
-   "address": "224 Bradley Ln",
-   "price": 115000,
-   "pending": false,
-   "source": "Sun"
-  },
-  "214 bradley": {
-   "address": "214 Bradley Ln",
-   "price": 109995,
-   "pending": false,
-   "source": "Sun"
-  },
-  "705 bishop": {
-   "address": "705 Bishop Dr",
-   "price": 97900,
-   "pending": false,
-   "source": "Sun"
-  },
-  "479 rahm": {
-   "address": "479 Rahm Way",
-   "price": 96995,
-   "pending": false,
-   "source": "Sun"
-  },
-  "813 e norman": {
-   "address": "813 E Norman St",
-   "price": 95000,
-   "pending": false,
-   "source": "Sun"
-  },
-  "209 sanders": {
-   "address": "209 Sanders Ln",
-   "price": 89900,
-   "pending": false,
-   "source": "Sun"
-  },
-  "808 e norman": {
-   "address": "808 E Norman St",
-   "price": 87900,
-   "pending": false,
-   "source": "Sun"
-  },
-  "704 water oak": {
-   "address": "704 Water Oak Blvd",
-   "price": 82995,
-   "pending": false,
-   "source": "Sun"
-  },
   "610 spruce": {
    "address": "610 Spruce Dr",
    "price": 79900,
    "pending": false,
    "source": "Sun"
   },
-  "532 spruce": {
-   "address": "532 Spruce Dr",
-   "price": 79900,
-   "pending": false,
+  "479 rahm": {
+   "address": "479 Rahm Way",
+   "price": 96995,
+   "pending": true,
    "source": "Sun"
   },
-  "104 magnolia": {
-   "address": "104 Magnolia Dr",
-   "price": 75995,
-   "pending": false,
-   "source": "Sun"
-  },
-  "102 magnolia": {
-   "address": "102 Magnolia Dr",
-   "price": 74000,
-   "pending": false,
-   "source": "Sun"
-  },
-  "416 snead": {
-   "address": "416 Snead Dr",
-   "price": 72900,
-   "pending": false,
-   "source": "Sun"
-  },
-  "212 birch": {
-   "address": "212 Birch St",
-   "price": 69900,
-   "pending": false,
-   "source": "Sun"
-  },
-  "644 hickory": {
-   "address": "644 Hickory Hill",
-   "price": 69000,
-   "pending": false,
-   "source": "Sun"
-  },
-  "706 water oak": {
-   "address": "706 Water Oak Blvd",
-   "price": 63874,
-   "pending": false,
-   "source": "Sun"
-  },
-  "214 birch": {
-   "address": "214 Birch St",
-   "price": 63500,
+  "868 byrnes": {
+   "address": "868 Byrnes Lp",
+   "price": 168995,
    "pending": false,
    "source": "Sun"
   },
@@ -420,6 +432,12 @@
    "price": 70000,
    "pending": false,
    "source": "Zillow FSBO"
+  },
+  "444 snead": {
+   "address": "444 Snead Dr",
+   "price": 157000,
+   "pending": false,
+   "source": "Facebook FSBO"
   }
  }
 }
