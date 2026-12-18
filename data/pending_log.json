@@ -89,6 +89,54 @@
    "price": 95000,
    "source": "Sun",
    "date": "2026-12-04"
+  },
+  "494 sheehan": {
+   "address": "494 Sheehan Way",
+   "price": 159995,
+   "source": "Sun",
+   "date": "2026-12-18"
+  },
+  "220 maple": {
+   "address": "220 Maple Dr",
+   "price": 124995,
+   "source": "Sun",
+   "date": "2026-12-18"
+  },
+  "138 evergreen": {
+   "address": "138 Evergreen Ln",
+   "price": 129900,
+   "source": "Sun",
+   "date": "2026-12-18"
+  },
+  "485 rahm": {
+   "address": "485 Rahm Way",
+   "price": 164995,
+   "source": "Sun",
+   "date": "2026-12-18"
+  },
+  "820 byrnes": {
+   "address": "820 Byrnes Lp",
+   "price": 164995,
+   "source": "Sun",
+   "date": "2026-12-18"
+  },
+  "838 byrnes": {
+   "address": "838 Byrnes Lp",
+   "price": 164995,
+   "source": "Sun",
+   "date": "2026-12-18"
+  },
+  "853 thompson": {
+   "address": "853 Thompson St",
+   "price": 254995,
+   "source": "Sun",
+   "date": "2026-12-18"
+  },
+  "479 rahm": {
+   "address": "479 Rahm Way",
+   "price": 96995,
+   "source": "Sun",
+   "date": "2026-12-18"
   }
  }
 }
