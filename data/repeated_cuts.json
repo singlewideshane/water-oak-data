@@ -24,6 +24,18 @@
   "dom": null
  },
  {
+  "address": "434 Watson Drive",
+  "source": "Foxfire",
+  "stableId": "27243",
+  "originalAsk": 279000,
+  "currentAsk": 189000,
+  "reductionCount": 2,
+  "totalDollars": 90000,
+  "percent": 0.3225806451612903,
+  "status": "active",
+  "dom": null
+ },
+ {
   "address": "678 Cedar La",
   "source": "Foxfire",
   "stableId": "27159",
@@ -56,6 +68,18 @@
   "reductionCount": 2,
   "totalDollars": 7000,
   "percent": 0.08484848484848485,
+  "status": "active",
+  "dom": null
+ },
+ {
+  "address": "921 Strange St",
+  "source": "Foxfire",
+  "stableId": "27266",
+  "originalAsk": 132500,
+  "currentAsk": 122900,
+  "reductionCount": 2,
+  "totalDollars": 9600,
+  "percent": 0.07245283018867925,
   "status": "active",
   "dom": null
  }
