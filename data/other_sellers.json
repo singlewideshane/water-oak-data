@@ -222,6 +222,12 @@
    "status": "ok",
    "feed": 70,
    "others": 4
+  },
+  {
+   "date": "2026-12-19",
+   "status": "ok",
+   "feed": 70,
+   "others": 4
   }
  ],
  "homes": {
@@ -229,11 +235,11 @@
    "address": "508 Palmer Drive",
    "price": 114000,
    "status": "active",
-   "seller": "Pamela O'Grady Four Star Homes",
+   "seller": "unknown",
    "sellerType": "Community",
    "url": "https://www.mhvillage.com/homes/3587037",
    "firstSeen": "2026-11-15",
-   "lastSeen": "2026-12-18",
+   "lastSeen": "2026-12-19",
    "prices": [
     {
      "date": "2026-11-15",
@@ -247,11 +253,11 @@
    "address": "709 Sutton Street Lot 2504",
    "price": 77777,
    "status": "active",
-   "seller": "GINA FERGUSON Right Realty Connection, Inc.",
+   "seller": "unknown",
    "sellerType": "Dealer",
    "url": "https://www.mhvillage.com/homes/3231323",
    "firstSeen": "2026-11-15",
-   "lastSeen": "2026-12-18",
+   "lastSeen": "2026-12-19",
    "prices": [
     {
      "date": "2026-11-15",
@@ -265,11 +271,11 @@
    "address": "208 Magnolia Drive",
    "price": 64900,
    "status": "active",
-   "seller": "Geoffrey Chernault Right Realty Connection, Inc.",
+   "seller": "unknown",
    "sellerType": "Dealer",
    "url": "https://www.mhvillage.com/homes/3521821",
    "firstSeen": "2026-11-15",
-   "lastSeen": "2026-12-18",
+   "lastSeen": "2026-12-19",
    "prices": [
     {
      "date": "2026-11-15",
@@ -283,11 +289,11 @@
    "address": "529 Spruce Drive",
    "price": 69900,
    "status": "active",
-   "seller": "LISA HANSON/ANGEL O'BRIEN Right Realty Connection, Inc.",
+   "seller": "unknown",
    "sellerType": "Dealer",
    "url": "https://www.mhvillage.com/homes/3599061",
    "firstSeen": "2026-11-26",
-   "lastSeen": "2026-12-18",
+   "lastSeen": "2026-12-19",
    "prices": [
     {
      "date": "2026-11-26",
@@ -298,15 +304,15 @@
    "goneDate": null
   }
  },
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "pendingOnMhv": {
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "addresses": [
    "747 Trevino Dr"
   ]
  },
  "sunOnMhv": {
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "homes": [
    {
     "address": "853 Thompson St",
