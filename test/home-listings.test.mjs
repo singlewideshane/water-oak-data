@@ -34,10 +34,10 @@ test('section goes right before "Why I built this"; nothing else changes; safe t
   assert.equal(addHomeSection(r.html).html, r.html);
 });
 
-test('only the 219 Littler card opens its MLS public view', () => {
-  const s = homeSection();
-  assert.equal(s.split('class="hl-card hl-link"').length - 1, 1);
-  const a = s.slice(s.indexOf('<a class="hl-card hl-link"'), s.indexOf('</a>', s.indexOf('<a class="hl-card hl-link"')));
-  assert.ok(a.includes('tchreq=5MEA6PAF4M73KT5AXFMVGYKVIM&amp;mp'));
-  assert.ok(a.includes('219 Littler Ln.') && !a.includes('916 E. Norman') && !a.includes('725 Sutton'));
+test('each for-sale card opens its own MLS public view; Sold card is not a link', () => {
+  const links = homeSection().split('<a class="hl-card hl-link"').slice(1).map(x => x.slice(0, x.indexOf('</a>')));
+  assert.equal(links.length, 2);
+  assert.ok(links[0].includes('AXBIVC2KYIU&amp;mp') && links[0].includes('916 E. Norman St.'));
+  assert.ok(links[1].includes('AXFMVGYKVIM&amp;mp') && links[1].includes('219 Littler Ln.'));
+  assert.ok(links.every(a => !a.includes('725 Sutton')));
 });
