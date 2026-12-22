@@ -9,7 +9,7 @@ const home = fs.readFileSync(NEW_HOME, 'utf8');
 test('cards say exactly what Shane approved (Dec 11, 2026)', () => {
   const s = homeSection();
   for (const t of ['Homes for Sale', '$84,000', '916 E. Norman St.', '3 bed · 2.5 bath · 1,568 sq ft',
-    '$159,000', '219 Littler Ln.', '2 bed · 2 bath · 1,456 sq ft', 'Two-car garage',
+    '$165,000', '219 Littler Ln.', '2 bed · 2 bath · 1,456 sq ft', 'Two-car garage',
     '725 Sutton Street', 'From listed to pending in just <b>63 days</b>.', '<span class="hl-sold">Sold</span>'])
     assert.ok(s.includes(t), `missing "${t}"`);
   assert.equal(CARDS.length, 3);
@@ -19,7 +19,7 @@ test('cards say exactly what Shane approved (Dec 11, 2026)', () => {
 test('each photo is on its own card and exists, shown whole (no cropping)', () => {
   const s = homeSection();
   for (const f of PHOTOS) assert.ok(fs.existsSync(new URL(`../website/home-listings/${f}`, import.meta.url)), f);
-  const order = ['916-e-norman.jpg', '$84,000', '219-littler.jpg', '$159,000', '725-sutton-sold.jpg', '725 Sutton Street'].map(t => s.indexOf(t));
+  const order = ['916-e-norman.jpg', '$84,000', '219-littler.jpg', '$165,000', '725-sutton-sold.jpg', '725 Sutton Street'].map(t => s.indexOf(t));
   assert.deepEqual([...order].sort((a, b) => a - b), order);
   assert.ok(!/object-fit:\s*cover/.test(s));
 });

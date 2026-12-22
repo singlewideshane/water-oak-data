@@ -1,7 +1,7 @@
 // "Homes for Sale" cards (approved by Shane Dec 11, 2026 from the mockup).
 // Runs on the freshly copied LIVE site (after life-changes.mjs): adds the section right before
 // "Why I built this" on the homepage, with three cards: 916 E. Norman ($84,000), 219 Littler
-// ($159,000, two-car garage) and 725 Sutton (Sold, red pill). Photos are shown whole, not cropped.
+// ($165,000, two-car garage) and 725 Sutton (Sold, red pill). Photos are shown whole, not cropped.
 // Stops (no deploy) if the homepage isn't as expected. Safe to re-run.
 // Dec 13, 2026: specialist line above the heading and buyer lines added under the cards (Shane's wording), in the card fonts.
 // Undo: Netlify > Deploys > pick the previous deploy > "Publish deploy".
@@ -16,7 +16,7 @@ export const WHY = '<section aria-labelledby="story-title" class="neighbor story
 
 export const CARDS = [
   { photo: '916-e-norman.jpg', w: 1200, h: 900, alt: '916 E. Norman St. in Water Oak', price: '$84,000', addr: '916 E. Norman St.', facts: ['3 bed · 2.5 bath · 1,568 sq ft'] },
-  { photo: '219-littler.jpg', w: 1200, h: 900, alt: '219 Littler Ln. in Water Oak', price: '$159,000', addr: '219 Littler Ln.', facts: ['2 bed · 2 bath · 1,456 sq ft'], tag: 'Two-car garage' },
+  { photo: '219-littler.jpg', w: 1200, h: 900, alt: '219 Littler Ln. in Water Oak', price: '$165,000', addr: '219 Littler Ln.', facts: ['2 bed · 2 bath · 1,456 sq ft'], tag: 'Two-car garage' },
   { photo: '725-sutton-sold.jpg', w: 900, h: 1200, alt: 'Living room at 725 Sutton St. in Water Oak', sold: true, price: 'SOLD', addr: '725 Sutton Street',
     facts: ['From listed to pending in just <b>63 days</b>.'] },
 ];
