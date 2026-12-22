@@ -16,20 +16,22 @@ export const WHY = '<section aria-labelledby="story-title" class="neighbor story
 
 export const CARDS = [
   { photo: '916-e-norman.jpg', w: 1200, h: 900, alt: '916 E. Norman St. in Water Oak', price: '$84,000', addr: '916 E. Norman St.', facts: ['3 bed · 2.5 bath · 1,568 sq ft'] },
-  { photo: '219-littler.jpg', w: 1200, h: 900, alt: '219 Littler Ln. in Water Oak', price: '$165,000', addr: '219 Littler Ln.', facts: ['2 bed · 2 bath · 1,456 sq ft'], tag: 'Two-car garage' },
+  { photo: '219-littler.jpg', w: 1200, h: 900, alt: '219 Littler Ln. in Water Oak', price: '$165,000', addr: '219 Littler Ln.', facts: ['2 bed · 2 bath · 1,456 sq ft'], tag: 'Two-car garage',
+    link: 'https://www.mystatemls.com/?tchreq=5MEA6PAF4M73KT5AXFMVGYKVIM&amp;mp' },
   { photo: '725-sutton-sold.jpg', w: 900, h: 1200, alt: 'Living room at 725 Sutton St. in Water Oak', sold: true, price: 'SOLD', addr: '725 Sutton Street',
     facts: ['From listed to pending in just <b>63 days</b>.'] },
 ];
 
 export function homeSection() {
-  const cards = CARDS.map(c => `<div class="hl-card"><div class="hl-photo"><img src="/assets/${c.photo}" alt="${c.alt}" loading="lazy" width="${c.w}" height="${c.h}">${c.sold ? '<span class="hl-sold">Sold</span>' : ''}</div><div class="hl-body">
-<p class="hl-price${c.sold ? ' hl-price-sold' : ''}">${c.price}</p><p class="hl-addr">${c.addr}</p>${c.facts.map(f => `<p class="hl-facts">${f}</p>`).join('')}${c.tag ? `<span class="hl-tag">${c.tag}</span>` : ''}</div></div>`).join('\n');
+  const cards = CARDS.map(c => `${c.link ? `<a class="hl-card hl-link" href="${c.link}" target="_blank" rel="noopener">` : '<div class="hl-card">'}<div class="hl-photo"><img src="/assets/${c.photo}" alt="${c.alt}" loading="lazy" width="${c.w}" height="${c.h}">${c.sold ? '<span class="hl-sold">Sold</span>' : ''}</div><div class="hl-body">
+<p class="hl-price${c.sold ? ' hl-price-sold' : ''}">${c.price}</p><p class="hl-addr">${c.addr}</p>${c.facts.map(f => `<p class="hl-facts">${f}</p>`).join('')}${c.tag ? `<span class="hl-tag">${c.tag}</span>` : ''}</div>${c.link ? '</a>' : '</div>'}`).join('\n');
   return `<section ${HOME_MARK} class="hl" aria-labelledby="hl-title">
 <style>
 .hl{position:relative;z-index:2;background:#F6F1E7;color:#23211D;padding:84px 22px 96px;text-align:center}
 .hl h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:clamp(44px,5vw,58px);line-height:1.1;color:#1C1B18;margin:0 0 48px;text-shadow:none}
 .hl-grid{display:flex;gap:40px;justify-content:center;align-items:flex-start;flex-wrap:wrap;max-width:1240px;margin:0 auto}
 .hl-card{width:360px;max-width:100%;background:#FBF8F2;border:2px solid rgba(122,92,34,.28);border-radius:6px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+.hl a.hl-link{display:block;color:inherit;text-decoration:none}
 .hl-photo{position:relative}
 .hl-photo img{display:block;width:100%;height:auto}
 .hl-sold{position:absolute;top:18px;left:18px;background:#C62828;color:#fff;font:600 20px/1 Lexend,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:9px 22px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.25)}
