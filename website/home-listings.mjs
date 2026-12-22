@@ -15,7 +15,8 @@ export const PHOTOS = ['916-e-norman.jpg', '219-littler.jpg', '725-sutton-sold.j
 export const WHY = '<section aria-labelledby="story-title" class="neighbor story why" id="why">';
 
 export const CARDS = [
-  { photo: '916-e-norman.jpg', w: 1200, h: 900, alt: '916 E. Norman St. in Water Oak', price: '$84,000', addr: '916 E. Norman St.', facts: ['3 bed · 2.5 bath · 1,568 sq ft'] },
+  { photo: '916-e-norman.jpg', w: 1200, h: 900, alt: '916 E. Norman St. in Water Oak', price: '$84,000', addr: '916 E. Norman St.', facts: ['3 bed · 2.5 bath · 1,568 sq ft'],
+    link: 'https://www.mystatemls.com/?tchreq=5MEA6PAF4M73KT5AXBIVC2KYIU&amp;mp' },
   { photo: '219-littler.jpg', w: 1200, h: 900, alt: '219 Littler Ln. in Water Oak', price: '$165,000', addr: '219 Littler Ln.', facts: ['2 bed · 2 bath · 1,456 sq ft'], tag: 'Two-car garage',
     link: 'https://www.mystatemls.com/?tchreq=5MEA6PAF4M73KT5AXFMVGYKVIM&amp;mp' },
   { photo: '725-sutton-sold.jpg', w: 900, h: 1200, alt: 'Living room at 725 Sutton St. in Water Oak', sold: true, price: 'SOLD', addr: '725 Sutton Street',
