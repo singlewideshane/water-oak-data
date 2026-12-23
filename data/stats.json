@@ -692,6 +692,22 @@
     "2026-12-20": 1
    },
    "changes": []
+  },
+  {
+   "address": "219 Littler Ln",
+   "status": "active",
+   "listDate": "2026-12-23",
+   "listPrice": 165000,
+   "priceHistory": [],
+   "contractDate": "",
+   "contractPrice": "",
+   "soldDate": "",
+   "soldPrice": "",
+   "offDate": "",
+   "views": [],
+   "calls": {},
+   "showings": {},
+   "changes": []
   }
  ]
 }
