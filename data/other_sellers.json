@@ -246,6 +246,12 @@
    "status": "ok",
    "feed": 70,
    "others": 4
+  },
+  {
+   "date": "2026-12-23",
+   "status": "ok",
+   "feed": 70,
+   "others": 5
   }
  ],
  "homes": {
@@ -257,7 +263,7 @@
    "sellerType": "Community",
    "url": "https://www.mhvillage.com/homes/3587037",
    "firstSeen": "2026-11-15",
-   "lastSeen": "2026-12-22",
+   "lastSeen": "2026-12-23",
    "prices": [
     {
      "date": "2026-11-15",
@@ -275,7 +281,7 @@
    "sellerType": "Dealer",
    "url": "https://www.mhvillage.com/homes/3231323",
    "firstSeen": "2026-11-15",
-   "lastSeen": "2026-12-22",
+   "lastSeen": "2026-12-23",
    "prices": [
     {
      "date": "2026-11-15",
@@ -293,7 +299,7 @@
    "sellerType": "Dealer",
    "url": "https://www.mhvillage.com/homes/3521821",
    "firstSeen": "2026-11-15",
-   "lastSeen": "2026-12-22",
+   "lastSeen": "2026-12-23",
    "prices": [
     {
      "date": "2026-11-15",
@@ -311,7 +317,7 @@
    "sellerType": "Dealer",
    "url": "https://www.mhvillage.com/homes/3599061",
    "firstSeen": "2026-11-26",
-   "lastSeen": "2026-12-22",
+   "lastSeen": "2026-12-23",
    "prices": [
     {
      "date": "2026-11-26",
@@ -320,17 +326,35 @@
    ],
    "gone": false,
    "goneDate": null
+  },
+  "402 teakwood": {
+   "address": "402 Teakwood Trail",
+   "price": 56900,
+   "status": "active",
+   "seller": "unknown",
+   "sellerType": "Dealer",
+   "url": "https://www.mhvillage.com/homes/3610743",
+   "firstSeen": "2026-12-23",
+   "lastSeen": "2026-12-23",
+   "prices": [
+    {
+     "date": "2026-12-23",
+     "price": 56900
+    }
+   ],
+   "gone": false,
+   "goneDate": null
   }
  },
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "pendingOnMhv": {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "addresses": [
    "747 Trevino Dr"
   ]
  },
  "sunOnMhv": {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "homes": [
    {
     "address": "853 Thompson St",
@@ -353,6 +377,11 @@
     "pending": false
    },
    {
+    "address": "832 Byrnes Lp",
+    "price": 168995,
+    "pending": false
+   },
+   {
     "address": "850 Byrnes Lp",
     "price": 168995,
     "pending": false
@@ -363,17 +392,12 @@
     "pending": false
    },
    {
-    "address": "832 Byrnes Lp",
-    "price": 168995,
-    "pending": false
-   },
-   {
-    "address": "886 Byrnes Lp",
+    "address": "728 Woods Dr",
     "price": 167995,
     "pending": false
    },
    {
-    "address": "728 Woods Dr",
+    "address": "886 Byrnes Lp",
     "price": 167995,
     "pending": false
    },
@@ -393,7 +417,7 @@
     "pending": false
    },
    {
-    "address": "461 Byrnes Lp",
+    "address": "725 Woods Dr",
     "price": 164995,
     "pending": false
    },
@@ -403,7 +427,7 @@
     "pending": false
    },
    {
-    "address": "725 Woods Dr",
+    "address": "461 Byrnes Lp",
     "price": 164995,
     "pending": false
    },
@@ -433,11 +457,6 @@
     "pending": false
    },
    {
-    "address": "220 Maple Dr",
-    "price": 124995,
-    "pending": false
-   },
-   {
     "address": "304 Redbud Ln",
     "price": 124995,
     "pending": false
@@ -448,8 +467,8 @@
     "pending": false
    },
    {
-    "address": "214 Bradley Ln",
-    "price": 109995,
+    "address": "220 Maple Dr",
+    "price": 124995,
     "pending": false
    },
    {
