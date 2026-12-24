@@ -31,14 +31,6 @@
    "posted": "2026-11-11"
   }
  ],
- "facebook_leads_no_address": [
-  {
-   "address": "no address",
-   "price": 68000,
-   "source": "Facebook FSBO",
-   "posted": "2026-12-20",
-   "link": ""
-  }
- ],
+ "facebook_leads_no_address": [],
  "facebook_duplicates": []
 }
