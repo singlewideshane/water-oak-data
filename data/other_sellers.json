@@ -252,6 +252,12 @@
    "status": "ok",
    "feed": 70,
    "others": 5
+  },
+  {
+   "date": "2026-12-24",
+   "status": "ok",
+   "feed": 70,
+   "others": 5
   }
  ],
  "homes": {
@@ -263,7 +269,7 @@
    "sellerType": "Community",
    "url": "https://www.mhvillage.com/homes/3587037",
    "firstSeen": "2026-11-15",
-   "lastSeen": "2026-12-23",
+   "lastSeen": "2026-12-24",
    "prices": [
     {
      "date": "2026-11-15",
@@ -281,7 +287,7 @@
    "sellerType": "Dealer",
    "url": "https://www.mhvillage.com/homes/3231323",
    "firstSeen": "2026-11-15",
-   "lastSeen": "2026-12-23",
+   "lastSeen": "2026-12-24",
    "prices": [
     {
      "date": "2026-11-15",
@@ -299,7 +305,7 @@
    "sellerType": "Dealer",
    "url": "https://www.mhvillage.com/homes/3521821",
    "firstSeen": "2026-11-15",
-   "lastSeen": "2026-12-23",
+   "lastSeen": "2026-12-24",
    "prices": [
     {
      "date": "2026-11-15",
@@ -317,7 +323,7 @@
    "sellerType": "Dealer",
    "url": "https://www.mhvillage.com/homes/3599061",
    "firstSeen": "2026-11-26",
-   "lastSeen": "2026-12-23",
+   "lastSeen": "2026-12-24",
    "prices": [
     {
      "date": "2026-11-26",
@@ -335,7 +341,7 @@
    "sellerType": "Dealer",
    "url": "https://www.mhvillage.com/homes/3610743",
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-23",
+   "lastSeen": "2026-12-24",
    "prices": [
     {
      "date": "2026-12-23",
@@ -346,15 +352,15 @@
    "goneDate": null
   }
  },
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "pendingOnMhv": {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "addresses": [
    "747 Trevino Dr"
   ]
  },
  "sunOnMhv": {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "homes": [
    {
     "address": "853 Thompson St",
@@ -468,7 +474,7 @@
    },
    {
     "address": "220 Maple Dr",
-    "price": 124995,
+    "price": 114995,
     "pending": false
    },
    {
