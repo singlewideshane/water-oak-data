@@ -36,6 +36,18 @@
   "dom": null
  },
  {
+  "address": "450 WATSON DRIVE",
+  "source": "Foxfire",
+  "stableId": "27245",
+  "originalAsk": 299900,
+  "currentAsk": 275000,
+  "reductionCount": 2,
+  "totalDollars": 24900,
+  "percent": 0.08302767589196398,
+  "status": "active",
+  "dom": null
+ },
+ {
   "address": "678 Cedar La",
   "source": "Foxfire",
   "stableId": "27159",
