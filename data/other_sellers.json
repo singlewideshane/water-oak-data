@@ -258,6 +258,12 @@
    "status": "ok",
    "feed": 70,
    "others": 5
+  },
+  {
+   "date": "2026-12-25",
+   "status": "ok",
+   "feed": 69,
+   "others": 5
   }
  ],
  "homes": {
@@ -269,7 +275,7 @@
    "sellerType": "Community",
    "url": "https://www.mhvillage.com/homes/3587037",
    "firstSeen": "2026-11-15",
-   "lastSeen": "2026-12-24",
+   "lastSeen": "2026-12-25",
    "prices": [
     {
      "date": "2026-11-15",
@@ -287,7 +293,7 @@
    "sellerType": "Dealer",
    "url": "https://www.mhvillage.com/homes/3231323",
    "firstSeen": "2026-11-15",
-   "lastSeen": "2026-12-24",
+   "lastSeen": "2026-12-25",
    "prices": [
     {
      "date": "2026-11-15",
@@ -305,7 +311,7 @@
    "sellerType": "Dealer",
    "url": "https://www.mhvillage.com/homes/3521821",
    "firstSeen": "2026-11-15",
-   "lastSeen": "2026-12-24",
+   "lastSeen": "2026-12-25",
    "prices": [
     {
      "date": "2026-11-15",
@@ -323,7 +329,7 @@
    "sellerType": "Dealer",
    "url": "https://www.mhvillage.com/homes/3599061",
    "firstSeen": "2026-11-26",
-   "lastSeen": "2026-12-24",
+   "lastSeen": "2026-12-25",
    "prices": [
     {
      "date": "2026-11-26",
@@ -341,7 +347,7 @@
    "sellerType": "Dealer",
    "url": "https://www.mhvillage.com/homes/3610743",
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-24",
+   "lastSeen": "2026-12-25",
    "prices": [
     {
      "date": "2026-12-23",
@@ -352,16 +358,19 @@
    "goneDate": null
   }
  },
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "pendingOnMhv": {
-  "date": "2026-12-24",
-  "addresses": [
-   "747 Trevino Dr"
-  ]
+  "date": "2026-12-25",
+  "addresses": []
  },
  "sunOnMhv": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "homes": [
+   {
+    "address": "214 Birch St",
+    "price": 63500,
+    "pending": false
+   },
    {
     "address": "853 Thompson St",
     "price": 254995,
@@ -383,17 +392,17 @@
     "pending": false
    },
    {
-    "address": "832 Byrnes Lp",
-    "price": 168995,
-    "pending": false
-   },
-   {
     "address": "850 Byrnes Lp",
     "price": 168995,
     "pending": false
    },
    {
     "address": "868 Byrnes Lp",
+    "price": 168995,
+    "pending": false
+   },
+   {
+    "address": "832 Byrnes Lp",
     "price": 168995,
     "pending": false
    },
@@ -540,11 +549,6 @@
    {
     "address": "706 Water Oak Blvd",
     "price": 63874,
-    "pending": false
-   },
-   {
-    "address": "214 Birch St",
-    "price": 63500,
     "pending": false
    }
   ]
