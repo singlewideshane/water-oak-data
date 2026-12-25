@@ -1,5 +1,5 @@
 {
- "date": "2026-12-18",
+ "date": "2026-12-25",
  "homes": {
   "711 e norman": {
    "address": "711 E. Norman Street",
@@ -93,8 +93,8 @@
   },
   "220 maple": {
    "address": "220 Maple Dr",
-   "price": 124995,
-   "pending": true,
+   "price": 114995,
+   "pending": false,
    "source": "Sun"
   },
   "214 bradley": {
@@ -165,13 +165,13 @@
   },
   "434 watson": {
    "address": "434 Watson Drive",
-   "price": 189000,
+   "price": 179000,
    "pending": false,
    "source": "Foxfire"
   },
   "450 watson": {
    "address": "450 WATSON DRIVE",
-   "price": 289000,
+   "price": 275000,
    "pending": false,
    "source": "Foxfire"
   },
@@ -190,12 +190,6 @@
   "646 hickory": {
    "address": "646 Hickory Hill",
    "price": 64900,
-   "pending": false,
-   "source": "Foxfire"
-  },
-  "114 magnolia": {
-   "address": "114 Magnolia Dr",
-   "price": 79900,
    "pending": false,
    "source": "Foxfire"
   },
@@ -289,12 +283,6 @@
    "pending": false,
    "source": "Sun"
   },
-  "820 byrnes": {
-   "address": "820 Byrnes Lp",
-   "price": 164995,
-   "pending": true,
-   "source": "Sun"
-  },
   "734 woods": {
    "address": "734 Woods Dr",
    "price": 164995,
@@ -343,12 +331,6 @@
    "pending": true,
    "source": "Sun"
   },
-  "815 sutton": {
-   "address": "815 Sutton St",
-   "price": 69900,
-   "pending": false,
-   "source": "Foxfire"
-  },
   "526 palmer": {
    "address": "526 Palmer Dr",
    "price": 59900,
@@ -391,6 +373,12 @@
    "pending": false,
    "source": "Sun"
   },
+  "916 zoeller": {
+   "address": "916 Zoeller St",
+   "price": 125995,
+   "pending": true,
+   "source": "Sun"
+  },
   "508 palmer": {
    "address": "508 Palmer Drive",
    "price": 114000,
@@ -415,15 +403,21 @@
    "pending": false,
    "source": "MHVillage"
   },
-  "747 trevino": {
-   "address": "747 Trevino Dr",
-   "price": null,
-   "pending": true,
+  "402 teakwood": {
+   "address": "402 Teakwood Trail",
+   "price": 56900,
+   "pending": false,
    "source": "MHVillage"
   },
   "916 e norman": {
    "address": "916 E. Norman St",
    "price": 84000,
+   "pending": false,
+   "source": "Shane"
+  },
+  "219 littler": {
+   "address": "219 Littler Ln",
+   "price": 165000,
    "pending": false,
    "source": "Shane"
   },
@@ -438,6 +432,12 @@
    "price": 157000,
    "pending": false,
    "source": "Facebook FSBO"
+  },
+  "820 byrnes": {
+   "address": "820 Byrnes Lp",
+   "price": null,
+   "pending": true,
+   "source": "Live check"
   }
  }
 }
