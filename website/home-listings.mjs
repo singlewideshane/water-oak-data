@@ -1,6 +1,6 @@
 // "Homes for Sale" cards (approved by Shane Dec 11, 2026 from the mockup).
 // Runs on the freshly copied LIVE site (after life-changes.mjs): adds the section right before
-// "Why I built this" on the homepage, with three cards: 916 E. Norman ($84,000), 219 Littler
+// "Why I built this" on the homepage, with four cards (118 E. Pine, $87,900, added Dec 26): 916 E. Norman ($84,000), 219 Littler
 // ($165,000, two-car garage) and 725 Sutton (Sold, red pill). Photos are shown whole, not cropped.
 // Stops (no deploy) if the homepage isn't as expected. Safe to re-run.
 // Dec 13, 2026: specialist line above the heading and buyer lines added under the cards (Shane's wording), in the card fonts.
@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const HOME_MARK = 'id="homes-listed"';
-export const PHOTOS = ['916-e-norman.jpg', '219-littler.jpg', '725-sutton-sold.jpg'];
+export const PHOTOS = ['916-e-norman.jpg', '219-littler.jpg', '118-e-pine.jpg', '725-sutton-sold.jpg'];
 export const WHY = '<section aria-labelledby="story-title" class="neighbor story why" id="why">';
 
 export const CARDS = [
@@ -19,6 +19,7 @@ export const CARDS = [
     link: 'https://www.mystatemls.com/?tchreq=5MEA6PAF4M73KT5AXBIVC2KYIU&amp;mp' },
   { photo: '219-littler.jpg', w: 1200, h: 900, alt: '219 Littler Ln. in Water Oak', price: '$165,000', addr: '219 Littler Ln.', facts: ['2 bed · 2 bath · 1,456 sq ft'], tag: 'Two-car garage',
     link: 'https://www.mystatemls.com/?tchreq=5MEA6PAF4M73KT5AXFMVGYKVIM&amp;mp' },
+  { photo: '118-e-pine.jpg', w: 1200, h: 974, alt: 'Living room at 118 E. Pine Dr. in Water Oak', price: '$87,900', addr: '118 E. Pine Dr.', facts: ['2 bed · 2 bath · 1,092 sq ft'] },
   { photo: '725-sutton-sold.jpg', w: 900, h: 1200, alt: 'Living room at 725 Sutton St. in Water Oak', sold: true, price: 'SOLD', addr: '725 Sutton Street',
     facts: ['From listed to pending in just <b>63 days</b>.'] },
 ];
