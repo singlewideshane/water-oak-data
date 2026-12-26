@@ -19,7 +19,7 @@ export const CARDS = [
     link: 'https://www.mystatemls.com/?tchreq=5MEA6PAF4M73KT5AXBIVC2KYIU&amp;mp' },
   { photo: '219-littler.jpg', w: 1200, h: 900, alt: '219 Littler Ln. in Water Oak', price: '$165,000', addr: '219 Littler Ln.', facts: ['2 bed · 2 bath · 1,456 sq ft'], tag: 'Two-car garage',
     link: 'https://www.mystatemls.com/?tchreq=5MEA6PAF4M73KT5AXFMVGYKVIM&amp;mp' },
-  { photo: '118-e-pine.jpg', w: 1200, h: 974, alt: 'Living room at 118 E. Pine Dr. in Water Oak', price: '$87,900', addr: '118 E. Pine Dr.', facts: ['2 bed · 2 bath · 1,092 sq ft'], tag: 'Open split floor plan' },
+  { photo: '118-e-pine.jpg', w: 1200, h: 900, alt: 'Lanai at 118 E. Pine Dr. in Water Oak', price: '$87,900', addr: '118 E. Pine Dr.', facts: ['2 bed · 2 bath · 1,092 sq ft'], tag: 'Open split floor plan' },
   { photo: '725-sutton-sold.jpg', w: 900, h: 1200, alt: 'Living room at 725 Sutton St. in Water Oak', sold: true, price: 'SOLD', addr: '725 Sutton Street',
     facts: ['From listed to pending in just <b>63 days</b>.'] },
 ];
@@ -43,7 +43,7 @@ export function homeSection() {
 .hl .hl-price-sold{letter-spacing:.12em}
 .hl .hl-addr{font-family:"Libre Caslon Text",Georgia,serif;font-size:26px;line-height:1.3;margin:6px 0 14px;color:#23211D}
 .hl .hl-facts{font-family:"Libre Caslon Text",Georgia,serif;font-size:20px;line-height:1.5;color:#57514A}
-.hl-tag{display:inline-block;margin-top:14px;font:600 16px/1.2 Lexend,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7A5C22;border-top:1px solid #C2A06A;border-bottom:1px solid #C2A06A;padding:6px 12px}
+.hl-tag{display:inline-block;margin-top:14px;font:600 16px/1.2 Lexend,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#1F5A48;border-top:1px solid #1F5A48;border-bottom:1px solid #1F5A48;padding:6px 12px}
 .hl-me{max-width:900px;margin:0 auto 64px;padding-bottom:52px;border-bottom:2px solid #C2A06A}
 .hl .hl-me-q{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:clamp(40px,4.6vw,56px);line-height:1.12;color:#1C1B18;margin:0 0 10px}
 .hl .hl-me-line{font-family:"Libre Caslon Text",Georgia,serif;font-size:26px;line-height:1.4;color:#23211D}
