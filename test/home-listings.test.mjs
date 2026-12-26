@@ -9,7 +9,7 @@ const home = fs.readFileSync(NEW_HOME, 'utf8');
 test('cards say exactly what Shane approved (Dec 11, 2026)', () => {
   const s = homeSection();
   for (const t of ['Homes for Sale', '$84,000', '916 E. Norman St.', '3 bed · 2.5 bath · 1,568 sq ft',
-    '$165,000', '219 Littler Ln.', '2 bed · 2 bath · 1,456 sq ft', 'Two-car garage',
+    '$165,000', '219 Littler Ln.', '2 bed · 2 bath · 1,456 sq ft', 'Two-car garage', 'Large floor plan', 'End of cul-de-sac',
     '$87,900', '118 E. Pine Dr.', '2 bed · 2 bath · 1,092 sq ft',
     '725 Sutton Street', 'From listed to pending in just <b>63 days</b>.', '<span class="hl-sold">Sold</span>'])
     assert.ok(s.includes(t), `missing "${t}"`);
