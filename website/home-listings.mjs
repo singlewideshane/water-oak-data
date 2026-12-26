@@ -36,7 +36,7 @@ export function homeSection() {
 .hl a.hl-link{display:block;color:inherit;text-decoration:none}
 .hl-photo{position:relative}
 .hl-photo img{display:block;width:100%;height:auto}
-.hl-sold,.hl-new{position:absolute;top:18px;left:18px;background:#C62828;color:#fff;font:600 20px/1 Lexend,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:9px 22px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.hl-sold,.hl-new{position:absolute;transform:rotate(-10deg);top:18px;left:18px;background:#C62828;color:#fff;font:600 20px/1 Lexend,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:9px 22px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.25)}
 .hl .hl-new{background:rgba(31,90,72,.72);top:14px;left:14px;font-size:16px;padding:8px 16px;letter-spacing:.1em}
 .hl-body{padding:30px 24px 36px}
 .hl p{margin:0;text-shadow:none}
