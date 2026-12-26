@@ -19,7 +19,7 @@ export const CARDS = [
     link: 'https://www.mystatemls.com/?tchreq=5MEA6PAF4M73KT5AXBIVC2KYIU&amp;mp' },
   { photo: '219-littler.jpg', w: 1200, h: 900, alt: '219 Littler Ln. in Water Oak', price: '$165,000', addr: '219 Littler Ln.', facts: ['2 bed · 2 bath · 1,456 sq ft'], tag: 'Two-car garage',
     link: 'https://www.mystatemls.com/?tchreq=5MEA6PAF4M73KT5AXFMVGYKVIM&amp;mp' },
-  { photo: '118-e-pine.jpg', w: 1200, h: 974, alt: 'Living room at 118 E. Pine Dr. in Water Oak', price: '$87,900', addr: '118 E. Pine Dr.', facts: ['2 bed · 2 bath · 1,092 sq ft'], tag: 'End of cul-de-sac' },
+  { photo: '118-e-pine.jpg', w: 1200, h: 974, alt: 'Living room at 118 E. Pine Dr. in Water Oak', price: '$87,900', addr: '118 E. Pine Dr.', facts: ['2 bed · 2 bath · 1,092 sq ft'], tag: 'Open split floor plan' },
   { photo: '725-sutton-sold.jpg', w: 900, h: 1200, alt: 'Living room at 725 Sutton St. in Water Oak', sold: true, price: 'SOLD', addr: '725 Sutton Street',
     facts: ['From listed to pending in just <b>63 days</b>.'] },
 ];
