@@ -19,13 +19,13 @@ export const CARDS = [
     link: 'https://www.mystatemls.com/?tchreq=5MEA6PAF4M73KT5AXBIVC2KYIU&amp;mp' },
   { photo: '219-littler.jpg', w: 1200, h: 900, alt: '219 Littler Ln. in Water Oak', price: '$165,000', addr: '219 Littler Ln.', facts: ['2 bed · 2 bath · 1,456 sq ft'], tag: 'Two-car garage',
     link: 'https://www.mystatemls.com/?tchreq=5MEA6PAF4M73KT5AXFMVGYKVIM&amp;mp' },
-  { photo: '118-e-pine.jpg', w: 1200, h: 900, alt: 'Lanai at 118 E. Pine Dr. in Water Oak', price: '$87,900', addr: '118 E. Pine Dr.', facts: ['2 bed · 2 bath · 1,092 sq ft'], tag: 'Open split floor plan' },
+  { photo: '118-e-pine.jpg', w: 1200, h: 900, alt: 'Lanai at 118 E. Pine Dr. in Water Oak', price: '$87,900', isNew: true, addr: '118 E. Pine Dr.', facts: ['2 bed · 2 bath · 1,092 sq ft'], tag: 'Open split floor plan' },
   { photo: '725-sutton-sold.jpg', w: 900, h: 1200, alt: 'Living room at 725 Sutton St. in Water Oak', sold: true, price: 'SOLD', addr: '725 Sutton Street',
     facts: ['From listed to pending in just <b>63 days</b>.'] },
 ];
 
 export function homeSection() {
-  const cards = CARDS.map(c => `${c.link ? `<a class="hl-card hl-link" href="${c.link}" target="_blank" rel="noopener">` : '<div class="hl-card">'}<div class="hl-photo"><img src="/assets/${c.photo}" alt="${c.alt}" loading="lazy" width="${c.w}" height="${c.h}">${c.sold ? '<span class="hl-sold">Sold</span>' : ''}</div><div class="hl-body">
+  const cards = CARDS.map(c => `${c.link ? `<a class="hl-card hl-link" href="${c.link}" target="_blank" rel="noopener">` : '<div class="hl-card">'}<div class="hl-photo"><img src="/assets/${c.photo}" alt="${c.alt}" loading="lazy" width="${c.w}" height="${c.h}">${c.sold ? '<span class="hl-sold">Sold</span>' : ''}${c.isNew ? '<span class="hl-new">New Listing</span>' : ''}</div><div class="hl-body">
 <p class="hl-price${c.sold ? ' hl-price-sold' : ''}">${c.price}</p><p class="hl-addr">${c.addr}</p>${c.facts.map(f => `<p class="hl-facts">${f}</p>`).join('')}${c.tag ? `<span class="hl-tag">${c.tag}</span>` : ''}</div>${c.link ? '</a>' : '</div>'}`).join('\n');
   return `<section ${HOME_MARK} class="hl" aria-labelledby="hl-title">
 <style>
@@ -36,7 +36,8 @@ export function homeSection() {
 .hl a.hl-link{display:block;color:inherit;text-decoration:none}
 .hl-photo{position:relative}
 .hl-photo img{display:block;width:100%;height:auto}
-.hl-sold{position:absolute;top:18px;left:18px;background:#C62828;color:#fff;font:600 20px/1 Lexend,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:9px 22px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.hl-sold,.hl-new{position:absolute;top:18px;left:18px;background:#C62828;color:#fff;font:600 20px/1 Lexend,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:9px 22px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.hl .hl-new{background:#1F5A48}
 .hl-body{padding:30px 24px 36px}
 .hl p{margin:0;text-shadow:none}
 .hl .hl-price{font-family:"Cormorant Garamond",Georgia,serif;font-size:50px;line-height:1.15;color:#1C1B18}
