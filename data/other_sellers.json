@@ -264,6 +264,12 @@
    "status": "ok",
    "feed": 69,
    "others": 5
+  },
+  {
+   "date": "2026-12-26",
+   "status": "ok",
+   "feed": 69,
+   "others": 5
   }
  ],
  "homes": {
@@ -275,7 +281,7 @@
    "sellerType": "Community",
    "url": "https://www.mhvillage.com/homes/3587037",
    "firstSeen": "2026-11-15",
-   "lastSeen": "2026-12-25",
+   "lastSeen": "2026-12-26",
    "prices": [
     {
      "date": "2026-11-15",
@@ -293,7 +299,7 @@
    "sellerType": "Dealer",
    "url": "https://www.mhvillage.com/homes/3231323",
    "firstSeen": "2026-11-15",
-   "lastSeen": "2026-12-25",
+   "lastSeen": "2026-12-26",
    "prices": [
     {
      "date": "2026-11-15",
@@ -311,7 +317,7 @@
    "sellerType": "Dealer",
    "url": "https://www.mhvillage.com/homes/3521821",
    "firstSeen": "2026-11-15",
-   "lastSeen": "2026-12-25",
+   "lastSeen": "2026-12-26",
    "prices": [
     {
      "date": "2026-11-15",
@@ -329,7 +335,7 @@
    "sellerType": "Dealer",
    "url": "https://www.mhvillage.com/homes/3599061",
    "firstSeen": "2026-11-26",
-   "lastSeen": "2026-12-25",
+   "lastSeen": "2026-12-26",
    "prices": [
     {
      "date": "2026-11-26",
@@ -347,7 +353,7 @@
    "sellerType": "Dealer",
    "url": "https://www.mhvillage.com/homes/3610743",
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-25",
+   "lastSeen": "2026-12-26",
    "prices": [
     {
      "date": "2026-12-23",
@@ -358,13 +364,13 @@
    "goneDate": null
   }
  },
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "pendingOnMhv": {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "addresses": []
  },
  "sunOnMhv": {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "homes": [
    {
     "address": "214 Birch St",
