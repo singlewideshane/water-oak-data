@@ -276,22 +276,32 @@
    "status": "ok",
    "feed": 69,
    "others": 5
+  },
+  {
+   "date": "2026-12-28",
+   "status": "ok",
+   "feed": 68,
+   "others": 5
   }
  ],
  "homes": {
   "508 palmer": {
    "address": "508 Palmer Drive",
-   "price": 114000,
+   "price": 109900,
    "status": "active",
    "seller": "unknown",
    "sellerType": "Community",
    "url": "https://www.mhvillage.com/homes/3587037",
    "firstSeen": "2026-11-15",
-   "lastSeen": "2026-12-27",
+   "lastSeen": "2026-12-28",
    "prices": [
     {
      "date": "2026-11-15",
      "price": 114000
+    },
+    {
+     "date": "2026-12-28",
+     "price": 109900
     }
    ],
    "gone": false,
@@ -305,7 +315,7 @@
    "sellerType": "Dealer",
    "url": "https://www.mhvillage.com/homes/3231323",
    "firstSeen": "2026-11-15",
-   "lastSeen": "2026-12-27",
+   "lastSeen": "2026-12-28",
    "prices": [
     {
      "date": "2026-11-15",
@@ -323,7 +333,7 @@
    "sellerType": "Dealer",
    "url": "https://www.mhvillage.com/homes/3521821",
    "firstSeen": "2026-11-15",
-   "lastSeen": "2026-12-27",
+   "lastSeen": "2026-12-28",
    "prices": [
     {
      "date": "2026-11-15",
@@ -341,7 +351,7 @@
    "sellerType": "Dealer",
    "url": "https://www.mhvillage.com/homes/3599061",
    "firstSeen": "2026-11-26",
-   "lastSeen": "2026-12-27",
+   "lastSeen": "2026-12-28",
    "prices": [
     {
      "date": "2026-11-26",
@@ -359,7 +369,7 @@
    "sellerType": "Dealer",
    "url": "https://www.mhvillage.com/homes/3610743",
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-27",
+   "lastSeen": "2026-12-28",
    "prices": [
     {
      "date": "2026-12-23",
@@ -370,19 +380,14 @@
    "goneDate": null
   }
  },
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "pendingOnMhv": {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "addresses": []
  },
  "sunOnMhv": {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "homes": [
-   {
-    "address": "214 Birch St",
-    "price": 63500,
-    "pending": false
-   },
    {
     "address": "853 Thompson St",
     "price": 254995,
@@ -419,27 +424,17 @@
     "pending": false
    },
    {
-    "address": "728 Woods Dr",
-    "price": 167995,
-    "pending": false
-   },
-   {
     "address": "886 Byrnes Lp",
     "price": 167995,
     "pending": false
    },
    {
-    "address": "734 Woods Dr",
-    "price": 164995,
+    "address": "728 Woods Dr",
+    "price": 167995,
     "pending": false
    },
    {
-    "address": "856 Byrnes Lp",
-    "price": 164995,
-    "pending": false
-   },
-   {
-    "address": "485 Rahm Way",
+    "address": "461 Byrnes Lp",
     "price": 164995,
     "pending": false
    },
@@ -454,7 +449,17 @@
     "pending": false
    },
    {
-    "address": "461 Byrnes Lp",
+    "address": "485 Rahm Way",
+    "price": 164995,
+    "pending": false
+   },
+   {
+    "address": "856 Byrnes Lp",
+    "price": 164995,
+    "pending": false
+   },
+   {
+    "address": "734 Woods Dr",
     "price": 164995,
     "pending": false
    },
