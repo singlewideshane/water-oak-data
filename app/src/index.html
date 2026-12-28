@@ -2450,6 +2450,16 @@ function dayCountSet(l, key, date, n){
   else if(n < have){ let drop = have - n; for(let i = arr.length - 1; i >= 0 && drop; i--) if(onDay(arr[i])){ arr.splice(i,1); drop--; } }
   arr.sort((a,b) => a - b);
 }
+// A log entry with "add" creates that listing, unless one with that address is already here.
+function addFromLog(e){
+  const a = e.add, want = normAddr(a && a.address);
+  if(!want.length || state.listings.some(l => { const have = normAddr(l.address); return want.every(w => have.includes(w)); })) return null;
+  const rec = { id: uid(), status:'active', calls:[], showings:[], priceHistory:[], client:'', phone:'', notes:'', garage:false,
+    address: a.address, listDate: cleanDate(a.listDate) || e.date, listPrice: Number(a.listPrice) || '',
+    beds: Number(a.beds) || '', baths: Number(a.baths) || '', sqft: Number(a.sqft) || '', lotRent: Number(a.lotRent) || '' };
+  state.listings.push(rec);
+  return rec;
+}
 function applyLogEntry(e, l){
   const d = cleanDate(e.date) || e.date;
   if(e.views != null || e.saves != null){
@@ -2496,11 +2506,13 @@ async function pullClaudeLog(){
     const msgs = [], missed = [];
     data.entries.forEach(e => {
       if(!e || !e.id || done.has(e.id) || !cleanDate(e.date)) return;
-      const l = matchListing(e.listing);
+      const added = e.add ? addFromLog(e) : null;
+      const l = added || matchListing(e.listing);
       if(!l){ missed.push(e.listing); return; }
       applyLogEntry(e, l);
       state.logApplied.push(e.id);
       const bits = [];
+      if(added) bits.push('new listing');
       if(e.views != null) bits.push(e.views + ' views');
       if(e.saves != null) bits.push(e.saves + ' saves');
       if(e.showings != null) bits.push(e.showings + ' showing' + (e.showings == 1 ? '' : 's'));

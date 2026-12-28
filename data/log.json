@@ -505,6 +505,20 @@
       "date": "2026-11-29",
       "listing": "219 Littler",
       "status": "off"
+    },
+    {
+      "id": "2026-12-27-add-118-e-pine",
+      "date": "2026-12-27",
+      "listing": "118 E Pine",
+      "add": {
+        "address": "118 E Pine Dr",
+        "listDate": "2026-12-26",
+        "listPrice": 87900,
+        "beds": 2,
+        "baths": 2,
+        "sqft": 1092,
+        "lotRent": 813
+      }
     }
   ]
 }
