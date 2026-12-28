@@ -708,6 +708,22 @@
    "calls": {},
    "showings": {},
    "changes": []
+  },
+  {
+   "address": "118 E Pine Dr",
+   "status": "active",
+   "listDate": "2026-12-27",
+   "listPrice": 87900,
+   "priceHistory": [],
+   "contractDate": "",
+   "contractPrice": "",
+   "soldDate": "",
+   "soldPrice": "",
+   "offDate": "",
+   "views": [],
+   "calls": {},
+   "showings": {},
+   "changes": []
   }
  ]
 }
