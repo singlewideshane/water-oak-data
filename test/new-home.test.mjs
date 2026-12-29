@@ -120,6 +120,9 @@ export const DEC12_OLD = ['$0', 'spent on advertising.', 'Spent on Advertising.'
 export const DEC12_NEW = ['Updated the presentation, refreshed the listing, and expanded exposure through no-cost online channels and local groups.',
   'The Result: Sold.'];
 REMOVED.push(...DEC12_OLD);
+// Dec 29, 2026: price card (Shane picked version A): top "Flat fee" label gone, second line reworded.
+const DEC29_NEW = ['Flat fee. Save $$$'];
+REMOVED.push('Flat fee');
 const approve = arr => arr.filter(t => !REMOVED.includes(t)).map(t => APPROVED.reduce((x, [from, to]) => (x === from ? to : x), t));
 
 test('new homepage has its marker; the old one does not', () => {
@@ -136,7 +139,7 @@ test('every word on the live homepage is still on the new one', () => {
 
 test('no new wording on the homepage', () => {
   const was = count(approve(words(body(live))));
-  const added = [...count(words(body(home))).keys()].filter(t => !was.has(t) && !BROKER_NEW.includes(t) && !DEC6_NEW.includes(t) && !DEC7_NEW.includes(t) && !DEC12_NEW.includes(t) && !FIXED_LABELS.includes(t));
+  const added = [...count(words(body(home))).keys()].filter(t => !was.has(t) && !BROKER_NEW.includes(t) && !DEC6_NEW.includes(t) && !DEC7_NEW.includes(t) && !DEC12_NEW.includes(t) && !DEC29_NEW.includes(t) && !FIXED_LABELS.includes(t));
   assert.deepEqual(added, []);
 });
 
