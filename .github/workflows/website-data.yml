@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: node --test test/website.test.mjs
+      - run: node --test test/website.test.mjs test/price-fixes.test.mjs
       - run: node website/build-market.mjs
       - run: |
           git config user.name "website-data-bot"
