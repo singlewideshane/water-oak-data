@@ -35,6 +35,8 @@ export function homeSection() {
 .hl-grid{display:flex;gap:40px;justify-content:center;align-items:flex-start;flex-wrap:wrap;max-width:1240px;margin:0 auto}
 .hl-card{width:360px;max-width:100%;background:#FBF8F2;border:2px solid rgba(122,92,34,.28);border-radius:6px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.08)}
 .hl a.hl-link{display:block;color:inherit;text-decoration:none}
+.hl .hl-card{border:0;border-radius:16px;position:relative;background:linear-gradient(180deg,#fffdf9,#f7f2e9);box-shadow:0 0 0 1px rgba(127,203,181,.7),0 0 22px 6px rgba(127,203,181,.6),0 24px 34px -12px rgba(20,40,32,.4)}
+.hl .hl-card::after{content:"";position:absolute;inset:0;border-radius:16px;pointer-events:none;border:7px solid rgba(190,232,218,.45);box-shadow:inset 0 3px 3px rgba(255,255,255,.95),inset 0 -4px 7px rgba(20,70,55,.35),inset 0 0 0 1px rgba(255,255,255,.8),0 0 0 1px rgba(31,90,72,.35)}
 .hl-photo{position:relative}
 .hl-photo img{display:block;width:100%;height:auto}
 .hl-sold,.hl-new{position:absolute;top:18px;left:18px;background:#C62828;color:#fff;font:600 20px/1 Lexend,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:9px 22px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.25)}

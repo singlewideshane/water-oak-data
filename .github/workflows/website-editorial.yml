@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [website/new-home/**, website/seller-pdf/**, website/new-home.mjs, website/editorial.mjs, website/editorial/**, website/site-updates.mjs, website/dark_logo.py, website/life-changes.mjs, website/life-changes/**, website/home-listings.mjs, website/home-listings/**, website/restore-previous.mjs, website/previous/**, .github/workflows/website-editorial.yml]
+    paths: [website/new-home/**, website/seller-pdf/**, website/new-home.mjs, website/editorial.mjs, website/editorial/**, website/site-updates.mjs, website/dark_logo.py, website/life-changes.mjs, website/life-changes/**, website/home-listings.mjs, website/home-listings/**, website/logo-frame.mjs, website/restore-previous.mjs, website/previous/**, .github/workflows/website-editorial.yml]
 permissions:
   contents: read
 concurrency:
@@ -25,7 +25,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --test test/new-home.test.mjs test/editorial.test.mjs test/site-updates.test.mjs test/restore-previous.test.mjs test/life-changes.test.mjs test/home-listings.test.mjs
+      - run: node --test test/new-home.test.mjs test/editorial.test.mjs test/site-updates.test.mjs test/restore-previous.test.mjs test/life-changes.test.mjs test/home-listings.test.mjs test/logo-frame.test.mjs
       - run: node website/mirror.mjs
       - run: node website/restore-previous.mjs site
       - run: node website/new-home.mjs site
@@ -35,6 +35,7 @@ jobs:
       - run: node website/site-updates.mjs site
       - run: node website/life-changes.mjs site
       - run: node website/home-listings.mjs site
+      - run: node website/logo-frame.mjs site
       - run: npm install --prefix website --no-audit --no-fund
       - run: npx -y netlify-cli@latest deploy --prod --dir site --functions website/functions --site "$NETLIFY_SITE_ID" --message "Editorial redesign - porch hero and ivory theme (water-oak-data robot)"
       - name: Check the live site
