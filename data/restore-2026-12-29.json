@@ -1,0 +1,806 @@
+{
+ "note": "Sent by the Listings app on Shane's phone each time something changes. calls/showings are counts per day; views/saves are that day's Zillow numbers.",
+ "listings": [
+  {
+   "address": "725 Sutton St",
+   "status": "sold",
+   "listDate": "2026-07-29",
+   "listPrice": 87400,
+   "priceHistory": [],
+   "contractDate": "2026-09-30",
+   "contractPrice": 85000,
+   "soldDate": "2026-11-04",
+   "soldPrice": 85000,
+   "offDate": "",
+   "views": [
+    {
+     "date": "2026-09-13",
+     "views": 12,
+     "saves": 0
+    },
+    {
+     "date": "2026-09-14",
+     "views": 12,
+     "saves": 1
+    },
+    {
+     "date": "2026-09-15",
+     "views": 11,
+     "saves": 2
+    },
+    {
+     "date": "2026-09-16",
+     "views": 13,
+     "saves": 0
+    },
+    {
+     "date": "2026-09-18",
+     "views": 21,
+     "saves": 2
+    },
+    {
+     "date": "2026-09-19",
+     "views": 14,
+     "saves": 2
+    },
+    {
+     "date": "2026-09-20",
+     "views": 24,
+     "saves": 2
+    },
+    {
+     "date": "2026-09-21",
+     "views": 18,
+     "saves": 0
+    },
+    {
+     "date": "2026-09-22",
+     "views": 20,
+     "saves": 0
+    },
+    {
+     "date": "2026-09-24",
+     "views": 9,
+     "saves": 1
+    },
+    {
+     "date": "2026-09-26",
+     "views": 13,
+     "saves": 0
+    },
+    {
+     "date": "2026-09-27",
+     "views": 12,
+     "saves": 0
+    },
+    {
+     "date": "2026-09-28",
+     "views": 21,
+     "saves": 0
+    },
+    {
+     "date": "2026-09-30",
+     "views": 12,
+     "saves": 0
+    },
+    {
+     "date": "2026-10-01",
+     "views": 13,
+     "saves": 0
+    }
+   ],
+   "calls": {
+    "2026-09-30": 2
+   },
+   "showings": {
+    "2026-09-30": 2
+   },
+   "changes": []
+  },
+  {
+   "address": "219 Littler Ln",
+   "status": "off",
+   "listDate": "2026-08-12",
+   "listPrice": 159000,
+   "priceHistory": [
+    {
+     "date": "2026-10-20",
+     "price": 159999
+    },
+    {
+     "date": "2026-11-18",
+     "price": 159400
+    }
+   ],
+   "contractDate": "",
+   "contractPrice": "",
+   "soldDate": "",
+   "soldPrice": "",
+   "offDate": "2026-11-29",
+   "views": [
+    {
+     "date": "2026-09-13",
+     "views": 14,
+     "saves": 0
+    },
+    {
+     "date": "2026-09-14",
+     "views": 9,
+     "saves": 0
+    },
+    {
+     "date": "2026-09-15",
+     "views": 22,
+     "saves": 2
+    },
+    {
+     "date": "2026-09-16",
+     "views": 12,
+     "saves": 0
+    },
+    {
+     "date": "2026-09-18",
+     "views": 15,
+     "saves": 0
+    },
+    {
+     "date": "2026-09-19",
+     "views": 11,
+     "saves": 2
+    },
+    {
+     "date": "2026-09-20",
+     "views": 12,
+     "saves": 1
+    },
+    {
+     "date": "2026-09-21",
+     "views": 9,
+     "saves": 0
+    },
+    {
+     "date": "2026-09-22",
+     "views": 8,
+     "saves": 0
+    },
+    {
+     "date": "2026-09-24",
+     "views": 13,
+     "saves": 0
+    },
+    {
+     "date": "2026-09-26",
+     "views": 5,
+     "saves": 0
+    },
+    {
+     "date": "2026-09-27",
+     "views": 7,
+     "saves": 0
+    },
+    {
+     "date": "2026-09-28",
+     "views": 7,
+     "saves": 0
+    },
+    {
+     "date": "2026-09-30",
+     "views": 8,
+     "saves": 0
+    },
+    {
+     "date": "2026-10-01",
+     "views": 16,
+     "saves": 1
+    },
+    {
+     "date": "2026-10-03",
+     "views": 7,
+     "saves": 2
+    },
+    {
+     "date": "2026-10-05",
+     "views": 8,
+     "saves": 2
+    },
+    {
+     "date": "2026-10-07",
+     "views": 9,
+     "saves": 0
+    },
+    {
+     "date": "2026-10-09",
+     "views": 22,
+     "saves": 0
+    },
+    {
+     "date": "2026-10-12",
+     "views": 12,
+     "saves": 0
+    },
+    {
+     "date": "2026-10-13",
+     "views": 18,
+     "saves": 3
+    },
+    {
+     "date": "2026-10-15",
+     "views": 18,
+     "saves": 0
+    },
+    {
+     "date": "2026-10-16",
+     "views": 25,
+     "saves": 5
+    },
+    {
+     "date": "2026-10-17",
+     "views": 23,
+     "saves": 2
+    },
+    {
+     "date": "2026-10-19",
+     "views": 22,
+     "saves": 1
+    },
+    {
+     "date": "2026-10-20",
+     "views": 18,
+     "saves": 0
+    },
+    {
+     "date": "2026-10-21",
+     "views": 23,
+     "saves": 0
+    },
+    {
+     "date": "2026-10-22",
+     "views": 23,
+     "saves": 3
+    },
+    {
+     "date": "2026-10-23",
+     "views": 21,
+     "saves": 0
+    },
+    {
+     "date": "2026-10-24",
+     "views": 25,
+     "saves": 0
+    },
+    {
+     "date": "2026-10-25",
+     "views": 20,
+     "saves": 0
+    },
+    {
+     "date": "2026-10-26",
+     "views": 23,
+     "saves": 0
+    },
+    {
+     "date": "2026-10-27",
+     "views": 6,
+     "saves": 0
+    },
+    {
+     "date": "2026-10-28",
+     "views": 23,
+     "saves": 0
+    },
+    {
+     "date": "2026-10-29",
+     "views": 21,
+     "saves": 2
+    },
+    {
+     "date": "2026-10-30",
+     "views": 13,
+     "saves": 0
+    },
+    {
+     "date": "2026-10-31",
+     "views": 7,
+     "saves": 0
+    },
+    {
+     "date": "2026-11-01",
+     "views": 17,
+     "saves": 0
+    },
+    {
+     "date": "2026-11-02",
+     "views": 18,
+     "saves": 1
+    },
+    {
+     "date": "2026-11-03",
+     "views": 8,
+     "saves": 0
+    },
+    {
+     "date": "2026-11-04",
+     "views": 13,
+     "saves": 0
+    },
+    {
+     "date": "2026-11-05",
+     "views": 16,
+     "saves": 0
+    },
+    {
+     "date": "2026-11-06",
+     "views": 11,
+     "saves": 0
+    },
+    {
+     "date": "2026-11-07",
+     "views": 5,
+     "saves": 0
+    },
+    {
+     "date": "2026-11-08",
+     "views": 7,
+     "saves": 1
+    },
+    {
+     "date": "2026-11-09",
+     "views": 7,
+     "saves": 0
+    },
+    {
+     "date": "2026-11-10",
+     "views": 8,
+     "saves": 0
+    },
+    {
+     "date": "2026-11-11",
+     "views": 9,
+     "saves": 0
+    },
+    {
+     "date": "2026-11-12",
+     "views": 14,
+     "saves": 0
+    },
+    {
+     "date": "2026-11-13",
+     "views": 12,
+     "saves": 2
+    },
+    {
+     "date": "2026-11-14",
+     "views": 16,
+     "saves": 1
+    },
+    {
+     "date": "2026-11-15",
+     "views": 14,
+     "saves": 0
+    },
+    {
+     "date": "2026-11-16",
+     "views": 12,
+     "saves": 0
+    }
+   ],
+   "calls": {
+    "2026-10-17": 1,
+    "2026-11-21": 1
+   },
+   "showings": {},
+   "changes": [
+    {
+     "date": "2026-10-03",
+     "types": [
+      "Other"
+     ],
+     "note": "updated Jeff Zillow listing just the opening sentence new fall incentive and the save rates jumped 28% roughly just by doing that and advertising one free month of lot rent"
+    },
+    {
+     "date": "2026-10-16",
+     "types": [
+      "Description"
+     ],
+     "note": "Zillow description rewritten to pitch the garage as storage savings (Lady Lake storage unit ~$180/mo)"
+    },
+    {
+     "date": "2026-10-19",
+     "types": [
+      "Other"
+     ],
+     "note": "Zillow listing taken down entirely and relaunched (fresh listing)"
+    }
+   ]
+  },
+  {
+   "address": "916 E Norman St.",
+   "status": "off",
+   "listDate": "2026-06-20",
+   "listPrice": 84000,
+   "priceHistory": [
+    {
+     "date": "2026-11-23",
+     "price": 84900
+    }
+   ],
+   "contractDate": "",
+   "contractPrice": "",
+   "soldDate": "",
+   "soldPrice": "",
+   "offDate": "2026-12-08",
+   "views": [
+    {
+     "date": "2026-09-16",
+     "views": 65,
+     "saves": 1
+    },
+    {
+     "date": "2026-09-18",
+     "views": 53,
+     "saves": 3
+    },
+    {
+     "date": "2026-09-19",
+     "views": 29,
+     "saves": 3
+    },
+    {
+     "date": "2026-09-22",
+     "views": 54,
+     "saves": 1
+    },
+    {
+     "date": "2026-09-24",
+     "views": 79,
+     "saves": 0
+    },
+    {
+     "date": "2026-09-27",
+     "views": 47,
+     "saves": 1
+    },
+    {
+     "date": "2026-09-30",
+     "views": 35,
+     "saves": 0
+    },
+    {
+     "date": "2026-10-01",
+     "views": 31,
+     "saves": 3
+    },
+    {
+     "date": "2026-10-07",
+     "views": 35,
+     "saves": 4
+    },
+    {
+     "date": "2026-10-12",
+     "views": 71,
+     "saves": 5
+    },
+    {
+     "date": "2026-10-13",
+     "views": 35,
+     "saves": 4
+    },
+    {
+     "date": "2026-10-15",
+     "views": 57,
+     "saves": 0
+    },
+    {
+     "date": "2026-10-17",
+     "views": 57,
+     "saves": 4
+    },
+    {
+     "date": "2026-10-19",
+     "views": 79,
+     "saves": 3
+    },
+    {
+     "date": "2026-10-20",
+     "views": 51,
+     "saves": 2
+    },
+    {
+     "date": "2026-10-21",
+     "views": 47,
+     "saves": 4
+    },
+    {
+     "date": "2026-10-22",
+     "views": 36,
+     "saves": 2
+    },
+    {
+     "date": "2026-10-23",
+     "views": 44,
+     "saves": 0
+    },
+    {
+     "date": "2026-10-24",
+     "views": 20,
+     "saves": 4
+    },
+    {
+     "date": "2026-10-25",
+     "views": 21,
+     "saves": 0
+    },
+    {
+     "date": "2026-10-26",
+     "views": 28,
+     "saves": 6
+    },
+    {
+     "date": "2026-10-27",
+     "views": 33,
+     "saves": 4
+    },
+    {
+     "date": "2026-10-28",
+     "views": 49,
+     "saves": 3
+    },
+    {
+     "date": "2026-10-29",
+     "views": 26,
+     "saves": 4
+    },
+    {
+     "date": "2026-10-30",
+     "views": 20,
+     "saves": 4
+    },
+    {
+     "date": "2026-10-31",
+     "views": 31,
+     "saves": 2
+    },
+    {
+     "date": "2026-11-01",
+     "views": 20,
+     "saves": 1
+    },
+    {
+     "date": "2026-11-02",
+     "views": 16,
+     "saves": 5
+    },
+    {
+     "date": "2026-11-03",
+     "views": 25,
+     "saves": 0
+    },
+    {
+     "date": "2026-11-04",
+     "views": 38,
+     "saves": 1
+    },
+    {
+     "date": "2026-11-05",
+     "views": 36,
+     "saves": 3
+    },
+    {
+     "date": "2026-11-06",
+     "views": 42,
+     "saves": 9
+    },
+    {
+     "date": "2026-11-07",
+     "views": 19,
+     "saves": 0
+    },
+    {
+     "date": "2026-11-08",
+     "views": 41,
+     "saves": 5
+    },
+    {
+     "date": "2026-11-09",
+     "views": 31,
+     "saves": 5
+    },
+    {
+     "date": "2026-11-10",
+     "views": 31,
+     "saves": 1
+    },
+    {
+     "date": "2026-11-11",
+     "views": 36,
+     "saves": 4
+    },
+    {
+     "date": "2026-11-12",
+     "views": 50,
+     "saves": 1
+    },
+    {
+     "date": "2026-11-13",
+     "views": 45,
+     "saves": 0
+    },
+    {
+     "date": "2026-11-14",
+     "views": 30,
+     "saves": 6
+    },
+    {
+     "date": "2026-11-15",
+     "views": 50,
+     "saves": 3
+    },
+    {
+     "date": "2026-11-16",
+     "views": 30,
+     "saves": 1
+    }
+   ],
+   "calls": {
+    "2026-09-13": 5,
+    "2026-10-18": 1,
+    "2026-11-10": 1,
+    "2026-11-23": 1
+   },
+   "showings": {
+    "2026-09-13": 3,
+    "2026-10-08": 1,
+    "2026-10-15": 1,
+    "2026-10-18": 1,
+    "2026-11-10": 1
+   },
+   "changes": [
+    {
+     "date": "2026-10-19",
+     "types": [
+      "Description",
+      "Other"
+     ],
+     "note": "Zillow listing taken down and relaunched; full description rewrite aimed at fixer-upper buyers"
+    },
+    {
+     "date": "2026-10-20",
+     "types": [
+      "Other"
+     ],
+     "note": "Shane taking over showings and calls. Bob calling the Water Oak office to authorize Shane to call the front gate to let buyers in. Zillow phone still Bob's number for now. Goal: sold by end of 2026."
+    }
+   ]
+  },
+  {
+   "address": "916 E. Norman St",
+   "status": "active",
+   "listDate": "2026-12-10",
+   "listPrice": 84000,
+   "priceHistory": [],
+   "contractDate": "",
+   "contractPrice": "",
+   "soldDate": "",
+   "soldPrice": "",
+   "offDate": "",
+   "views": [],
+   "calls": {
+    "2026-12-12": 1,
+    "2026-12-20": 2,
+    "2026-12-29": 1
+   },
+   "showings": {
+    "2026-12-20": 1,
+    "2026-12-29": 1
+   },
+   "changes": []
+  },
+  {
+   "address": "219 Littler Ln",
+   "status": "active",
+   "listDate": "2026-12-23",
+   "listPrice": 165000,
+   "priceHistory": [],
+   "contractDate": "",
+   "contractPrice": "",
+   "soldDate": "",
+   "soldPrice": "",
+   "offDate": "",
+   "views": [],
+   "calls": {
+    "2026-12-29": 1
+   },
+   "showings": {},
+   "changes": []
+  },
+  {
+   "address": "118 E Pine Dr",
+   "status": "active",
+   "listDate": "2026-12-27",
+   "listPrice": 87900,
+   "priceHistory": [],
+   "contractDate": "",
+   "contractPrice": "",
+   "soldDate": "",
+   "soldPrice": "",
+   "offDate": "",
+   "views": [],
+   "calls": {},
+   "showings": {},
+   "changes": []
+  }
+ ],
+ "logIds": [
+  "2026-10-15-norman-showings",
+  "2026-10-15-norman-views",
+  "2026-10-15-littler-views",
+  "2026-10-15-norman-showings-fix",
+  "2026-10-16-littler-description",
+  "2026-10-16-littler-views",
+  "2026-10-17-littler-calls",
+  "2026-10-19-littler-relaunch",
+  "2026-10-19-norman-relaunch",
+  "2026-10-20-norman-shane-takeover",
+  "2026-10-19-littler-views",
+  "2026-10-19-norman-views",
+  "2026-10-20-littler-views",
+  "2026-10-20-norman-views",
+  "2026-10-21-littler-views",
+  "2026-10-21-norman-views",
+  "2026-10-22-norman-views",
+  "2026-10-22-littler-views",
+  "2026-10-23-norman-views",
+  "2026-10-23-littler-views",
+  "2026-10-24-littler-views",
+  "2026-10-24-norman-views",
+  "2026-10-25-littler-views",
+  "2026-10-25-norman-views",
+  "2026-10-26-norman-views",
+  "2026-10-26-littler-views",
+  "2026-10-27-norman-views",
+  "2026-10-27-littler-views",
+  "2026-10-28-norman-views",
+  "2026-10-28-littler-views",
+  "2026-10-29-norman-views",
+  "2026-10-29-littler-views",
+  "2026-10-30-norman-views",
+  "2026-10-30-littler-views",
+  "2026-10-31-norman-views",
+  "2026-10-31-littler-views",
+  "2026-11-01-littler-views",
+  "2026-11-01-norman-views",
+  "2026-11-02-littler-views",
+  "2026-11-02-norman-views",
+  "2026-11-03-littler-views",
+  "2026-11-03-norman-views",
+  "2026-11-04-norman-views",
+  "2026-11-04-littler-views",
+  "2026-11-05-littler-views",
+  "2026-11-05-norman-views",
+  "2026-11-06-littler-views",
+  "2026-11-06-norman-views",
+  "2026-11-07-littler-views",
+  "2026-11-07-norman-views",
+  "2026-11-08-norman-views",
+  "2026-11-08-littler-views",
+  "2026-11-09-norman-views",
+  "2026-11-09-littler-views",
+  "2026-11-10-littler-views",
+  "2026-11-10-norman-views",
+  "2026-11-11-norman-views",
+  "2026-11-11-littler-views",
+  "2026-11-12-norman-views",
+  "2026-11-12-littler-views",
+  "2026-11-13-norman-views",
+  "2026-11-13-littler-views",
+  "2026-11-14-littler-views",
+  "2026-11-14-norman-views",
+  "2026-11-15-littler-views",
+  "2026-11-15-norman-views",
+  "2026-11-16-littler-views",
+  "2026-11-16-norman-views",
+  "2026-11-21-littler-calls",
+  "2026-11-29-littler-off-market",
+  "2026-12-27-add-118-e-pine"
+ ]
+}

@@ -2531,10 +2531,44 @@ function applyLogEntry(e, l){
     l.listPrice = Number(e.price);
   }
 }
+// Dec 29, 2026: a new home-screen icon opened an empty copy. This fills in, once, any listing that is
+// missing from a saved copy of the numbers. Nothing already in the app is changed.
+const RESTORE_ID = 'restore-2026-12-29';
+function restoreListings(snap){
+  let n = 0;
+  const key = l => normAddr(l.address).join(' ') + '|' + l.status;
+  const have = new Set(state.listings.map(key));
+  (snap.listings || []).forEach(s => {
+    if(have.has(key(s))) return;
+    const rec = { id: uid(), status: s.status || 'active', calls:[], showings:[], client:'', phone:'', notes:'', garage:false,
+      address: s.address, listDate: s.listDate, listPrice: s.listPrice, priceHistory: s.priceHistory || [],
+      contractDate: s.contractDate || '', contractPrice: s.contractPrice || '', soldDate: s.soldDate || '',
+      soldPrice: s.soldPrice || '', offDate: s.offDate || '', metrics: s.views || [],
+      changes: (s.changes || []).map((c, i) => ({ id: RESTORE_ID + '-' + n + '-' + i, date: c.date, types: c.types, note: c.note })) };
+    ['calls','showings'].forEach(k => Object.entries(s[k] || {}).forEach(([d, c]) => dayCountSet(rec, k, d, c)));
+    state.listings.push(rec); n++;
+  });
+  return n;
+}
+async function pullRestore(){
+  state.fixes = state.fixes || [];
+  if(state.fixes.includes(RESTORE_ID)) return;
+  try{
+    const r = await fetch(`https://raw.githubusercontent.com/${LOG_OWNER}/water-oak-data/main/data/${RESTORE_ID}.json?t=${Date.now()}`, { cache:'no-store' });
+    if(!r.ok) return;
+    const snap = await r.json();
+    const n = restoreListings(snap);
+    // the saved numbers already include these log entries, so they are not applied a second time
+    state.logApplied = [...new Set([...(state.logApplied || []), ...(snap.logIds || [])])];
+    state.fixes.push(RESTORE_ID);
+    save(); if(n) render();
+  }catch(e){ /* offline: it tries again next time */ }
+}
 let logBusy = false;
 async function pullClaudeLog(){
   if(logBusy) return; logBusy = true;
   try{
+    await pullRestore();
     const u = logUser();
     let data = null;
     try{
