@@ -707,7 +707,9 @@
    "soldPrice": "",
    "offDate": "",
    "views": [],
-   "calls": {},
+   "calls": {
+    "2026-12-29": 1
+   },
    "showings": {},
    "changes": []
   },
