@@ -20,6 +20,7 @@ ${all.map(s => `html body ${s}[src$="logo-wordmark-dark.png"]`).join(',')}{conte
 ${size(TOP, 210)}
 ${size(CARD, 250)}
 ${size(FULL, 290)}
+html body .site-header .brand{padding:8px 0 6px!important;height:auto!important}
 html body img.footer-a-logo + span.lic-line.lic-line{margin:2px auto 0!important;opacity:.8}
 html body .site-footer .footer-brand{display:block!important;width:100%!important;text-align:center!important}
 ${sel(FULL, ' + .lic-line::after')}{content:"Licensed Florida Mobile Home Broker";display:block;margin-top:8px;font-size:14px;letter-spacing:.02em;text-transform:none}
