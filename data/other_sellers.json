@@ -282,6 +282,12 @@
    "status": "ok",
    "feed": 68,
    "others": 5
+  },
+  {
+   "date": "2026-12-29",
+   "status": "ok",
+   "feed": 65,
+   "others": 4
   }
  ],
  "homes": {
@@ -293,7 +299,7 @@
    "sellerType": "Community",
    "url": "https://www.mhvillage.com/homes/3587037",
    "firstSeen": "2026-11-15",
-   "lastSeen": "2026-12-28",
+   "lastSeen": "2026-12-29",
    "prices": [
     {
      "date": "2026-11-15",
@@ -323,7 +329,8 @@
     }
    ],
    "gone": false,
-   "goneDate": null
+   "goneDate": null,
+   "firstAbsent": "2026-12-29"
   },
   "208 magnolia": {
    "address": "208 Magnolia Drive",
@@ -333,7 +340,7 @@
    "sellerType": "Dealer",
    "url": "https://www.mhvillage.com/homes/3521821",
    "firstSeen": "2026-11-15",
-   "lastSeen": "2026-12-28",
+   "lastSeen": "2026-12-29",
    "prices": [
     {
      "date": "2026-11-15",
@@ -351,7 +358,7 @@
    "sellerType": "Dealer",
    "url": "https://www.mhvillage.com/homes/3599061",
    "firstSeen": "2026-11-26",
-   "lastSeen": "2026-12-28",
+   "lastSeen": "2026-12-29",
    "prices": [
     {
      "date": "2026-11-26",
@@ -369,7 +376,7 @@
    "sellerType": "Dealer",
    "url": "https://www.mhvillage.com/homes/3610743",
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-28",
+   "lastSeen": "2026-12-29",
    "prices": [
     {
      "date": "2026-12-23",
@@ -380,13 +387,13 @@
    "goneDate": null
   }
  },
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "pendingOnMhv": {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "addresses": []
  },
  "sunOnMhv": {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "homes": [
    {
     "address": "853 Thompson St",
@@ -409,17 +416,12 @@
     "pending": false
    },
    {
-    "address": "850 Byrnes Lp",
-    "price": 168995,
-    "pending": false
-   },
-   {
-    "address": "868 Byrnes Lp",
-    "price": 168995,
-    "pending": false
-   },
-   {
     "address": "832 Byrnes Lp",
+    "price": 168995,
+    "pending": false
+   },
+   {
+    "address": "850 Byrnes Lp",
     "price": 168995,
     "pending": false
    },
@@ -434,22 +436,7 @@
     "pending": false
    },
    {
-    "address": "461 Byrnes Lp",
-    "price": 164995,
-    "pending": false
-   },
-   {
-    "address": "725 Woods Dr",
-    "price": 164995,
-    "pending": false
-   },
-   {
-    "address": "838 Byrnes Lp",
-    "price": 164995,
-    "pending": false
-   },
-   {
-    "address": "485 Rahm Way",
+    "address": "734 Woods Dr",
     "price": 164995,
     "pending": false
    },
@@ -459,7 +446,17 @@
     "pending": false
    },
    {
-    "address": "734 Woods Dr",
+    "address": "485 Rahm Way",
+    "price": 164995,
+    "pending": false
+   },
+   {
+    "address": "461 Byrnes Lp",
+    "price": 164995,
+    "pending": false
+   },
+   {
+    "address": "838 Byrnes Lp",
     "price": 164995,
     "pending": false
    },
