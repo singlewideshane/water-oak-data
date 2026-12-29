@@ -1,0 +1,30 @@
+// Brackets and "Licensed Florida Mobile Home Broker" on every logo EXCEPT the top bar and the $900 price card (approved by Shane Dec 29, 2026).
+// Style only: adds one <style> to each page. Safe to re-run.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const LOGOS = ['sold-a-logo', 'contact-a-logo', 'footer-a-logo'];
+const each = tail => LOGOS.map(c => `html body img.${c}${tail}`).join(',');
+const bar = 'linear-gradient(#3F9C8A,#3F9C8A)';
+export const STYLE = `<style id="logo-frame">
+${each('')}{box-sizing:border-box!important;padding:0 26px!important;background-repeat:no-repeat!important;background-image:${Array(6).fill(bar).join(',')}!important;background-size:3px 82%,3px 82%,22px 3px,22px 3px,22px 3px,22px 3px!important;background-position:left bottom,right bottom,left 18%,right 18%,left bottom,right bottom!important}
+${each(' + .lic-line::after')}{content:"Licensed Florida Mobile Home Broker";display:block;margin-top:4px;font-size:14px;letter-spacing:.02em;text-transform:none}
+</style>
+`;
+
+export function addLogoFrame(html) {
+  const out = html.replace(/<style id="logo-frame">[\s\S]*?<\/style>\n?/, '');
+  return out.includes('</head>') ? out.replace('</head>', () => STYLE + '</head>') : out;
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const dir = process.argv[2] || 'site';
+  let n = 0;
+  for (const f of fs.readdirSync(dir, { recursive: true }).filter(f => String(f).endsWith('.html'))) {
+    const p = path.join(dir, String(f));
+    fs.writeFileSync(p, addLogoFrame(fs.readFileSync(p, 'utf8')));
+    n++;
+  }
+  console.log(`Logo brackets and broker line styled on ${n} page(s).`);
+}
