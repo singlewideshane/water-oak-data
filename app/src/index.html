@@ -160,6 +160,19 @@
   .checkrow{display:flex;align-items:center;gap:12px;margin:16px 0 0;font-size:17px;color:var(--ink)}
   .checkrow input{width:26px;height:26px;margin:0;flex:none}
   .hide{display:none}
+
+  .btn:not(.ghost):not(.warn),.tabs button.on,.step:not(.minus),.glassbox{
+    position:relative;overflow:hidden;border-color:#11382c;border-radius:14px;color:#fff;text-shadow:0 1px 2px #0008;
+    background:linear-gradient(180deg,#286855,#11382c);
+    box-shadow:inset 0 1px 1px #ffffffaa,inset 0 -3px 8px #00000055,0 5px 10px #0f2e2555}
+  .btn:not(.ghost):not(.warn)::before,.tabs button.on::before,.step:not(.minus)::before,.glassbox::before{
+    content:"";position:absolute;left:-12%;right:-12%;top:0;height:48%;pointer-events:none;
+    background:linear-gradient(180deg,#ffffff70,#ffffff18);border-radius:0 0 50% 50%/0 0 45% 45%}
+  .glassbox{padding:18px;text-align:center;margin-top:16px}
+  .glassbox small{display:block;font-size:15px;color:#cfe3da;margin-bottom:4px}
+  .glassbox strong{font-size:27px}
+  #removeZillow,#moveZillow{display:none!important}
+  .tabs button{font-size:15.5px;white-space:nowrap;padding:14px 2px}
 </style>
 </head>
 <body>
@@ -170,9 +183,9 @@
     <p class="pulse" id="pulse">Loading your listings…</p>
   </header>
   <div class="tabs">
-    <button id="tabL" class="on">My listings</button>
-    <button id="tabM">Market</button>
-    <button id="tabV">Views &amp; saves</button>
+    <button id="tabL" class="on">Listings</button>
+    <button id="tabS">Sold</button>
+    <button id="tabP">Price a home</button>
   </div>
   <div id="main"></div>
 </div>
@@ -367,10 +380,10 @@ window.addEventListener('orientationchange', () => setTimeout(fitBottom, 250));
 /* ---------- tab switching ---------- */
 function render(){
   $('tabL').classList.toggle('on', view === 'listings');
-  $('tabM').classList.toggle('on', view === 'market');
-  $('tabV').classList.toggle('on', view === 'metrics');
-  if(view === 'market') renderMarket();
-  else if(view === 'metrics') renderViews();
+  $('tabS').classList.toggle('on', view === 'sold');
+  $('tabP').classList.toggle('on', view === 'price');
+  if(view === 'sold') renderSold();
+  else if(view === 'price') renderPrice();
   else renderListings();
   fitBottom();
 }
@@ -396,15 +409,6 @@ function renderListings(){
   if(act.length) html += act.map(cardHTML).join('');
   else if(state.listings.length) html += '<div class="empty">No active listings right now.</div>';
 
-  if(sold.length){
-    const avg = Math.round(sold.reduce((n,l) => n + (dom(l)||0), 0) / sold.length);
-    const rated = sold.filter(l => l.soldPrice && l.listPrice);
-    const pct = rated.length
-      ? (rated.reduce((n,l) => n + l.soldPrice/l.listPrice, 0) / rated.length * 100).toFixed(1)
-      : null;
-    html += `<h2 class="sec">Sold — ${sold.length} home${sold.length===1?'':'s'}, ${avg} days on market on average${pct ? `, ${pct}% of asking` : ''}</h2>`;
-    html += sold.map(cardHTML).join('');
-  }
   if(off.length){
     html += `<h2 class="sec">Off market — ${off.length} home${off.length===1?'':'s'}</h2>`;
     html += off.map(cardHTML).join('');
@@ -429,18 +433,67 @@ function cardHTML(l){
   const cuts = (l.priceHistory||[]).length;
   return `<div class="card ${esc(l.status)}" data-id="${esc(l.id)}">
     <p class="addr">${esc(l.address || 'Untitled listing')}</p>
-    <p class="who">${esc(l.client || 'No client name')}${l.beds ? ' · ' + esc(l.beds) + ' bed' : ''}${l.sqft ? ' · ' + Number(l.sqft).toLocaleString() + ' sq ft' : ''}</p>
     <div class="row">
       <span class="price">${l.status==='sold' ? money(l.soldPrice) : money(l.listPrice)}</span>
-      <span class="dom">${d==null ? 'No list date' : d + ' days' + (l.status==='active' || l.status==='off' ? ' on market' : ' to contract')}</span>
+      <span class="dom">${l.status==='sold' ? 'sold' + (l.soldDate ? ' ' + fDate(l.soldDate) : '') : d==null ? 'No list date' : d + ' days'}</span>
     </div>
-    <div class="tally"><b>${(l.calls||[]).length}</b> calls · <b>${(l.showings||[]).length}</b> showings${
-      l.status!=='sold' && l.status!=='off' && (last7(l.calls)+last7(l.showings)) ? ` · ${last7(l.calls)+last7(l.showings)} this week` : ''}</div>
+    ${l.status==='sold' ? `<div class="tally">Listed at ${money((l.priceHistory||[]).length ? l.priceHistory[0].price : l.listPrice)}${d==null ? '' : '<br>' + d + ' days to contract'}</div>` : ''}
+    ${l.status==='sold' ? '' : `<div class="tally"><b>${(l.calls||[]).length}</b> call${(l.calls||[]).length===1?'':'s'} · <b>${(l.showings||[]).length}</b> showing${(l.showings||[]).length===1?'':'s'}${
+      l.status!=='sold' && l.status!=='off' && (last7(l.calls)+last7(l.showings)) ? ` · ${last7(l.calls)+last7(l.showings)} this week` : ''}</div>`}
     ${cuts ? `<div class="cut">${cuts} price reduction${cuts===1?'':'s'} — started at ${money(l.priceHistory[0].price)}</div>` : ''}
     ${l.status==='pending' ? `<div class="cut" style="color:var(--marigold)">Under contract${l.contractPrice ? ' at ' + money(l.contractPrice) : ''}</div>` : ''}
-    ${l.status==='sold' && l.contractPrice ? `<div class="tally">Under contract at ${money(l.contractPrice)}</div>` : ''}
     ${l.status==='off' && l.offDate ? `<div class="tally">Taken off market ${new Date(l.offDate+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}</div>` : ''}
   </div>`;
+}
+
+function renderSold(){
+  $('addBtn').textContent = 'Add a listing';
+  $('addBtn').onclick = () => openForm(null);
+  const sold = state.listings.filter(l => l.status === 'sold')
+    .sort((a,b) => (b.soldDate||'').localeCompare(a.soldDate||''));
+  $('pulse').textContent = `${sold.length} sold.`;
+  $('main').innerHTML = sold.map(cardHTML).join('') || '<div class="empty">No sold homes yet.</div>';
+  [...document.querySelectorAll('.card')].forEach(c => c.onclick = () => openDetail(c.dataset.id));
+}
+
+/* ---------- price a home (tab) ---------- */
+function recentSales(csv, n){
+  return csv.trim().split(/\r?\n/).slice(1).map(r => r.split(','))
+    .map(c => ({ address: c[0], price: Number(c[5]), date: c[6] }))
+    .filter(x => x.price > 0 && x.date)
+    .sort((a,b) => b.date.localeCompare(a.date)).slice(0, n);
+}
+let priceInput = {}, sales = null;
+function renderPrice(){
+  $('pulse').textContent = '';
+  const v = k => esc(priceInput[k] || '');
+  $('main').innerHTML = `<div class="two">
+      <div><label for="pBd">Beds</label><input id="pBd" inputmode="numeric" value="${v('beds')}"></div>
+      <div><label for="pBa">Baths</label><input id="pBa" inputmode="decimal" value="${v('baths')}"></div>
+      <div><label for="pSq">Sq ft</label><input id="pSq" inputmode="numeric" value="${v('sqft')}"></div>
+    </div><div id="pOut"></div><div id="pSold"></div>`;
+  $('addBtn').textContent = 'Get price range';
+  $('addBtn').onclick = async () => {
+    priceInput = { beds: num($('pBd').value), baths: num($('pBa').value), sqft: num($('pSq').value) };
+    if(!feed){ $('pOut').innerHTML = '<div class="empty">Loading…</div>'; await loadFeed(); }
+    if(view !== 'price') return;
+    if(!feed){ $('pOut').innerHTML = `<div class="empty">${esc(feedErr || 'Could not load market data.')}</div>`; return; }
+    const r = priceIt(priceInput);
+    $('pOut').innerHTML = r.lo == null ? '<div class="empty">No homes close enough.</div>'
+      : `<div class="glassbox"><small>FROM ASKING PRICES</small><strong>${money(r.lo)} to ${money(r.hi)}</strong></div>`;
+  };
+  showSales();
+}
+async function showSales(){
+  if(!sales){
+    try{
+      const r = await fetch(`https://raw.githubusercontent.com/${feedUser() || 'SinglewideSHANE'}/water-oak-data/main/list-to-sold/master_sales.csv?t=${Date.now()}`, { cache:'no-store' });
+      if(r.ok) sales = recentSales(await r.text(), 3);
+    }catch(e){ /* offline: leave the list off */ }
+  }
+  if(view !== 'price' || !sales) return;
+  $('pSold').innerHTML = `<h2 class="sec">Recent sales</h2><div class="facts">${sales.map(x =>
+    `<div class="fact"><span>${esc(x.address)}<br>Sold ${fDate(x.date)}</span><b>${money(x.price)}</b></div>`).join('')}</div>`;
 }
 
 /* ---------- sold summary ---------- */
@@ -838,7 +891,7 @@ const feedURL = u => `https://raw.githubusercontent.com/${u}/water-oak-data/main
 const fDate = d => d ? new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month:'short', day:'numeric' }) : '';
 
 async function loadFeed(){
-  const u = feedUser(); if(!u) return;
+  const u = feedUser() || 'SinglewideSHANE';
   feedLoading = true;
   try{
     const r = await fetch(feedURL(u) + '?t=' + Date.now(), { cache:'no-store' });
@@ -846,8 +899,7 @@ async function loadFeed(){
     feed = await r.json(); feedErr = '';
   }catch(e){ feedErr = e.message || 'Could not load market data.'; }
   feedLoading = false;
-  if(view === 'market') render();
-}
+  }
 
 function feedHomes(){
   if(!feed) return { live:[], gone:[] };
@@ -947,7 +999,7 @@ function compScore(s, c){
   if(s.beds && c.beds) sc += Math.abs(c.beds - s.beds) * 15;
   if(s.baths && c.baths) sc += Math.abs(c.baths - s.baths) * 10;
   const g = p => p === 'Garage' ? 2 : p === 'Carport' || p === 'Cart garage' ? 1 : 0;
-  sc += Math.abs(g(s.parking) - g(c.parking || 'None')) === 2 ? 40 : Math.abs(g(s.parking) - g(c.parking || 'None')) * 10;
+  if(s.parking) sc += Math.abs(g(s.parking) - g(c.parking || 'None')) === 2 ? 40 : Math.abs(g(s.parking) - g(c.parking || 'None')) * 10;
   if(s.year && c.year) sc += Math.min(30, Math.abs(c.year - s.year));
   return sc;
 }
@@ -1457,7 +1509,7 @@ function openViewsDetail(id){
 const activityLabels = { calls:'Calls', showings:'Showings', views:'Zillow views', saves:'Zillow saves' };
 
 function activityHTML(l, date, includeCalls){
-  const fields = includeCalls ? Object.keys(activityLabels) : ['views', 'saves'];
+  const fields = includeCalls ? ['calls', 'showings'] : ['views', 'saves'];
   return `<h2 class="sec">Log activity</h2>
     <form id="activityForm">
       <label for="activityDate">Date</label>
@@ -1482,7 +1534,6 @@ function activityHTML(l, date, includeCalls){
 }
 
 function activityHistoryHTML(l){
-  const stats = viewStats(l);
   const byDate = new Map();
   const entry = date => {
     if(!byDate.has(date)) byDate.set(date, { calls:0, showings:0, metrics:[] });
@@ -1492,18 +1543,13 @@ function activityHistoryHTML(l){
     for(const stamp of l[key] || []) entry(ymd(new Date(stamp)))[key]++;
   }
   for(const metric of l.metrics || []) entry(metric.date).metrics.push(metric);
-  const rows = [...byDate.keys()].sort().reverse();
-  return `<div class="facts">
-      <div class="fact"><span>Total Zillow views</span><b>${stats ? stats.totalViews : 0}</b></div>
-      <div class="fact"><span>Total Zillow saves</span><b>${stats ? stats.totalSaves : 0}</b></div>
-    </div>
-    <details style="margin:16px 0">
+  const rows = [...byDate.keys()].filter(d => byDate.get(d).calls || byDate.get(d).showings).sort().reverse();
+  return `<details style="margin:16px 0">
       <summary>Activity history</summary>
       ${rows.length ? `<div class="facts">${rows.map(date => {
         const day = byDate.get(date);
         return `<button type="button" class="btn ghost" data-activity-date="${esc(date)}">
           ${fmtLong(date)}<br>${day.calls} calls · ${day.showings} showings
-          ${day.metrics.map(m => `<br>${esc(m.views ?? 0)} views · ${esc(m.saves ?? 0)} saves`).join('')}
         </button>`;
       }).join('')}</div>` : '<p class="note">No activity logged yet.</p>'}
     </details>`;
@@ -1515,7 +1561,7 @@ function bindActivity(l, includeCalls, refresh){
   const remove = $('removeZillow');
   const move = $('moveZillow');
   const status = $('activityStatus');
-  const fields = includeCalls ? Object.keys(activityLabels) : ['views', 'saves'];
+  const fields = includeCalls ? ['calls', 'showings'] : ['views', 'saves'];
   const read = date => {
     const metric = (l.metrics || []).find(m => m.date === date);
     const values = { views:metric?.views, saves:metric?.saves };
@@ -2616,8 +2662,8 @@ function connectSync(){
 document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'hidden' && syncTimer){ clearTimeout(syncTimer); syncTimer = null; pushStats(); } });
 
 $('tabL').onclick = () => { view = 'listings'; render(); window.scrollTo(0, 0); };
-$('tabM').onclick = () => { view = 'market'; render(); window.scrollTo(0, 0); };
-$('tabV').onclick = () => { view = 'metrics'; render(); window.scrollTo(0, 0); };
+$('tabS').onclick = () => { view = 'sold'; render(); window.scrollTo(0, 0); };
+$('tabP').onclick = () => { view = 'price'; render(); window.scrollTo(0, 0); };
 $('addBtn').onclick = () => openForm(null);
 load();
 pullClaudeLog().finally(() => pushStats());
