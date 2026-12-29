@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [website/new-home/**, website/seller-pdf/**, website/new-home.mjs, website/editorial.mjs, website/editorial/**, website/site-updates.mjs, website/dark_logo.py, website/life-changes.mjs, website/life-changes/**, website/home-listings.mjs, website/home-listings/**, website/logo-frame.mjs, website/restore-previous.mjs, website/previous/**, .github/workflows/website-editorial.yml]
+    paths: [website/new-home/**, website/seller-pdf/**, website/new-home.mjs, website/editorial.mjs, website/editorial/**, website/site-updates.mjs, website/dark_logo.py, website/life-changes.mjs, website/life-changes/**, website/home-listings.mjs, website/home-listings/**, website/logo-frame.mjs, website/logo-frame/**, website/restore-previous.mjs, website/previous/**, .github/workflows/website-editorial.yml]
 permissions:
   contents: read
 concurrency:
