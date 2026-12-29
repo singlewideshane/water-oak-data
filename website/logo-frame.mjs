@@ -1,21 +1,28 @@
-// Brackets and "Licensed Florida Mobile Home Broker" on every logo except the $900 price card; the top bar gets brackets only (approved by Shane Dec 29, 2026).
-// Style only: adds one <style> to each page. Safe to re-run.
+// Brackets are part of the logo picture, so they look the same at every size (Dec 29, 2026).
+// Broker line under every logo except the top bar and the $900 price card. Style only; safe to re-run.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const LOGOS = ['sold-a-logo', 'contact-a-logo', 'footer-a-logo'];
-const each = tail => LOGOS.map(c => `html body img.${c}${tail}`).join(',');
-const bar = 'linear-gradient(#3F9C8A,#3F9C8A)';
-// Placed like his flyer: room beside the letters, top arms level with "singlewide", bottom arms level with the license number.
-const W = 'min(340px,86vw)';
-const up = (x, y) => `${x} ${y}`;
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+export const FILES = ['logo-bracket-dark.png', 'logo-bracket-light.png'];
+const TOP = ['.site-header .brand img', 'img.brand-a-logo', '.lc-brand img'];
+const CARD = ['img.flatfee-a-logo'];
+const FULL = ['img.sold-a-logo', 'img.contact-a-logo', 'img.footer-a-logo'];
+const sel = (list, tail = '') => list.map(s => `html body ${s}${tail}`).join(',');
+const size = (list, w) => `${sel(list)}{width:${w}px!important;max-width:86vw!important;height:auto!important;max-height:none!important;min-height:0!important;aspect-ratio:1409/416!important;object-fit:contain!important;padding:0!important;margin-left:auto!important;margin-right:auto!important}
+${sel(list, ' + .lic-line')}{display:block;position:relative;width:${w}px;max-width:86vw;margin:-${Math.round(w * 0.02)}px auto 0!important;padding:0!important;font-size:13px!important;line-height:1.3!important;text-align:center!important}`;
+const all = [...TOP, ...CARD, ...FULL];
+
 export const STYLE = `<style id="logo-frame">
-${each('')}{box-sizing:border-box!important;width:${W}!important;height:auto!important;max-width:100%!important;padding:0 36px 18px!important;margin-left:auto!important;margin-right:auto!important;background-repeat:no-repeat!important;background-image:${Array(6).fill(bar).join(',')}!important;background-size:3px 84%,3px 84%,34px 3px,34px 3px,34px 3px,34px 3px!important;background-position:${[up('left','bottom'), up('right','bottom'), up('left','16%'), up('right','16%'), up('left','bottom'), up('right','bottom')].join(',')}!important}
-${each(' + .lic-line')}{display:block;position:relative;width:${W};max-width:100%;margin:-11px auto 0!important;text-align:center!important}
-html body .site-header .brand img,html body img.brand-a-logo,html body .lc-brand img{box-sizing:border-box!important;width:210px!important;height:auto!important;padding:0 22px 11px!important;background-repeat:no-repeat!important;background-image:${Array(6).fill(bar).join(',')}!important;background-size:2px 84%,2px 84%,20px 2px,20px 2px,20px 2px,20px 2px!important;background-position:left bottom,right bottom,left 16%,right 16%,left bottom,right bottom!important}
-html body .site-header .brand .lic-line,html body img.brand-a-logo + .lic-line,html body .lc-brand .lic-line{display:block;position:relative;width:210px;margin:-8px 0 0!important;text-align:center!important}
-${each(' + .lic-line::after')}{content:"Licensed Florida Mobile Home Broker";display:block;margin-top:9px;font-size:14px;letter-spacing:.02em;text-transform:none}
+${all.map(s => `html body ${s}[src$="logo-wordmark.png"]`).join(',')}{content:url(/assets/logo-bracket-light.png)}
+${all.map(s => `html body ${s}[src$="logo-wordmark-dark.png"]`).join(',')}{content:url(/assets/logo-bracket-dark.png)}
+${size(TOP, 210)}
+${size(CARD, 250)}
+${size(FULL, 290)}
+html body img.footer-a-logo + span.lic-line.lic-line{margin:-6px auto 0!important;opacity:.8}
+html body .site-footer .footer-brand{display:block!important;width:100%!important;text-align:center!important}
+${sel(FULL, ' + .lic-line::after')}{content:"Licensed Florida Mobile Home Broker";display:block;margin-top:8px;font-size:14px;letter-spacing:.02em;text-transform:none}
 </style>
 `;
 
@@ -26,11 +33,13 @@ export function addLogoFrame(html) {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const dir = process.argv[2] || 'site';
+  fs.mkdirSync(path.join(dir, 'assets'), { recursive: true });
+  for (const f of FILES) fs.copyFileSync(path.join(HERE, 'logo-frame', f), path.join(dir, 'assets', f));
   let n = 0;
   for (const f of fs.readdirSync(dir, { recursive: true }).filter(f => String(f).endsWith('.html'))) {
     const p = path.join(dir, String(f));
     fs.writeFileSync(p, addLogoFrame(fs.readFileSync(p, 'utf8')));
     n++;
   }
-  console.log(`Logo brackets and broker line styled on ${n} page(s).`);
+  console.log(`Bracket logo on ${n} page(s).`);
 }
