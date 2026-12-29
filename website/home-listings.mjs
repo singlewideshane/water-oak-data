@@ -61,8 +61,8 @@ export function homeSection() {
 @media (max-width:700px){.hl{padding:60px 16px 72px}.hl-grid{gap:56px}.hl-buy{margin-top:60px;padding-top:40px}.hl-me{margin-bottom:48px;padding-bottom:40px}.hl .hl-me-line{font-size:22px}.hl .hl-buy-line{font-size:21px}.hl .hl-buy-sub{font-size:24px}.hl .hl-buy-small{font-size:19px}.hl a.hl-call{font-size:18px;padding:14px 22px;gap:10px}}
 </style>
 <div class="hl-me">
-<p class="hl-me-q">Your Water Oak home specialist.</p>
-<p class="hl-me-line">The only neighborhood I work in, and the one I call home.</p>
+<p class="hl-me-q">I’m Shane Fuller, and Water Oak is the only neighborhood I work in.</p>
+<p class="hl-me-line">It’s the neighborhood I call home.</p>
 </div>
 <h2 id="hl-title">Homes for Sale</h2>
 <div class="hl-grid">
