@@ -10,8 +10,8 @@ const TOP = ['.site-header .brand img', 'img.brand-a-logo', '.lc-brand img'];
 const CARD = ['img.flatfee-a-logo'];
 const FULL = ['img.sold-a-logo', 'img.contact-a-logo', 'img.footer-a-logo'];
 const sel = (list, tail = '') => list.map(s => `html body ${s}${tail}`).join(',');
-const size = (list, w) => `${sel(list)}{width:${w}px!important;max-width:86vw!important;height:auto!important;max-height:none!important;min-height:0!important;aspect-ratio:1409/385!important;object-fit:contain!important;padding:0!important;margin-left:auto!important;margin-right:auto!important}
-${sel(list, ' + .lic-line')}{display:block;position:relative;width:${w}px;max-width:86vw;margin:-${Math.round(w * 0.02)}px auto 0!important;padding:0!important;font-size:13px!important;line-height:1.3!important;text-align:center!important}`;
+const size = (list, w) => `${sel(list)}{width:${w}px!important;max-width:86vw!important;height:auto!important;max-height:none!important;min-height:0!important;aspect-ratio:1460/450!important;object-fit:contain!important;padding:0!important;margin-left:auto!important;margin-right:auto!important}
+${sel(list, ' + .lic-line')}{display:block;position:relative;width:${w}px;max-width:86vw;margin:2px auto 0!important;padding:0!important;font-size:13px!important;line-height:1.3!important;text-align:center!important}`;
 const all = [...TOP, ...CARD, ...FULL];
 
 export const STYLE = `<style id="logo-frame">
@@ -20,7 +20,7 @@ ${all.map(s => `html body ${s}[src$="logo-wordmark-dark.png"]`).join(',')}{conte
 ${size(TOP, 210)}
 ${size(CARD, 250)}
 ${size(FULL, 290)}
-html body img.footer-a-logo + span.lic-line.lic-line{margin:-6px auto 0!important;opacity:.8}
+html body img.footer-a-logo + span.lic-line.lic-line{margin:2px auto 0!important;opacity:.8}
 html body .site-footer .footer-brand{display:block!important;width:100%!important;text-align:center!important}
 ${sel(FULL, ' + .lic-line::after')}{content:"Licensed Florida Mobile Home Broker";display:block;margin-top:8px;font-size:14px;letter-spacing:.02em;text-transform:none}
 </style>
