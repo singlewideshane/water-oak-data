@@ -20,7 +20,7 @@ test('cards say exactly what Shane approved (Dec 11, 2026)', () => {
 test('each photo is on its own card and exists, shown whole (no cropping)', () => {
   const s = homeSection();
   for (const f of PHOTOS) assert.ok(fs.existsSync(new URL(`../website/home-listings/${f}`, import.meta.url)), f);
-  const order = ['916-e-norman.jpg', '$84,000', '219-littler.jpg', '$165,000', '118-e-pine.jpg', '$87,900', '725-sutton-sold.jpg', '725 Sutton Street'].map(t => s.indexOf(t));
+  const order = ['916-e-norman-rooms.jpg', '$84,000', '219-littler.jpg', '$165,000', '118-e-pine.jpg', '$87,900', '725-sutton-sold.jpg', '725 Sutton Street'].map(t => s.indexOf(t));
   assert.deepEqual([...order].sort((a, b) => a - b), order);
   assert.ok(!/object-fit:\s*cover/.test(s));
 });
