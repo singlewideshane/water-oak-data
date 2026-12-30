@@ -25,6 +25,10 @@ html body img.sold-a-logo + span.lic-line.lic-line{margin-top:-10px!important}
 html body img.footer-a-logo + span.lic-line.lic-line{margin:-4px auto 0!important;opacity:.8}
 html body .site-footer .footer-brand{display:block!important;width:100%!important;text-align:center!important}
 ${sel(FULL, ' + .lic-line::after')}{content:"Licensed Florida Mobile Home Broker";display:block;margin-top:8px;font-size:14px;letter-spacing:.02em;text-transform:none}
+/* Dec 29: deep green instead of gold on the light sections */
+html body #main .cs p.cs-prop span.cs-next.cs-next{color:#183F32!important}
+html body #main img.sold-a-logo + span.lic-line.lic-line,html body #main img.contact-a-logo + span.lic-line.lic-line{color:#183F32!important;opacity:1!important;font-size:15px!important}
+html body #main img.sold-a-logo + span.lic-line.lic-line::after,html body #main img.contact-a-logo + span.lic-line.lic-line::after{color:#183F32!important;font-size:16px}
 </style>
 `;
 
