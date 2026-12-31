@@ -294,6 +294,12 @@
    "status": "ok",
    "feed": 66,
    "others": 4
+  },
+  {
+   "date": "2026-12-31",
+   "status": "ok",
+   "feed": 63,
+   "others": 4
   }
  ],
  "homes": {
@@ -305,7 +311,7 @@
    "sellerType": "Community",
    "url": "https://www.mhvillage.com/homes/3587037",
    "firstSeen": "2026-11-15",
-   "lastSeen": "2026-12-30",
+   "lastSeen": "2026-12-31",
    "prices": [
     {
      "date": "2026-11-15",
@@ -345,7 +351,7 @@
    "sellerType": "Dealer",
    "url": "https://www.mhvillage.com/homes/3521821",
    "firstSeen": "2026-11-15",
-   "lastSeen": "2026-12-30",
+   "lastSeen": "2026-12-31",
    "prices": [
     {
      "date": "2026-11-15",
@@ -363,7 +369,7 @@
    "sellerType": "Dealer",
    "url": "https://www.mhvillage.com/homes/3599061",
    "firstSeen": "2026-11-26",
-   "lastSeen": "2026-12-30",
+   "lastSeen": "2026-12-31",
    "prices": [
     {
      "date": "2026-11-26",
@@ -381,7 +387,7 @@
    "sellerType": "Dealer",
    "url": "https://www.mhvillage.com/homes/3610743",
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-30",
+   "lastSeen": "2026-12-31",
    "prices": [
     {
      "date": "2026-12-23",
@@ -392,19 +398,14 @@
    "goneDate": null
   }
  },
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "pendingOnMhv": {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "addresses": []
  },
  "sunOnMhv": {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "homes": [
-   {
-    "address": "853 Thompson St",
-    "price": 254995,
-    "pending": false
-   },
    {
     "address": "217 Hogan Dr",
     "price": 199995,
@@ -441,7 +442,7 @@
     "pending": false
    },
    {
-    "address": "725 Woods Dr",
+    "address": "485 Rahm Way",
     "price": 164995,
     "pending": false
    },
@@ -456,11 +457,6 @@
     "pending": false
    },
    {
-    "address": "485 Rahm Way",
-    "price": 164995,
-    "pending": false
-   },
-   {
     "address": "856 Byrnes Lp",
     "price": 164995,
     "pending": false
@@ -471,8 +467,8 @@
     "pending": false
    },
    {
-    "address": "494 Sheehan Way",
-    "price": 159995,
+    "address": "725 Woods Dr",
+    "price": 164995,
     "pending": false
    },
    {
@@ -518,11 +514,6 @@
    {
     "address": "479 Rahm Way",
     "price": 96995,
-    "pending": false
-   },
-   {
-    "address": "813 E Norman St",
-    "price": 95000,
     "pending": false
    },
    {
