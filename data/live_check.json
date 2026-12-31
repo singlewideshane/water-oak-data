@@ -1,16 +1,15 @@
 {
  "note": "Weekly live check done in Shane's browser (Sun site with pending tags, RE/MAX, MHVillage, Zillow FSBO, Facebook). Used by the report and website for 8 days after 'date'.",
- "date": "2026-12-24",
+ "date": "2026-12-31",
  "pending": [
   "494 Sheehan Way",
   "813 E Norman St",
-  "214 Birch St",
   "138 Evergreen Ln",
   "485 Rahm Way",
-  "820 Byrnes Lp",
   "838 Byrnes Lp",
   "853 Thompson St",
-  "479 Rahm Way"
+  "479 Rahm Way",
+  "916 Zoeller St"
  ],
  "owner_active": [
   {
@@ -22,13 +21,6 @@
    "address": "916 E Norman St",
    "price": 84000,
    "source": "Zillow FSBO"
-  },
-  {
-   "address": "444 Snead Dr",
-   "price": 157000,
-   "source": "Facebook FSBO",
-   "link": "https://facebook.com/groups/263480606038566/permalink/1122116250174993/",
-   "posted": "2026-11-11"
   }
  ],
  "facebook_leads_no_address": [],
