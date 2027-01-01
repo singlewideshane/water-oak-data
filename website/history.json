@@ -1,5 +1,5 @@
 {
- "date": "2026-12-25",
+ "date": "2027-01-01",
  "homes": {
   "711 e norman": {
    "address": "711 E. Norman Street",
@@ -97,12 +97,6 @@
    "pending": false,
    "source": "Sun"
   },
-  "214 bradley": {
-   "address": "214 Bradley Ln",
-   "price": 109995,
-   "pending": false,
-   "source": "Sun"
-  },
   "813 e norman": {
    "address": "813 E Norman St",
    "price": 95000,
@@ -143,12 +137,6 @@
    "address": "706 Water Oak Blvd",
    "price": 63874,
    "pending": false,
-   "source": "Sun"
-  },
-  "214 birch": {
-   "address": "214 Birch St",
-   "price": 63500,
-   "pending": true,
    "source": "Sun"
   },
   "886 byrnes": {
@@ -255,7 +243,7 @@
   },
   "513 palmer": {
    "address": "513 Palmer Dr",
-   "price": 189900,
+   "price": 169900,
    "pending": false,
    "source": "Sun"
   },
@@ -268,7 +256,7 @@
   "856 byrnes": {
    "address": "856 Byrnes Lp",
    "price": 164995,
-   "pending": false,
+   "pending": true,
    "source": "Sun"
   },
   "485 rahm": {
@@ -381,19 +369,13 @@
   },
   "508 palmer": {
    "address": "508 Palmer Drive",
-   "price": 114000,
-   "pending": false,
-   "source": "MHVillage"
-  },
-  "709 sutton": {
-   "address": "709 Sutton Street Lot 2504",
-   "price": 77777,
+   "price": 109900,
    "pending": false,
    "source": "MHVillage"
   },
   "208 magnolia": {
    "address": "208 Magnolia Drive",
-   "price": 64900,
+   "price": 27500,
    "pending": false,
    "source": "MHVillage"
   },
@@ -421,23 +403,17 @@
    "pending": false,
    "source": "Shane"
   },
+  "118 e pine": {
+   "address": "118 E Pine Dr",
+   "price": 87900,
+   "pending": false,
+   "source": "Shane"
+  },
   "739 sutton": {
    "address": "739 Sutton St",
    "price": 70000,
    "pending": false,
    "source": "Zillow FSBO"
-  },
-  "444 snead": {
-   "address": "444 Snead Dr",
-   "price": 157000,
-   "pending": false,
-   "source": "Facebook FSBO"
-  },
-  "820 byrnes": {
-   "address": "820 Byrnes Lp",
-   "price": null,
-   "pending": true,
-   "source": "Live check"
   }
  }
 }
