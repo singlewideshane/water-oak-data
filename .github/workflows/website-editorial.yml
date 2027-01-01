@@ -68,7 +68,7 @@ jobs:
           curl -fsS https://singlewideshane.com/ | grep -q 'href="/219-littler-ln/"'
           curl -fsS https://singlewideshane.com/sitemap.xml | grep -q '219-littler-ln'
           curl -fsS https://singlewideshane.com/916-e-norman-st/ | grep -q 'Large floor plan in Water Oak'
-          curl -fsS https://singlewideshane.com/118-e-pine-dr/ | grep -q 'Bring your suitcase'
+          curl -fsS https://singlewideshane.com/118-e-pine-dr/ | grep -q 'Turnkey, fully furnished home'
           curl -fsS -o /dev/null https://singlewideshane.com/assets/916-e-norman/8.jpg
           curl -fsS -o /dev/null https://singlewideshane.com/assets/118-e-pine/8.jpg
           curl -fsS https://singlewideshane.com/ | grep -q 'href="/916-e-norman-st/"'

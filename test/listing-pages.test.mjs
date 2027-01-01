@@ -6,7 +6,7 @@ import { addToSitemap, PAGES } from '../website/listing-pages.mjs';
 const read = src => fs.readFileSync(new URL(`../website/listing-pages/${src}/index.html`, import.meta.url), 'utf8');
 const approved = {
   '916-e-norman': ['Large floor plan in Water Oak Country Club Estates', '3 bed, 2.5 bath manufactured home on leased land.', '$84,000', 'Land lease fee $743/month', 'AXBIVC2KYIU&amp;mp'],
-  '118-e-pine': ['Bring your suitcase. This Water Oak home is fully furnished.', 'buy it as a possible rental property', '$87,900', 'Land lease fee $813/month', 'Furnished, turnkey with an acceptable offer', '12113288/'],
+  '118-e-pine': ['Turnkey, fully furnished home in Water Oak Country Club Estates', 'Furnishings included with an acceptable offer.', 'buy it as a possible rental property', '$87,900', 'Land lease fee $813/month', 'Furnished, turnkey with an acceptable offer', '12113288/'],
 };
 
 test('pages say what Shane approved', () => {
