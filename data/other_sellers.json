@@ -300,6 +300,12 @@
    "status": "ok",
    "feed": 63,
    "others": 4
+  },
+  {
+   "date": "2027-01-01",
+   "status": "ok",
+   "feed": 59,
+   "others": 4
   }
  ],
  "homes": {
@@ -311,7 +317,7 @@
    "sellerType": "Community",
    "url": "https://www.mhvillage.com/homes/3587037",
    "firstSeen": "2026-11-15",
-   "lastSeen": "2026-12-31",
+   "lastSeen": "2027-01-01",
    "prices": [
     {
      "date": "2026-11-15",
@@ -351,7 +357,7 @@
    "sellerType": "Dealer",
    "url": "https://www.mhvillage.com/homes/3521821",
    "firstSeen": "2026-11-15",
-   "lastSeen": "2026-12-31",
+   "lastSeen": "2027-01-01",
    "prices": [
     {
      "date": "2026-11-15",
@@ -369,7 +375,7 @@
    "sellerType": "Dealer",
    "url": "https://www.mhvillage.com/homes/3599061",
    "firstSeen": "2026-11-26",
-   "lastSeen": "2026-12-31",
+   "lastSeen": "2027-01-01",
    "prices": [
     {
      "date": "2026-11-26",
@@ -387,7 +393,7 @@
    "sellerType": "Dealer",
    "url": "https://www.mhvillage.com/homes/3610743",
    "firstSeen": "2026-12-23",
-   "lastSeen": "2026-12-31",
+   "lastSeen": "2027-01-01",
    "prices": [
     {
      "date": "2026-12-23",
@@ -398,13 +404,13 @@
    "goneDate": null
   }
  },
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "pendingOnMhv": {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "addresses": []
  },
  "sunOnMhv": {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "homes": [
    {
     "address": "217 Hogan Dr",
@@ -432,27 +438,12 @@
     "pending": false
    },
    {
-    "address": "728 Woods Dr",
-    "price": 167995,
+    "address": "868 Byrnes Lp",
+    "price": 168995,
     "pending": false
    },
    {
-    "address": "886 Byrnes Lp",
-    "price": 167995,
-    "pending": false
-   },
-   {
-    "address": "485 Rahm Way",
-    "price": 164995,
-    "pending": false
-   },
-   {
-    "address": "838 Byrnes Lp",
-    "price": 164995,
-    "pending": false
-   },
-   {
-    "address": "461 Byrnes Lp",
+    "address": "725 Woods Dr",
     "price": 164995,
     "pending": false
    },
@@ -462,12 +453,12 @@
     "pending": false
    },
    {
-    "address": "734 Woods Dr",
+    "address": "461 Byrnes Lp",
     "price": 164995,
     "pending": false
    },
    {
-    "address": "725 Woods Dr",
+    "address": "838 Byrnes Lp",
     "price": 164995,
     "pending": false
    },
@@ -509,11 +500,6 @@
    {
     "address": "705 Bishop Dr",
     "price": 97900,
-    "pending": false
-   },
-   {
-    "address": "479 Rahm Way",
-    "price": 96995,
     "pending": false
    },
    {
