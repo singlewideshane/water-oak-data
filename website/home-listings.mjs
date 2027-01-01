@@ -16,11 +16,11 @@ export const WHY = '<section aria-labelledby="story-title" class="neighbor story
 
 export const CARDS = [
   { photo: '916-e-norman-rooms.jpg', w: 1200, h: 900, alt: 'Kitchen, living room and Florida room at 916 E. Norman St.', price: '$84,000', addr: '916 E. Norman St.', facts: ['3 bed · 2.5 bath · 1,568 sq ft'], tag: 'Large floor plan',
-    link: 'https://www.mystatemls.com/?tchreq=5MEA6PAF4M73KT5AXBIVC2KYIU&amp;mp' },
+    link: '/916-e-norman-st/' },
   { photo: '219-littler.jpg', w: 1200, h: 900, alt: '219 Littler Ln. in Water Oak', price: '$165,000', addr: '219 Littler Ln.', facts: ['2 bed · 2 bath · 1,456 sq ft'], tag: 'Two-car garage',
     link: '/219-littler-ln/' },
   { photo: '118-e-pine.jpg', w: 1200, h: 900, alt: 'Lanai at 118 E. Pine Dr. in Water Oak', price: '$87,900', isNew: true, addr: '118 E. Pine Dr.', facts: ['2 bed · 2 bath · 1,092 sq ft'], tag: 'Open split floor plan',
-    link: 'https://www.mystatemls.com/property/118-e-pine-dr-lady-lake-fl-32159/12113288/' },
+    link: '/118-e-pine-dr/' },
   { photo: '725-sutton-sold.jpg', w: 900, h: 1200, alt: 'Living room at 725 Sutton St. in Water Oak', sold: true, price: 'SOLD', addr: '725 Sutton Street',
     facts: ['From listed to pending in just <b>63 days</b>.'] },
 ];
